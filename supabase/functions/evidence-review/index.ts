@@ -62,7 +62,7 @@ Deno.serve(async(req:Request)=>{
     let completed=false;
     for(let attempt=0;attempt<2&&!completed;attempt++){
      const response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',signal:AbortSignal.timeout(90000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:String(cfg.model||'deepseek-chat'),temperature:0,max_tokens:12000,messages:[{role:'system',content:system+' Keep rationale and limitation to one short sentence each. Quote only the shortest exact passages sufficient to support the claim. Review this batch only.'+extraInstruction},{role:'user',content:JSON.stringify({claims:batch,sources:batchSources})}]})});
-     const model=await response.json();if(!response.ok)throw Error('Evidence reviewer provider failed');
+     const model=await response.json();if(!response.ok)throw Error('Evidence reviewer provider failed (HTTP '+response.status+'): '+String(model?.error?.message||'no details').slice(0,200));
      for(const k of ['prompt_tokens','completion_tokens','total_tokens'])if(Number.isSafeInteger(model.usage?.[k]))usage[k]=(usage[k]||0)+model.usage[k];
      if(model.choices?.[0]?.finish_reason!=='stop'){if(attempt===1)throw Error('Evidence review incomplete/truncated');continue;}
      const raw=JSON.parse(String(model.choices?.[0]?.message?.content||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));

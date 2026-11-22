@@ -38,7 +38,7 @@ Deno.serve(async(req:Request)=>{
  const started=Date.now(),usage:Record<string,number>={};
  async function call(system:string,input:unknown){
   const response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',signal:AbortSignal.timeout(90000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:String(cfg.model),thinking:{type:'disabled'},response_format:{type:'json_object'},temperature:0,max_tokens:9000,messages:[{role:'system',content:system},{role:'user',content:JSON.stringify(input)}]})});
-  const data=await response.json();if(!response.ok)throw Error('Safety audit provider failed');for(const k of ['prompt_tokens','completion_tokens','total_tokens'])if(Number.isSafeInteger(data.usage?.[k]))usage[k]=(usage[k]||0)+data.usage[k];if(data.choices?.[0]?.finish_reason!=='stop')throw Error('Safety output truncated/incomplete');return JSON.parse(String(data.choices?.[0]?.message?.content||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
+  const data=await response.json();if(!response.ok)throw Error('Safety audit provider failed (HTTP '+response.status+'): '+String(data?.error?.message||'no details').slice(0,200));for(const k of ['prompt_tokens','completion_tokens','total_tokens'])if(Number.isSafeInteger(data.usage?.[k]))usage[k]=(usage[k]||0)+data.usage[k];if(data.choices?.[0]?.finish_reason!=='stop')throw Error('Safety output truncated/incomplete');return JSON.parse(String(data.choices?.[0]?.message?.content||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
  }
  try{
   const wanted=[...new Set(packet.findings.flatMap(f=>f.source_ids))];
