@@ -2,6 +2,7 @@ export const POLICY_VERSION='agent06-script-v1';
 const nonempty=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max;
 const FORBIDDEN_RE=/\b(?:cures?|guarantee(?:d|s)?|miracle|prescribe|diagnos(?:e|is))\b|\b\d+(?:\.\d+)?\s*(?:mg|mcg|milligrams?|tablets?)\b|\b(?:stop|discontinue|replace|increase|reduce|start|take)\b.{0,45}\b(?:medication|medicine|drug|dose)\b/i;
 const forbidden=s=>FORBIDDEN_RE.test(s);
+const TITLE_EFFECT_RE=/\b(?:works? better|proven effective|guidelines? (?:say|recommend)|guidance says)\b|kya (?:sach mein )?kaam karta hai/i;
 export function scriptPacket(record,origin,safety){
  const r=record?.report,h=r?.agent06_handoff;
  if(record?.strategy_status!=='READY_FOR_AGENT06'||r?.strategy_status!=='READY_FOR_AGENT06'||r?.approval_scope!=='RESEARCH_ONLY'||r?.clinical_approval!==false||r?.publishing_allowed!==false||!h||h.mode!=='SCRIPT_WRITING_RESEARCH_INPUT'||h.clinical_approval!==false||h.publishing_allowed!==false)throw Error('Ready research-only Agent05 brief required');
@@ -37,7 +38,7 @@ export function validateScript(raw,packet){
  // English is the factual master, so it is validated first: a Hinglish-only failure then guarantees the English draft passed every deterministic rule.
  for(const lang of ['english','hinglish']){
   const l=raw.languages[lang];if(!nonempty(l.title,180)||!Array.isArray(l.sections)||l.sections.length!==packet.sections.length||!l.opening||!l.closing)throw Error('Incomplete '+lang+' script');
-  if(/\b(?:works? better|proven effective|guidelines? (?:say|recommend)|guidance says)\b|kya (?:sach mein )?kaam karta hai/i.test(l.title))throw Error('Unsupported effect or current-guideline framing in '+lang+' title');const title=unit(l.title,lang+'.title',l.opening.finding_ids,allIds,allFacts);auditable.push({...title,kind:'title'});
+  const effect=l.title.match(TITLE_EFFECT_RE);if(effect)throw Error('Unsupported effect or current-guideline framing in '+lang+' title (matched "'+effect[0]+'" in "'+l.title+'"); rewrite the title as a neutral question about what the research looked at, without claiming what works or what guidelines say');const title=unit(l.title,lang+'.title',l.opening.finding_ids,allIds,allFacts);auditable.push({...title,kind:'title'});
   const opening=unit(l.opening.text,lang+'.opening',l.opening.finding_ids,allIds,allFacts);auditable.push({...opening,kind:'narration'});
   const closing=unit(l.closing.text,lang+'.closing',l.closing.finding_ids,allIds,allFacts);auditable.push({...closing,kind:'narration'});
   const seen=new Set();const sections=l.sections.map((s,i)=>{

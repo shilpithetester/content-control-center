@@ -28,7 +28,7 @@ export function validateAnalysis(raw,packet){
  if(!Array.isArray(raw?.sections)||raw.sections.length!==DOMAINS.length)throw Error('All eight analysis sections required; received '+(Array.isArray(raw?.sections)?raw.sections.length:'no sections array'));
  const domains=new Set(),findingIds=new Set(),claimMap=new Map(packet.claims.map(c=>[c.claim_id,c]));
  // Collect every finding-level problem so a revision attempt receives complete, specific feedback.
- const problems=[];
+ const problems=[],located=[];
  const sections=raw.sections.map(section=>{
   if(!DOMAINS.includes(section.domain)||domains.has(section.domain))throw Error('Unknown/duplicate analysis domain');domains.add(section.domain);
   if(!Array.isArray(section.findings)||section.findings.length>4)throw Error('Invalid findings');
@@ -43,16 +43,16 @@ export function validateAnalysis(raw,packet){
    if(!Array.isArray(f.claim_ids)||!f.claim_ids.length||f.claim_ids.some(id=>!claimMap.has(id)))throw Error('Unsupported input claim reference: '+where+' must cite only accepted claim_ids ('+[...claimMap.keys()].join(', ')+').');
    const claims=[...new Set(f.claim_ids)].map(id=>claimMap.get(id));
    if(!Array.isArray(f.support_quotes)||!f.support_quotes.length||f.support_quotes.some(q=>!f.claim_ids.includes(q.claim_id)||norm(q.quote).length<25||!norm(claimMap.get(q.claim_id)?.statement).includes(norm(q.quote)))||f.claim_ids.some(id=>!f.support_quotes.some(q=>q.claim_id===id)))throw Error('Supporting quote mismatch: '+where+' needs one exact excerpt (25+ characters) copied from each cited claim statement.');
-   const context=claims.map(c=>c.statement).join(' '),numbers=f.statement.match(/\d+(?:\.\d+)?/g)||[];
+   const context=claims.map(c=>c.statement).join(' '),numbers=f.statement.replace(/\bC\d+\b|\bPMID:\d+\b|\bA03_[a-z_]+_\d+\b/gi,' ').match(/\d+(?:\.\d+)?/g)||[];
    const invented=numbers.filter(n=>!new RegExp('(?:^|[^0-9])'+n.replace('.','\\.')+'(?:$|[^0-9])').test(context));
    if(invented.length)throw Error('Invented numeric fact: '+where+' uses '+[...new Set(invented)].join(', ')+' which does not appear in its cited claims ('+[...new Set(f.claim_ids)].join(', ')+'). Use only numbers copied from the cited claim statements, cite the claim that contains the number, or describe it without numbers.');
    return {id:findingId,statement:f.statement,claim_ids:[...new Set(f.claim_ids)],support_quotes:f.support_quotes,source_ids:[...new Set(claims.flatMap(c=>c.source_ids))],applicable_populations:[...new Set(claims.map(c=>c.applicable_population).filter(Boolean))],limitations:[...new Set(claims.map(c=>c.caveats).filter(Boolean))],clinical_approval:false};
-  }catch(error){problems.push(error instanceof Error?error.message:String(error));return null;}
+  }catch(error){const message=error instanceof Error?error.message:String(error);problems.push(message);located.push({domain:section.domain,index:fi,message});return null;}
   });return {domain:section.domain,findings,gaps};
  });
- if(problems.length===1)throw Error(problems[0]);
- if(problems.length>1)throw Error(problems.length+' findings need revision: '+problems.join(' | '));
- const findings=sections.flatMap(s=>s.findings);const used=new Set(findings.flatMap(f=>f.claim_ids));const missing=packet.claims.filter(c=>!used.has(c.claim_id));if(missing.length)throw Error('Accepted claims not covered: '+missing.map(c=>c.claim_id).join(', '));if(findings.length<3||sections.filter(s=>s.findings.length).length<3)throw Error('Insufficient supported analysis coverage');
+ // findingProblems locates each failing finding so the caller can repair just those statements.
+ if(problems.length)throw Object.assign(Error(problems.length===1?problems[0]:problems.length+' findings need revision: '+problems.join(' | ')),{findingProblems:located});
+ const findings=sections.flatMap(s=>s.findings);const used=new Set(findings.flatMap(f=>f.claim_ids));const missing=packet.claims.filter(c=>!used.has(c.claim_id));if(missing.length)throw Object.assign(Error('Accepted claims not covered: '+missing.map(c=>c.claim_id).join(', ')),{uncoveredClaims:missing.map(c=>c.claim_id)});if(findings.length<3||sections.filter(s=>s.findings.length).length<3)throw Error('Insufficient supported analysis coverage');
  return {contract_version:CONTRACT_VERSION,policy_version:'agent03-grounded-v4',approval_scope:'RESEARCH_ONLY',clinical_approval:false,publishing_allowed:false,sections,evidence_gaps:[...(packet.evidence_gaps||[]),...sections.flatMap(s=>s.gaps)],research_requests:sections.filter(s=>s.gaps.length).map(s=>({target_agent:'AGENT_02',status:'OPEN',domain:s.domain,questions:s.gaps})),input_claim_coverage_percent:100,combined_effect_claim_approved:false,care_boundary:'Complementary research analysis; no medication change or replacement of conventional medical care is authorized.'};
 }
 export function assessAnalysis(analysis,audit){

@@ -13,18 +13,24 @@ export function parseAbstracts(xml) {
   return result;
 }
 
+// NCBI allows 3 requests/second without an API key and 10 with one; NCBI_API_KEY (optional, in the functions env) is appended to E-utilities calls when set.
+export function withNcbiKey(url, key=globalThis.Deno?.env?.get?.('NCBI_API_KEY')) {
+  if (!key || !/^https:\/\/eutils\.ncbi\.nlm\.nih\.gov\//.test(url) || /[?&]api_key=/.test(url)) return url;
+  return url + (url.includes('?') ? '&' : '?') + 'api_key=' + encodeURIComponent(key);
+}
 export async function fetchEvidence(url, options = {}, {fetcher=fetch, sleep=ms=>new Promise(r=>setTimeout(r,ms)), timeoutMs=12000} = {}) {
-  for (let attempt=0; attempt<3; attempt++) {
+  url = withNcbiKey(url);
+  for (let attempt=0; attempt<5; attempt++) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),timeoutMs);
     try {
       const response=await fetcher(url,{...options,signal:controller.signal});
-      if (![429,502,503,504].includes(response.status) || attempt===2) return response;
+      if (![429,502,503,504].includes(response.status) || attempt===4) return response;
       const retry=Number(response.headers.get('retry-after'));
       await response.body?.cancel();
-      await sleep(Math.min(2000, Math.max(400*2**attempt, Number.isFinite(retry)?retry*1000:0)));
+      await sleep(Math.min(4000, Math.max(400*2**attempt, Number.isFinite(retry)?retry*1000:0)));
     } catch(error) {
-      if (attempt===2) throw error;
+      if (attempt===4) throw error;
       await sleep(400*2**attempt);
     } finally {clearTimeout(timer)}
   }
