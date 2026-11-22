@@ -17,3 +17,11 @@ test('unsupported language or content blocks Agent07 handoff',()=>{const c=valid
 test('fully audited script remains research-only with excluded IDs preserved',()=>{const c=validateScript(raw(),packet()),r=assessScript(c,audit(c),parity(c),packet());assert.equal(r.script_status,'READY_FOR_AGENT07');assert.equal(r.publishing_allowed,false);assert.equal(r.agent07_handoff.clinical_approval,false);assert.deepEqual(r.safety_boundaries.excluded_finding_ids,['A03_sleep_2'])});
 
 test('unknown or excluded references and overpromising title are blocked',()=>{const x=raw();x.languages.english.sections[0].lines[0].text='Use A03_sleep_2.';assert.throws(()=>validateScript(x,packet()));const y=raw();y.languages.hinglish.title='Kya sach mein kaam karta hai';assert.throws(()=>validateScript(y,packet()))});
+test('digits inside the topic name are not numeric facts, other numbers still need evidence',()=>{
+ const withTopic=topic=>{const p=packet();p.context={...p.context,topic};return p;};
+ const r=raw();r.languages.english.sections[0].lines[0].text='People living with type 2 diabetes can review this evidence calmly.';
+ assert.doesNotThrow(()=>validateScript(structuredClone(r),withTopic('Type 2 Diabetes')));
+ assert.throws(()=>validateScript(structuredClone(r),withTopic('Diabetes')),/Unapproved number/);
+ const s=raw();s.languages.english.sections[0].lines[0].text='Type 2 diabetes affects 12 people in this example.';
+ assert.throws(()=>validateScript(s,withTopic('Type 2 Diabetes')),/Unapproved number.*12/);
+});

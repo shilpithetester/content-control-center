@@ -1,6 +1,7 @@
 export const POLICY_VERSION='agent06-script-v1';
 const nonempty=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max;
-const forbidden=s=>/\b(?:cures?|guarantee(?:d|s)?|miracle|prescribe|diagnos(?:e|is))\b|\b\d+(?:\.\d+)?\s*(?:mg|mcg|milligrams?|tablets?)\b|\b(?:stop|discontinue|replace|increase|reduce|start|take)\b.{0,45}\b(?:medication|medicine|drug|dose)\b/i.test(s);
+const FORBIDDEN_RE=/\b(?:cures?|guarantee(?:d|s)?|miracle|prescribe|diagnos(?:e|is))\b|\b\d+(?:\.\d+)?\s*(?:mg|mcg|milligrams?|tablets?)\b|\b(?:stop|discontinue|replace|increase|reduce|start|take)\b.{0,45}\b(?:medication|medicine|drug|dose)\b/i;
+const forbidden=s=>FORBIDDEN_RE.test(s);
 export function scriptPacket(record,origin,safety){
  const r=record?.report,h=r?.agent06_handoff;
  if(record?.strategy_status!=='READY_FOR_AGENT06'||r?.strategy_status!=='READY_FOR_AGENT06'||r?.approval_scope!=='RESEARCH_ONLY'||r?.clinical_approval!==false||r?.publishing_allowed!==false||!h||h.mode!=='SCRIPT_WRITING_RESEARCH_INPUT'||h.clinical_approval!==false||h.publishing_allowed!==false)throw Error('Ready research-only Agent05 brief required');
@@ -17,25 +18,32 @@ export function scriptPacket(record,origin,safety){
  });
  return {context:h.context||{},languages:h.languages,sections,safety_boundaries:{...h.safety_boundaries,excluded_finding_ids:excluded},sources:h.sources||[]};
 }
+// Name phrases such as "Type 2" in the topic are condition names, not numeric facts, so they are removed before the number check.
+const topicNamePhrases=topic=>[...new Set(String(topic||'').match(/[A-Za-z]+[\s-]*\d+(?:\.\d+)?/g)||[])].map(p=>new RegExp('\\b'+p.replace(/[\s-]+/g,'[\\s-]*').replace(/\./g,'\\.')+'\\b','gi'));
+let activeTopicPhrases=[];
 function unit(text,path,ids,allowed,facts){
  if(!nonempty(text,1200)||!Array.isArray(ids)||!ids.length||ids.some(id=>!allowed.has(id)))throw Error('Every spoken/on-screen line needs approved mapped finding IDs: '+path+'; allowed='+JSON.stringify([...allowed])+'; received='+JSON.stringify(ids));
- if(forbidden(text))throw Error('Unsafe prescribing, dosage or cure language in '+path);if((text.match(/A03_[a-z_]+_\d+/gi)||[]).some(id=>!ids.includes(id)))throw Error('Excluded or unknown finding reference in '+path);
+ if(forbidden(text))throw Error('Unsafe prescribing, dosage or cure language in '+path+' (matched "'+String(text).match(FORBIDDEN_RE)[0]+'"). Rewrite that line without cure, guarantee, miracle, diagnose/diagnosis, prescribe, dose amounts or take/start/stop/increase/reduce near medicine, drug or dose, in English and Hinglish alike.');if((text.match(/A03_[a-z_]+_\d+/gi)||[]).some(id=>!ids.includes(id)))throw Error('Excluded or unknown finding reference in '+path);
  const allowedNums=facts.filter(f=>ids.includes(f.finding_id)).map(f=>f.statement).join(' ').match(/\d+(?:\.\d+)?/g)||[];
- if((text.match(/\d+(?:\.\d+)?/g)||[]).some(n=>!allowedNums.includes(n)))throw Error('Unapproved number in '+path);
+ const numberText=activeTopicPhrases.reduce((t,re)=>t.replace(re,' '),String(text));
+ const unapproved=[...new Set((numberText.match(/\d+(?:\.\d+)?/g)||[]).filter(n=>!allowedNums.includes(n)))];
+ if(unapproved.length)throw Error('Unapproved number in '+path+': '+unapproved.join(', ')+' is not in its mapped findings '+JSON.stringify([...new Set(ids)])+' (numbers allowed there: '+([...new Set(allowedNums)].join(', ')||'none')+'). Rewrite this line without that number or its spelled-out equivalent, including counting phrases such as steps, minutes or tips.');
  return {path,text,finding_ids:[...new Set(ids)]};
 }
 export function validateScript(raw,packet){
  if(!raw?.languages?.hinglish||!raw?.languages?.english)throw Error('Both language scripts required');
  const allFacts=[...new Map(packet.sections.flatMap(s=>s.findings).map(f=>[f.finding_id,f])).values()],allIds=new Set(allFacts.map(f=>f.finding_id));
- const scripts={},auditable=[];
- for(const lang of ['hinglish','english']){
+ const scripts={},auditable=[];activeTopicPhrases=topicNamePhrases(packet.context?.topic);
+ // English is the factual master, so it is validated first: a Hinglish-only failure then guarantees the English draft passed every deterministic rule.
+ for(const lang of ['english','hinglish']){
   const l=raw.languages[lang];if(!nonempty(l.title,180)||!Array.isArray(l.sections)||l.sections.length!==packet.sections.length||!l.opening||!l.closing)throw Error('Incomplete '+lang+' script');
   if(/\b(?:works? better|proven effective|guidelines? (?:say|recommend)|guidance says)\b|kya (?:sach mein )?kaam karta hai/i.test(l.title))throw Error('Unsupported effect or current-guideline framing in '+lang+' title');const title=unit(l.title,lang+'.title',l.opening.finding_ids,allIds,allFacts);auditable.push({...title,kind:'title'});
   const opening=unit(l.opening.text,lang+'.opening',l.opening.finding_ids,allIds,allFacts);auditable.push({...opening,kind:'narration'});
   const closing=unit(l.closing.text,lang+'.closing',l.closing.finding_ids,allIds,allFacts);auditable.push({...closing,kind:'narration'});
   const seen=new Set();const sections=l.sections.map((s,i)=>{
    const brief=packet.sections.find(b=>b.section_id===s.section_id);if(!brief||seen.has(s.section_id))throw Error('Unknown/duplicate script section');seen.add(s.section_id);
-   if(!Array.isArray(s.lines)||s.lines.length<2||s.lines.length>8||!Array.isArray(s.onscreen)||s.onscreen.length>4||!nonempty(s.visual_cue,500)||!nonempty(s.voice_direction,300))throw Error('Invalid script section content');
+   const sectionProblems=[!Array.isArray(s.lines)||s.lines.length<2||s.lines.length>8?'lines must be an array of 2 to 8 narration lines (received '+(Array.isArray(s.lines)?s.lines.length:'none')+')':null,!Array.isArray(s.onscreen)||s.onscreen.length>4?'onscreen must be an array of at most 4 items (received '+(Array.isArray(s.onscreen)?s.onscreen.length:'none')+')':null,!nonempty(s.visual_cue,500)?'visual_cue must be non-empty text of at most 500 characters (received '+String(s.visual_cue??'').length+')':null,!nonempty(s.voice_direction,300)?'voice_direction must be non-empty text of at most 300 characters (received '+String(s.voice_direction??'').length+')':null].filter(Boolean);
+   if(sectionProblems.length)throw Error('Invalid script section content in '+lang+'.sections.'+s.section_id+': '+sectionProblems.join('; '));
    const allowed=new Set(brief.findings.map(f=>f.finding_id));
    const lines=s.lines.map((x,j)=>unit(x.text,lang+'.sections.'+s.section_id+'.lines.'+j,x.finding_ids,allowed,brief.findings));
    const onscreen=s.onscreen.map((x,j)=>unit(x.text,lang+'.sections.'+s.section_id+'.onscreen.'+j,x.finding_ids,allowed,brief.findings));
@@ -53,7 +61,7 @@ export function validateScript(raw,packet){
  return {scripts,auditable,parity,allFacts};
 }
 export function assessScript(checked,audit,parityAudit,packet){
- const verify=(items,expected,label)=>{if(!Array.isArray(items)||items.length!==expected.length)throw Error('Complete '+label+' audit required');const seen=new Set();for(const x of items){if(!expected.some(e=>e.path===x.path)||seen.has(x.path)||!['PASS','REVISE'].includes(x.verdict)||!nonempty(x.reason,600))throw Error('Invalid '+label+' audit item');seen.add(x.path);}};
+ const verify=(items,expected,label)=>{if(!Array.isArray(items)||items.length!==expected.length)throw Error('Complete '+label+' audit required');const seen=new Set();for(const x of items){if(!expected.some(e=>e.path===x.path)||seen.has(x.path)||!['PASS','REVISE'].includes(x.verdict)||!nonempty(x.reason,600))throw Error('Invalid '+label+' audit item at '+String(x?.path)+': needs a known unique path, verdict PASS or REVISE and a reason of 1-600 characters');seen.add(x.path);}};
  verify(audit?.checks,checked.auditable,'script');verify(parityAudit?.checks,checked.parity,'language parity');
  const failed=[...audit.checks,...parityAudit.checks].filter(x=>x.verdict!=='PASS'),ready=!failed.length;
  const result={policy_version:POLICY_VERSION,script_status:ready?'READY_FOR_AGENT07':'REVISION_REQUIRED',approval_scope:'RESEARCH_ONLY',clinical_approval:false,publishing_allowed:false,scripts:checked.scripts,quality:{script_fields:checked.auditable.length,audited_fields:audit.checks.length,supported_fields:audit.checks.filter(x=>x.verdict==='PASS').length,parity_sections:checked.parity.length,parity_passed:parityAudit.checks.filter(x=>x.verdict==='PASS').length,failed_checks:failed.length},script_audit:audit.checks,parity_audit:parityAudit.checks,safety_boundaries:packet.safety_boundaries,sources:packet.sources};
