@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {inputPacket,assessBatch,validateRevision,report,AXES} from './safety-policy.mjs';
+import {inputPacket,assessBatch,validateRevision,revisionResults,report,AXES} from './safety-policy.mjs';
 import {claims,sources,findings,packet,audit} from './fixtures.mjs';
 const decision=()=>assessBatch(findings,audit(),sources,claims);
 test('all axes and complete unique IDs required',()=>{for(const mutate of [a=>a.findings.pop(),a=>a.findings[0].checks={},a=>a.findings[1].id='F0',a=>a.findings[0].decision='APPROVED']){const a=audit();mutate(a);assert.throws(()=>assessBatch(findings,a,sources,claims))}});
@@ -14,3 +14,4 @@ test('revision cannot add IDs, unsafe advice or mutate original',()=>{const befo
 test('input demands completed origin and research-only ready packet',()=>{const d={analysis_status:'READY_FOR_AGENT04',approval_scope:'RESEARCH_ONLY',clinical_approval:false,publishing_allowed:false,sections:findings.map(f=>({domain:f.domain,findings:[f]})),agent04_handoff:{accepted_input_claims:claims,sources}};const rec={id:'analysis',analysis_status:'READY_FOR_AGENT04',dossier:d};const e={status:'COMPLETED',agent_code:'AGENT_03',output:{analysis_id:'analysis'}};assert.equal(inputPacket(rec,e).findings.length,3);assert.throws(()=>inputPacket(rec,{...e,status:'FAILED'}));d.clinical_approval=true;assert.throws(()=>inputPacket(rec,e))});
 
 test('unlabelled biomarker effect sizes require revision even if model passes',()=>{const fs=structuredClone(findings);fs[0].statement='HbA1c (-0.18) and LDL (-0.10) decreased.';const cs=structuredClone(claims);cs[0].statement=fs[0].statement;const d=assessBatch(fs,audit(),sources,cs);assert.equal(d[0].decision,'REVISE');assert.equal(d[0].checks.numbers_and_risk,'REVISE')});
+test('one invalid rewrite is rejected alone and its finding keeps the original statement',()=>{const raw={findings:findings.map((f,i)=>({id:f.id,statement:i===0?'This cures it, take 50 mg daily.':f.statement+' Revised.'}))};const r=revisionResults(raw,findings);assert.equal(r.revised.length,findings.length-1);assert.ok(!r.revised.some(x=>x.id===findings[0].id));assert.match(r.problems[0],/forbidden wording "cures"/);const missing=revisionResults({findings:[]},findings);assert.equal(missing.revised.length,0);assert.equal(missing.problems.length,findings.length)});

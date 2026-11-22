@@ -34,7 +34,7 @@ test('calendar overflow date rejected before writes',async()=>{const r=await har
 test('null request returns validation error',async()=>{const r=await harness({body:null});assert.equal(r.status,400);assert.equal(r.writes.length,0)});
 test('upstream outage fails execution without storing dossier',async()=>{const r=await harness({body:valid});assert.equal(r.status,500);assert.equal(r.writes.filter(x=>x.table==='medical_research_dossiers').length,0);assert.equal(r.writes.at(-1).value.status,'FAILED')});
 
-function mockResearch({abstract=true,unknownCitation=false,truncated=false}={}) {
+function mockResearch({abstract=true,unknownCitation=false,truncated=false,moreOnRetry=false}={}) {
  let searches=0;let modelCalls=0;
  const fetchImpl=async(url,options)=>{
   const u=new URL(url);
@@ -42,13 +42,13 @@ function mockResearch({abstract=true,unknownCitation=false,truncated=false}={}) 
   if(u.pathname.endsWith('esummary.fcgi')){const id=u.searchParams.get('id');return Response.json({result:{[id]:{title:({1:'Physical activity guidelines for healthy adults',2:'Sleep duration recommendations for healthy adults',3:'Healthy dietary patterns systematic review',4:'Sedentary behavior and sitting breaks systematic review',5:'Safety and adverse events of yoga systematic review',6:'Water intake and hydration status systematic review'}[id]||'Physical activity guidelines for healthy adults'),authors:[],pubdate:'2025',pubtype:['Systematic Review']}}})}
   if(u.pathname.endsWith('efetch.fcgi'))return new Response('<PubmedArticleSet>'+u.searchParams.get('id').split(',').map(id=>'<PubmedArticle><PMID>'+id+'</PMID>'+(abstract?'<Abstract><AbstractText>Healthy adult routines were studied. Evidence is limited.</AbstractText></Abstract>':'')+'</PubmedArticle>').join('')+'</PubmedArticleSet>');
   if(u.hostname==='api.deepseek.com'){
-   modelCalls++;const sent=JSON.parse(options.body);const context=JSON.parse(sent.messages[1].content);assert.ok(context.sources.every(x=>x.abstract_text));
-   return Response.json({usage:{prompt_tokens:120,completion_tokens:80,total_tokens:200},choices:[{finish_reason:truncated?'length':'stop',message:{content:JSON.stringify({medical_summary:'Draft research only',medical_claims:[{statement:'Evidence remains limited.',source_ids:[unknownCitation?'PMID:999':context.sources[0].source_id],verification_status:'VERIFIED',evidence_strength:'HIGH'}]})}}]});
+   modelCalls++;const sent=JSON.parse(options.body);if(modelCalls===2)assert.match(sent.messages[0].content,/at least three are required/);const context=JSON.parse(sent.messages[1].content);assert.ok(context.sources.every(x=>x.abstract_text));
+   return Response.json({usage:{prompt_tokens:120,completion_tokens:80,total_tokens:200},choices:[{finish_reason:truncated?'length':'stop',message:{content:JSON.stringify({medical_summary:'Draft research only',medical_claims:(moreOnRetry&&modelCalls===2?context.sources.slice(0,3):context.sources.slice(0,1)).map((src,i)=>({statement:'Evidence remains limited '+(i+1)+'.',source_ids:[unknownCitation?'PMID:999':src.source_id],verification_status:'VERIFIED',evidence_strength:'HIGH'}))})}}]});
   }throw Error('unexpected URL');
  };return {fetchImpl,get modelCalls(){return modelCalls}};
 }
 test('end-to-end draft persists sources and unverified claims, without approving content',async()=>{
- const mock=mockResearch();const r=await harness({body:valid,fetchImpl:mock.fetchImpl});assert.equal(r.status,200);assert.equal(r.body.source_count,6);assert.equal(mock.modelCalls,1);
+ const mock=mockResearch();const r=await harness({body:valid,fetchImpl:mock.fetchImpl});assert.equal(r.status,200);assert.equal(r.body.source_count,6);assert.equal(mock.modelCalls,2);
  const d=r.writes.find(x=>x.table==='medical_research_dossiers').value.dossier;
  assert.equal(d.agent03_handoff_allowed,false);assert.equal(d.requires_medical_review,true);assert.equal(d.medical_claims[0].verification_status,'UNVERIFIED');assert.equal(d.recommended_next_step,'MANUAL_SOURCE_VERIFICATION');assert.ok(d.evidence_sources.every(x=>x.abstract_text));
  assert.equal(r.writes.filter(x=>['content_items','topic_briefs','pb_tasks'].includes(x.table)).length,0);assert.equal(r.writes.at(-1).value.status,'COMPLETED');
@@ -97,8 +97,9 @@ test('invalid model JSON fails without dossier',async()=>{
 test('successful dossier records bounded public usage and runtime provenance',async()=>{
  const mock=mockResearch();const r=await harness({body:valid,fetchImpl:mock.fetchImpl});assert.equal(r.status,200);
  const d=r.writes.find(x=>x.table==='medical_research_dossiers').value.dossier;
- assert.equal(d.execution_audit.usage.total_tokens,200);assert.equal(d.execution_audit.usage_available,true);
+ assert.equal(d.execution_audit.usage.total_tokens,400);assert.equal(d.execution_audit.usage_available,true);
  assert.equal(d.execution_audit.runtime_revision,'agent02-routine-quality-20261026');
  assert.ok(d.execution_audit.elapsed_ms>=0);assert.equal(d.execution_audit.abstract_bearing_sources,6);
  assert.equal(JSON.stringify(d).includes('test-key'),false);
 });
+test('a draft with fewer than three claims gets one more synthesis and keeps the richer valid draft',async()=>{const mock=mockResearch({moreOnRetry:true});const r=await harness({body:valid,fetchImpl:mock.fetchImpl});assert.equal(r.status,200);assert.equal(mock.modelCalls,2);const d=r.writes.find(x=>x.table==='medical_research_dossiers').value.dossier;assert.equal(d.medical_claims.length,3);assert.ok(d.medical_claims.every(c=>c.verification_status==='UNVERIFIED'))});

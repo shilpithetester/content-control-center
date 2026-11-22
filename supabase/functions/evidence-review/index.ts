@@ -53,7 +53,7 @@ Deno.serve(async(req:Request)=>{
   if(!summaryResponse.ok)throw Error('PubMed identity service failed');
   const metadata=(await summaryResponse.json()).result||{};
   const abstractResponse=await fetchEvidence('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?'+new URLSearchParams({db:'pubmed',id:ids,retmode:'xml'}));
-  if(!abstractResponse.ok)throw Error('PubMed abstract service failed');
+  if(!abstractResponse.ok)throw Error('PubMed abstract service failed (HTTP '+abstractResponse.status+'); retry shortly');
   const abstractXml=await abstractResponse.text();
   const abstracts=parseAbstracts(abstractXml);
   const sources=wanted.map((id:any)=>{const meta=metadata[id.slice(5)];const original=originals.find((s:any)=>s.source_id===id);return {source_id:id,title:String(meta?.title||''),identity_verified:!!meta&&!!original&&normalize(meta.title)===normalize(original.title),retracted:/retracted publication|retraction of publication/i.test((meta?.pubtype||[]).join(' ')),abstract_text:abstracts.get(id)||'',publication_date:String(meta?.pubdate||'')};});

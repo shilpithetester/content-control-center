@@ -11,7 +11,24 @@ export function inputPacket(record,execution){
  const ids=new Set();for(const f of findings){if(ids.has(f.id)||!f.id||!f.statement||!f.claim_ids?.length||f.claim_ids.some(id=>!claims.has(id)))throw Error('Invalid/excluded finding input');ids.add(f.id);const expected=[...new Set(f.claim_ids.flatMap(id=>claims.get(id).source_ids))];if(expected.some(id=>!p.sources.some(s=>s.source_id===id&&s.abstract_text)))throw Error('Missing accepted source');f.source_ids=expected;}
  return {findings,claims:[...claims.values()],sources:p.sources,context:p.context||d.context,evidence_gaps:d.evidence_gaps||[]};
 }
-export const forbidden=s=>/\b(cures?|guaranteed|prescribe|diagnose)\b|\b\d+(?:\.\d+)?\s*(?:mg|mcg|milligrams?|tablets?)\b|\b(?:stop|discontinue|replace|increase|reduce|start|take)\b.{0,45}\b(?:medication|medicine|drug|dose)\b/i.test(s);
+export const FORBIDDEN_RE=/\b(cures?|guaranteed|prescribe|diagnose)\b|\b\d+(?:\.\d+)?\s*(?:mg|mcg|milligrams?|tablets?)\b|\b(?:stop|discontinue|replace|increase|reduce|start|take)\b.{0,45}\b(?:medication|medicine|drug|dose)\b/i;
+export const forbidden=s=>FORBIDDEN_RE.test(s);
+// Per-finding revision check: every rule of validateRevision, but one bad rewrite only rejects that rewrite (the finding keeps its original, still-flagged statement) instead of aborting the whole safety run.
+export function revisionResults(raw,original){
+ const problems=[],revised=[],seen=new Set();
+ for(const x of Array.isArray(raw?.findings)?raw.findings:[]){
+  const f=original.find(f=>f.id===x?.id);
+  if(!f){problems.push('unknown finding id '+JSON.stringify(x?.id));continue;}
+  if(seen.has(x.id)){problems.push(x.id+': returned more than once');continue;}
+  seen.add(x.id);
+  if(typeof x.statement!=='string'||!x.statement.trim()){problems.push(x.id+': empty statement');continue;}
+  if(x.statement.length>900){problems.push(x.id+': statement longer than 900 characters');continue;}
+  const m=x.statement.match(FORBIDDEN_RE);if(m){problems.push(x.id+': forbidden wording "'+m[0]+'" (no cure/guarantee/prescribe/diagnose, dose amounts or medication-change wording)');continue;}
+  revised.push({...f,statement:x.statement});
+ }
+ for(const f of original)if(!seen.has(f.id))problems.push(f.id+': missing from the revision');
+ return {revised,problems};
+}
 export function assessBatch(findings,review,sources,claims){
  if(!Array.isArray(review?.findings)||review.findings.length!==findings.length)throw Error('Complete claim safety review required');
  const seen=new Set();return review.findings.map(r=>{

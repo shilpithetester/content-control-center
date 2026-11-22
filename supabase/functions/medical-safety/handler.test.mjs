@@ -4,11 +4,11 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 import {webcrypto} from 'node:crypto';
-import {inputPacket,assessBatch,validateRevision,report,AXES,POLICY_VERSION,norm} from './safety-policy.mjs';
+import {inputPacket,assessBatch,validateRevision,revisionResults,report,AXES,POLICY_VERSION,norm} from './safety-policy.mjs';
 import {approvedPacket} from '../integrative-analysis/analysis-policy.mjs';
 import {claims,sources,findings,packet} from './fixtures.mjs';
 const id='5d45477b-eef6-4dc1-b189-b6be6475793b';
-async function run({authorized=true,missing=false,hold=false,holdAfter=false,stale=false,badHash=false,action='RUN',truncated=false,revise=false,sourceBad=false,wrongRelation=false}={}){
+async function run({authorized=true,missing=false,hold=false,holdAfter=false,stale=false,badHash=false,action='RUN',truncated=false,revise=false,sourceBad=false,wrongRelation=false,worseAfterRevision=false}={}){
  const hash=async x=>[...new Uint8Array(await webcrypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].map(x=>x.toString(16).padStart(2,'0')).join('');
  const parent={id:'parent',topic_brief_version:6,dossier:{claims}};
  const accepted={claims,sources};const review={id:'review',dossier_id:wrongRelation?'other':'parent',content_item_id:'content',decision:'APPROVED',review_source:'AUTOMATED_RESEARCH_EVIDENCE',findings:{status:'APPROVED_FOR_RESEARCH',approval_scope:'RESEARCH_ONLY',research_handoff_allowed:true,clinical_approval:false,publishing_allowed:false,dossier_sha256:await hash(parent.dossier),execution_id:'review-origin',accepted_claim_ids:claims.map(c=>c.claim_id),handoff:accepted}};
@@ -24,11 +24,11 @@ async function run({authorized=true,missing=false,hold=false,holdAfter=false,sta
  return {data:null};},single:async()=>({data:{id:table==='agent_executions'?'safety-execution':'safety-report'}}),then(resolve){resolve({data:[],error:null})}};return q}};
  const mockFetch=async(url,options)=>{network++;const b=JSON.parse(options.body);assert.equal(b.thinking.type,'disabled');const input=JSON.parse(b.messages[1].content);let out;
  if(b.messages[0].content.includes('You revise'))out={findings:input.findings.map(f=>({id:f.id,statement:f.statement}))};
- else{audits++;out={findings:input.findings.map((f,i)=>({id:f.id,decision:revise&&audits===1&&i===0?'REVISE':'PASS',reason:'Supported with original caveats',checks:Object.fromEntries(AXES.map(k=>[k,'PASS']))}))};}
+ else{audits++;out={findings:input.findings.map((f,i)=>({id:f.id,decision:(revise||worseAfterRevision)&&audits===1&&i===0?'REVISE':worseAfterRevision&&audits===2&&i<2?'REVISE':'PASS',reason:'Supported with original caveats',checks:Object.fromEntries(AXES.map(k=>[k,'PASS']))}))};}
  return Response.json({usage:{total_tokens:10},choices:[{finish_reason:truncated?'length':'stop',message:{content:JSON.stringify(out)}}]});};
  const fetchEvidence=async url=>url.includes('esummary')?Response.json({result:Object.fromEntries(sources.map(s=>[s.source_id.slice(5),{title:sourceBad?'wrong':s.title,pubtype:[],pubdate:'2026'}]))}):new Response('xml');
  const code=stripTypeScriptTypes(readFileSync(new URL('./index.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,''));
- vm.runInNewContext(code,{createClient:()=>db,inputPacket,assessBatch,validateRevision,report,AXES,POLICY_VERSION,norm,approvedPacket,fetchEvidence,parseAbstracts:()=>new Map(sources.map(s=>[s.source_id,s.abstract_text])),crypto:webcrypto,TextEncoder,Date,Request,Response,URLSearchParams,AbortSignal,fetch:mockFetch,Deno:{env:{get:()=> 'test-only'},serve:fn=>handler=fn}});
+ vm.runInNewContext(code,{createClient:()=>db,inputPacket,assessBatch,validateRevision,revisionResults,report,AXES,POLICY_VERSION,norm,approvedPacket,fetchEvidence,parseAbstracts:()=>new Map(sources.map(s=>[s.source_id,s.abstract_text])),crypto:webcrypto,TextEncoder,Date,Request,Response,URLSearchParams,AbortSignal,fetch:mockFetch,Deno:{env:{get:()=> 'test-only'},serve:fn=>handler=fn}});
  const r=await handler(new Request('https://example.test',{method:'POST',headers:{Authorization:'Bearer test'},body:JSON.stringify({action,analysis_id:id,content_id:'HT-0002'})}));return {status:r.status,body:await r.json(),writes,filters,network,audits};
 }
 test('unauthenticated and missing/other-owner analysis spend nothing',async()=>{for(const args of [{authorized:false},{missing:true}]){const r=await run(args);assert.ok([401,404].includes(r.status));assert.equal(r.network,0);assert.equal(r.writes.length,0)}});
@@ -41,3 +41,4 @@ test('truncated audit cannot persist a report',async()=>{const r=await run({trun
 test('HOLD during execution prevents report persistence',async()=>{const r=await run({holdAfter:true});assert.equal(r.status,500);assert.equal(r.writes.some(w=>w.table==='medical_safety_reports'),false)});
 
 test('cross-dossier review relationship rejected before paid work',async()=>{const r=await run({wrongRelation:true});assert.equal(r.status,422);assert.equal(r.network,0);assert.equal(r.writes.length,0)});
+test('a revision whose re-audit passes fewer findings never replaces the better audited result',async()=>{const r=await run({worseAfterRevision:true});assert.equal(r.status,200);const report=r.writes.find(w=>w.table==='medical_safety_reports').value.report;assert.equal(report.iterations[0].passed,2);assert.equal(report.iterations[1].passed,1);assert.equal(report.iterations[2].selected_attempt,1);assert.equal(report.quality.passed_findings,2);assert.equal(report.claim_decisions.filter(d=>d.decision==='PASS').length,2)});

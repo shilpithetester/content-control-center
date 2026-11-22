@@ -20,3 +20,5 @@ test('viewer-facing copy rejects internal workflow wording',()=>{const x=raw();x
 
 test('unsupported outcome or current guideline wording cannot pass in viewer copy',()=>{for(const text of ['A routine works better today','Kya kaam karta hai, kya nahi','Kya sach mein kaam karta hai','What guidelines say']){const x=raw();x.languages.english.hook=text;assert.throws(()=>validateStrategy(x,packet()))}});
 test('visual food details require evidence in that section',()=>{const x=raw();x.strategy.sections[0].visual_direction='Illustrate legumes and vegetables.';assert.throws(()=>validateStrategy(x,packet()),/Visual food detail/)});
+test('unapproved numbers are rejected with the field and number named',()=>{const x=raw();x.languages.english.hook='About 77 percent of people ask this.';assert.throws(()=>validateStrategy(x,safetyPacket(record,origin)),/english\.hook uses 77/)});
+test('effect-claim wording names the exact phrase that must be rewritten',()=>{const x=raw();x.languages.english.titles[0]='Which routine works better?';assert.throws(()=>validateStrategy(x,safetyPacket(record,origin)),/matched "works better"/)});
