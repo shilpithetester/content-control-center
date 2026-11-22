@@ -16,3 +16,8 @@ test('duplicate source IDs deduplicated',()=>assert.deepEqual(validateClaims({..
 test('verified claims still require review decision',()=>assert.equal(handoffAllowed({research_status:'APPROVED_FOR_HANDOFF',requires_medical_review:true,medical_claims:[{verification_status:'VERIFIED'}]}),false));
 test('unverified claim blocks approved dossier',()=>assert.equal(handoffAllowed({research_status:'APPROVED_FOR_HANDOFF',requires_medical_review:false,medical_claims:[{verification_status:'UNVERIFIED'}]}),false));
 
+
+test('an empty claims draft explains that the evidence was too thin', async () => {
+  const { validateClaims } = await import('./safety-gate.mjs');
+  assert.throws(() => validateClaims({ medical_summary: 'x', medical_claims: [] }, [{ source_id: 'PMID:1' }]), /No supportable medical claim found in the 1 available abstract/);
+});
