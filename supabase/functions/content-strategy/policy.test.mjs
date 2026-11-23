@@ -29,3 +29,8 @@ test('an over-long field is reported with its exact path so it can be shortened 
  const missing=raw();delete missing.languages.english.cta;
  assert.throws(()=>validateStrategy(missing,p),e=>!e.path&&/english language strategy: cta is missing/.test(e.message));
 });
+test('a MedlinePlus source ID in copy is a known source, and its digits are not read as a number',()=>{
+ const p=packet();p.sources.push({source_id:'MEDLINEPLUS:covid19',title:'COVID-19',publication_date:''});
+ const ok=raw();ok.strategy.objective='Explain the research (see MEDLINEPLUS:covid19).';assert.doesNotThrow(()=>validateStrategy(ok,p));
+ const bad=raw();bad.strategy.objective='Explain the research (see MEDLINEPLUS:hepatitis2).';assert.throws(()=>validateStrategy(bad,p),/Unknown source referenced/);
+});
