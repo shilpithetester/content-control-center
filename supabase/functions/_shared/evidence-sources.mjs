@@ -1,17 +1,36 @@
 // Evidence source registry and connectors.
-// WHICH sources are used (on/off, priority, limits, approved domains) is configuration, read from the public.evidence_sources table.
+// WHICH sources are used (on/off, role, priority, limits, approved domains) is configuration, read from the public.evidence_sources table.
 // HOW a source is searched and re-verified is code: each connector type below is fixed, and its hosts are a hard floor that no table row can widen.
 import { fetchEvidence, parseAbstracts } from '../medical-research/evidence-utils.mjs';
 
 export const CONNECTORS = {
   pubmed: {
+    label: 'PubMed',
     hosts: ['eutils.ncbi.nlm.nih.gov', 'pubmed.ncbi.nlm.nih.gov'],
     roles: ['RESEARCH'],
     idPattern: /^PMID:\d+$/,
+    idSearch: 'PMID:\\d+',
+  },
+  // MedlinePlus (US National Library of Medicine) plain-language health topic summaries: background, warning signs, when to seek care.
+  medlineplus: {
+    label: 'MedlinePlus',
+    hosts: ['wsearch.nlm.nih.gov'],
+    roles: ['BACKGROUND'],
+    idPattern: /^MEDLINEPLUS:[a-z0-9]+$/,
+    idSearch: 'MEDLINEPLUS:[a-z0-9]+',
   },
 };
-export const ROLES = ['RESEARCH', 'GUIDANCE'];
+// RESEARCH: studies with results. BACKGROUND: plain-language overviews. GUIDANCE: official recommendations (curated library, later phase).
+export const ROLES = ['RESEARCH', 'BACKGROUND', 'GUIDANCE'];
 const HOSTNAME = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+// Maximum number of source IDs re-verified in one call (research limit 12 plus background documents).
+export const MAX_VERIFIED_SOURCES = 20;
+
+// Every source ID format any connector produces. Agents use this instead of assuming PubMed IDs.
+export const SOURCE_ID_SEARCH = new RegExp('\\b(?:' + Object.values(CONNECTORS).map(c => c.idSearch).join('|') + ')\\b', 'gi');
+export const findSourceIds = text => String(text || '').match(new RegExp(SOURCE_ID_SEARCH.source, 'gi')) || [];
+// Removes source IDs so the digits inside an ID are never read as a numeric fact.
+export const stripSourceIds = text => String(text || '').replace(new RegExp(SOURCE_ID_SEARCH.source, 'gi'), ' ');
 
 // Validates the table rows against the code floor. Invalid enabled rows are reported and never used.
 export function resolveSources(rows) {
@@ -21,6 +40,7 @@ export function resolveSources(rows) {
     const code = String(row.code || '');
     const connector = CONNECTORS[row.connector_type];
     const domains = Array.isArray(row.allowed_domains) ? row.allowed_domains.map(d => String(d).toLowerCase()) : [];
+    const minDocs = row.min_documents ?? 0;
     const problem =
       !/^[a-z][a-z0-9_]{1,39}$/.test(code) ? 'invalid code' :
       !connector ? 'unsupported connector_type ' + JSON.stringify(row.connector_type) :
@@ -29,11 +49,12 @@ export function resolveSources(rows) {
       domains.some(d => !HOSTNAME.test(d)) ? 'allowed_domains must be plain host names' :
       domains.some(d => !connector.hosts.includes(d)) ? 'allowed_domains outside the hosts the ' + row.connector_type + ' connector may use' :
       !Number.isSafeInteger(row.max_documents) || row.max_documents < 1 || row.max_documents > 12 ? 'max_documents must be 1..12' :
+      !Number.isSafeInteger(minDocs) || minDocs < 0 || minDocs > row.max_documents ? 'min_documents must be 0..max_documents' :
       !Number.isSafeInteger(row.priority) ? 'priority must be an integer' :
       row.max_age_years != null && (!Number.isSafeInteger(row.max_age_years) || row.max_age_years < 1 || row.max_age_years > 50) ? 'max_age_years must be 1..50' : '';
     if (problem) { rejected.push({ code, reason: problem }); continue; }
     sources.push({ code, name: String(row.name || code), connector_type: row.connector_type, role: row.role, priority: row.priority,
-      max_documents: row.max_documents, allowed_domains: domains, max_age_years: row.max_age_years ?? null, region: String(row.region || 'GLOBAL') });
+      max_documents: row.max_documents, min_documents: minDocs, allowed_domains: domains, max_age_years: row.max_age_years ?? null, region: String(row.region || 'GLOBAL') });
   }
   sources.sort((a, b) => a.priority - b.priority || a.code.localeCompare(b.code));
   return { sources, rejected, config_version: fingerprint(sources) };
@@ -46,6 +67,11 @@ export function fingerprint(value) {
   return 'src-' + h.toString(16).padStart(8, '0');
 }
 
+export async function sha256(text) {
+  const bytes = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text || '')));
+  return [...new Uint8Array(bytes)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
 // Every request a connector makes must go to an approved host of that source.
 function guardedUrl(source, url) {
   const host = new URL(url).hostname.toLowerCase();
@@ -53,8 +79,67 @@ function guardedUrl(source, url) {
   return url;
 }
 const asStrings = x => Array.isArray(x) ? x.filter(v => typeof v === 'string' && v.trim().length > 0) : [];
+const label = source => CONNECTORS[source.connector_type]?.label || source.connector_type;
 
+// ---------- MedlinePlus ----------
+const xmlUnescape = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+// Search-highlight <span> tags are removed without a gap (they sit inside words and vary per query); block tags become a space.
+const htmlText = s => xmlUnescape(xmlUnescape(s).replace(/<\/?span\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (_, n) => {
+  const cp = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n);
+  return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
+}).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+// The XML escapes the page HTML once, so real tags become &lt;...&gt; while literal "<" in text stays escaped twice: tags are removed after one unescape.
+export function parseMedlinePlus(xml) {
+  const out = [];
+  for (const doc of String(xml).matchAll(/<document\b[^>]*\burl="([^"]+)"[^>]*>([\s\S]*?)<\/document>/g)) {
+    const url = xmlUnescape(doc[1]);
+    const slug = url.match(/^https:\/\/medlineplus\.gov\/([a-z0-9]+)\.html$/)?.[1];
+    if (!slug) continue; // English health topic pages only
+    const field = name => [...doc[2].matchAll(new RegExp('<content name="' + name + '">([\\s\\S]*?)</content>', 'g'))].map(m => htmlText(m[1]));
+    const title = field('title')[0] || '', text = field('FullSummary')[0] || '';
+    if (title && text) out.push({ slug, url, title, organization: field('organizationName')[0] || 'National Library of Medicine', text: text.slice(0, 4000) });
+  }
+  return out;
+}
+const STOP = new Set('a an and are best can do does for from how i in is it its my of on or the their them to tips ways what when which with your you reduce reducing control controlling relief benefit benefits improve improving guide intake manage managing natural naturally simple daily role effect effects better'.split(' '));
+export const keyWords = topic => String(topic || '').toLowerCase().replace(/[^\p{L}\p{N}\s-]+/gu, ' ').split(/\s+/).filter(w => (w.length > 1 || /\d/.test(w)) && !STOP.has(w));
+// Ranks pages by how many topic key words (or their stems) appear in the title, then in the summary.
+const topicStems = topic => keyWords(topic).map(w => w.replace(/(?:ers|ing|ies|es|s)$/, '')).filter(w => w.length > 2);
+export const titleMatches = (doc, topic) => topicStems(topic).some(w => doc.title.toLowerCase().includes(w));
+export function rankByTopic(docs, topic) {
+  const stems = topicStems(topic);
+  const score = d => { const t = d.title.toLowerCase(), x = d.text.toLowerCase(); return stems.reduce((n, w) => n + (t.includes(w) ? 10 : 0) + (x.includes(w) ? 1 : 0), 0); };
+  return docs.map((d, i) => ({ d, i, s: score(d) })).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.d);
+}
+// MedlinePlus requires every word to match, so a long topic sentence finds nothing. Try the topic, then its key words, then the key words joined with OR.
+export function medlinePlusQueries(topic) {
+  const clean = String(topic || '').toLowerCase().replace(/[^\p{L}\p{N}\s-]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  const words = keyWords(clean);
+  return [...new Set([clean, words.join(' '), words.slice(0, 3).join(' '), words.join(' OR ')].filter(q => q && q.length >= 3))];
+}
+async function medlinePlusSearch(source, term, max, { fetcher, signal }) {
+  const response = await fetcher(guardedUrl(source, 'https://wsearch.nlm.nih.gov/ws/query?' + new URLSearchParams({ db: 'healthTopics', term, retmax: String(max) })), { signal });
+  if (!response.ok) throw new Error('MedlinePlus search HTTP ' + response.status);
+  return parseMedlinePlus(await response.text());
+}
+async function medlinePlusRecord(source, doc) {
+  return { source_id: 'MEDLINEPLUS:' + doc.slug, title: doc.title, authors_or_organization: doc.organization, publisher_or_journal: 'MedlinePlus (U.S. National Library of Medicine)',
+    publication_date: '', accessed_at: new Date().toISOString(), url: doc.url, doi_or_identifier: doc.url, document_type: 'MedlinePlus health topic summary (consumer health overview, not a study)',
+    verification_status: 'METADATA_VERIFIED_CONTENT_UNREVIEWED', abstract_text: doc.text, abstract_retrieval_status: 'SUMMARY_RETRIEVED_UNVERIFIED', content_sha256: await sha256(doc.text) };
+}
+
+// ---------- Search ----------
+// `query` is a PubMed query for research sources and the plain topic text for background sources.
 export async function searchSource(source, query, max, cutoff, { fetcher = fetchEvidence, signal } = {}) {
+  if (source.connector_type === 'medlineplus') {
+    // Every step of the ladder is searched (the first non-empty step can be poor), results are merged, ranked by title match,
+    // and pages whose title shares no topic key word are dropped unless nothing better exists.
+    const seen = new Map();
+    for (const term of medlinePlusQueries(query)) for (const d of await medlinePlusSearch(source, term, 10, { fetcher, signal })) if (!seen.has(d.slug)) seen.set(d.slug, d);
+    const ranked = rankByTopic([...seen.values()], query);
+    const onTopic = ranked.filter(d => titleMatches(d, query));
+    return Promise.all((onTopic.length ? onTopic : ranked).slice(0, max).map(d => medlinePlusRecord(source, d)));
+  }
   if (source.connector_type !== 'pubmed') throw new Error('No search connector for ' + source.connector_type);
   const params = new URLSearchParams({ db: 'pubmed', term: query, retmode: 'json', retmax: String(max), sort: 'relevance', datetype: 'pdat', mindate: '1900/01/01', maxdate: cutoff.replaceAll('-', '/') });
   const search = await fetcher(guardedUrl(source, 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?' + params), { signal });
@@ -71,9 +156,10 @@ export async function searchSource(source, query, max, cutoff, { fetcher = fetch
   });
 }
 
-// Adds the abstract text the model is allowed to read. A failed download never throws; it is reported in `error`.
+// Adds the text the model is allowed to read. A failed download never throws; it is reported in `error`.
 export async function fetchSourceContent(source, records, { fetcher = fetchEvidence, signal } = {}) {
   if (!records.length) return { records, error: '' };
+  if (source.connector_type === 'medlineplus') return { records, error: '' }; // the summary text arrives with the search result
   if (source.connector_type !== 'pubmed') throw new Error('No content connector for ' + source.connector_type);
   const ids = records.map(s => s.source_id.replace('PMID:', '')).filter(id => /^\d+$/.test(id));
   try {
@@ -82,16 +168,54 @@ export async function fetchSourceContent(source, records, { fetcher = fetchEvide
     const byId = parseAbstracts(await response.text());
     return { error: '', records: records.map(s => ({ ...s, abstract_text: byId.get(s.source_id) || '', abstract_retrieval_status: byId.has(s.source_id) ? 'ABSTRACT_RETRIEVED_UNVERIFIED' : 'ABSTRACT_UNAVAILABLE' })) };
   } catch (error) {
-    return { error: String(error), records: records.map(s => ({ ...s, abstract_text: '', abstract_retrieval_status: 'ABSTRACT_FETCH_FAILED' })) };
+    return { error: label(source) + ': ' + String(error), records: records.map(s => ({ ...s, abstract_text: '', abstract_retrieval_status: 'ABSTRACT_FETCH_FAILED' })) };
   }
 }
 
 export const sourceConnector = id => Object.entries(CONNECTORS).find(([, c]) => c.idPattern.test(String(id)))?.[0] || null;
 
+// ---------- Combining several sources ----------
+const titleKey = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// The same document reached twice (same ID, or the same title from another source) is kept once, first source wins.
+export function dedupeRecords(records) {
+  const ids = new Set(), titles = new Set(), kept = [];
+  for (const r of records) { const t = titleKey(r.title); if (ids.has(r.source_id) || (t && titles.has(t))) continue; ids.add(r.source_id); if (t) titles.add(t); kept.push(r); }
+  return kept;
+}
+// Marks each claim with the sources behind it. A claim backed by two or more different sources is MULTI_SOURCE (each still needs its own exact quote in review).
+export function annotateCorroboration(claims, sources) {
+  const byId = new Map(sources.map(s => [s.source_id, s]));
+  return claims.map(c => {
+    const codes = [...new Set(c.source_ids.map(id => byId.get(id)?.source_code).filter(Boolean))];
+    const roles = [...new Set(c.source_ids.map(id => byId.get(id)?.source_role).filter(Boolean))];
+    return { ...c, source_codes: codes, source_roles: roles, corroboration: codes.length >= 2 ? 'MULTI_SOURCE' : 'SINGLE_SOURCE' };
+  });
+}
+// Disagreements between sources are kept and passed on as evidence gaps, never silently resolved. Each must name two or more supplied sources.
+export function validateConflicts(raw, sources) {
+  const known = new Set(sources.map(s => s.source_id));
+  return (Array.isArray(raw) ? raw : []).flatMap(c => {
+    const ids = [...new Set(Array.isArray(c?.source_ids) ? c.source_ids.filter(id => known.has(id)) : [])];
+    const description = typeof c?.description === 'string' ? c.description.trim().slice(0, 600) : '';
+    return ids.length >= 2 && description ? [{ topic: String(c.topic || '').slice(0, 160), source_ids: ids, description }] : [];
+  }).slice(0, 10);
+}
+// Per-source counts recorded in the dossier, plus the minimum-mix rule: a source with min_documents > 0 must contribute that many readable documents.
+export function sourceMix(sources, records, claims, failures = {}) {
+  const mix = sources.map(s => {
+    const own = records.filter(r => r.source_code === s.code);
+    return { code: s.code, role: s.role, retrieved: own.length, readable: own.filter(r => r.abstract_text?.trim()).length,
+      cited_by_claims: claims.filter(c => c.source_ids.some(id => own.some(r => r.source_id === id))).length, min_documents: s.min_documents || 0, ...(failures[s.code] ? { error: failures[s.code] } : {}) };
+  });
+  const short = mix.filter(m => m.readable < m.min_documents);
+  return { mix, short };
+}
+
+// ---------- Re-verification ----------
 // Fresh re-check used by the evidence review and Agent 04: identity (title still matches), retraction and current text.
 // It depends only on the code connectors, so it works for every stored source ID even if a source was later switched off for new research.
 export async function verifySources(wanted, originals, { fetcher = fetchEvidence, normalize } = {}) {
-  if (!Array.isArray(wanted) || !wanted.length || wanted.length > 12 || !wanted.every(id => sourceConnector(id))) throw new Error('Invalid source identifiers');
+  if (!Array.isArray(wanted) || !wanted.length || wanted.length > MAX_VERIFIED_SOURCES || !wanted.every(id => sourceConnector(id))) throw new Error('Invalid source identifiers');
   const out = new Map();
   const pubmedIds = wanted.filter(id => sourceConnector(id) === 'pubmed');
   if (pubmedIds.length) {
@@ -108,6 +232,23 @@ export async function verifySources(wanted, originals, { fetcher = fetchEvidence
       out.set(id, { source_id: id, title: String(meta?.title || ''), identity_verified: !!meta && !!original && normalize(meta.title) === normalize(original.title),
         retracted: /retracted publication|retraction of publication/i.test((meta?.pubtype || []).join(' ')), abstract_text: abstracts.get(id) || '', publication_date: String(meta?.pubdate || '') });
     }
+  }
+  // MedlinePlus has no lookup by ID: search by the stored title and accept only the same page URL. The fresh summary replaces the stored text,
+  // and content_changed records whether it differs from what Agent 02 read.
+  const medlineIds = wanted.filter(id => sourceConnector(id) === 'medlineplus');
+  const medline = { code: 'medlineplus', connector_type: 'medlineplus', allowed_domains: CONNECTORS.medlineplus.hosts };
+  for (const id of medlineIds) {
+    const original = (originals || []).find(s => s.source_id === id), slug = id.slice(12);
+    let doc = null;
+    for (const term of [original?.title, slug].filter(Boolean)) {
+      const response = await fetcher(guardedUrl(medline, 'https://wsearch.nlm.nih.gov/ws/query?' + new URLSearchParams({ db: 'healthTopics', term, retmax: '20' })));
+      if (!response.ok) throw new Error('MedlinePlus identity service failed (HTTP ' + response.status + '); retry shortly');
+      doc = parseMedlinePlus(await response.text()).find(d => d.slug === slug) || null;
+      if (doc) break;
+    }
+    const fresh = doc ? await sha256(doc.text) : '';
+    out.set(id, { source_id: id, title: doc?.title || '', identity_verified: !!doc && !!original && normalize(doc.title) === normalize(original.title), retracted: false,
+      abstract_text: doc?.text || '', publication_date: original?.publication_date || '', content_changed: !!doc && !!original?.content_sha256 && fresh !== original.content_sha256 });
   }
   return wanted.map(id => out.get(id));
 }

@@ -1,4 +1,5 @@
 import {stripNamedTerms} from '../_shared/medical-terms.mjs';
+import {stripSourceIds} from '../_shared/evidence-sources.mjs';
 export const CONTRACT_VERSION=1;
 export const DOMAINS=['conventional_care','nutrition','yoga_movement','sleep_lifestyle','naturopathy','precautions','combined_approach','evidence_gaps'];
 export const norm=x=>String(x||'').normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
@@ -44,7 +45,7 @@ export function validateAnalysis(raw,packet){
    if(!Array.isArray(f.claim_ids)||!f.claim_ids.length||f.claim_ids.some(id=>!claimMap.has(id)))throw Error('Unsupported input claim reference: '+where+' must cite only accepted claim_ids ('+[...claimMap.keys()].join(', ')+').');
    const claims=[...new Set(f.claim_ids)].map(id=>claimMap.get(id));
    if(!Array.isArray(f.support_quotes)||!f.support_quotes.length||f.support_quotes.some(q=>!f.claim_ids.includes(q.claim_id)||norm(q.quote).length<25||!norm(claimMap.get(q.claim_id)?.statement).includes(norm(q.quote)))||f.claim_ids.some(id=>!f.support_quotes.some(q=>q.claim_id===id)))throw Error('Supporting quote mismatch: '+where+' needs one exact excerpt (25+ characters) copied from each cited claim statement.');
-   const context=claims.map(c=>c.statement).join(' '),numbers=stripNamedTerms(f.statement,packet.claims.map(c=>c.statement).join(' ')).replace(/\bC\d+\b|\bPMID:\d+\b|\bA03_[a-z_]+_\d+\b/gi,' ').match(/\d+(?:\.\d+)?/g)||[];
+   const context=claims.map(c=>c.statement).join(' '),numbers=stripSourceIds(stripNamedTerms(f.statement,packet.claims.map(c=>c.statement).join(' '))).replace(/\bC\d+\b|\bPMID:\d+\b|\bA03_[a-z_]+_\d+\b/gi,' ').match(/\d+(?:\.\d+)?/g)||[];
    const invented=numbers.filter(n=>!new RegExp('(?:^|[^0-9])'+n.replace('.','\\.')+'(?:$|[^0-9])').test(context));
    if(invented.length)throw Error('Invented numeric fact: '+where+' uses '+[...new Set(invented)].join(', ')+' which does not appear in its cited claims ('+[...new Set(f.claim_ids)].join(', ')+'). Use only numbers copied from the cited claim statements, cite the claim that contains the number, or describe it without numbers.');
    return {id:findingId,statement:f.statement,claim_ids:[...new Set(f.claim_ids)],support_quotes:f.support_quotes,source_ids:[...new Set(claims.flatMap(c=>c.source_ids))],applicable_populations:[...new Set(claims.map(c=>c.applicable_population).filter(Boolean))],limitations:[...new Set(claims.map(c=>c.caveats).filter(Boolean))],clinical_approval:false};
