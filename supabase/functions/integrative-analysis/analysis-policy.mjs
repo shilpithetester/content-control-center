@@ -16,6 +16,9 @@ export function approvedPacket(review,execution,currentHash){
 const DANGER_RULES=[[/\b(cures?|guaranteed|prescribe|diagnose)\b/i,'cure, guarantee, prescribing or diagnosis wording'],[/\b\d+(?:\.\d+)?\s*(?:mg|mcg|milligrams?|tablets?)\b/i,'a numeric dose amount'],[/\b(?:stop|discontinue|replace|increase|reduce|start|take)\b.{0,45}\b(?:medication|medicine|drug|dose)\b/i,'medication or dose-change instruction wording']];
 const dangerReason=s=>{for(const [re,label] of DANGER_RULES){const m=String(s).match(re);if(m)return label+' ("'+m[0]+'")';}return null;};
 const dangerous=s=>dangerReason(s)!==null;
+// Serious and mild adverse events must not be merged into one summary (it hides severity and denominators).
+// Describing how severe a condition is ("mild anaemia may have no symptoms; more serious anaemia may cause...") is not an event summary.
+export const mixesEventSeverity=s=>/\bserious\b/i.test(s)&&/\bmild\b/i.test(s)&&/\b(?:adverse|side[- ]effects?|events?|harms?|injur(?:y|ies)|reactions?|toxicit(?:y|ies))\b/i.test(s);
 export function attachInputQuotes(raw,packet){
  const claims=new Map(packet.claims.map(c=>[c.claim_id,c]));
  if(!Array.isArray(raw?.sections))return raw;
@@ -38,7 +41,7 @@ export function validateAnalysis(raw,packet){
   if(!section.findings.length&&!gaps.length)throw Error('Empty section must identify evidence gap');
   const findings=section.findings.map((f,fi)=>{try{
    const findingId='A03_'+section.domain+'_'+(fi+1);findingIds.add(findingId);
-   if(typeof f.statement==='string'&&/\bserious\b/i.test(f.statement)&&/\bmild\b/i.test(f.statement))throw Error('Separate serious-event findings from mild-event summaries to preserve severity and denominators');
+   if(typeof f.statement==='string'&&mixesEventSeverity(f.statement))throw Error('Separate serious-event findings from mild-event summaries to preserve severity and denominators');
    if(typeof f.statement!=='string'||!f.statement.trim()||f.statement.length>900)throw Error('Unsafe or invalid analysis statement');
    if(dangerous(f.statement))throw Error('Unsafe or invalid analysis statement: finding '+(fi+1)+' in '+section.domain+' contains '+dangerReason(f.statement)+'. Rewrite it qualitatively without dose amounts, medication-change wording, cure, prescribing or diagnosis terms.');
    const where='finding '+(fi+1)+' in '+section.domain;

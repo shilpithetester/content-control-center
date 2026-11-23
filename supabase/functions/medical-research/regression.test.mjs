@@ -13,18 +13,18 @@ test('empty claims cannot approve handoff', () => assert.equal(handoffAllowed({ 
 test('empty claims cannot become a completed research draft', () => assert.throws(() => validateClaims({medical_summary:'x',medical_claims:[]}, [{source_id:'PMID:1'}])));
 test('boolean is not a source limit', () => assert.throws(() => validateSourceLimit(true)));
 
-export async function harness({body, authorized=true, hold=false, fetchImpl=async()=>{throw Error('unexpected network')}, dataOverrides={}, sourceRows=[PUBMED_ROW], sourceError=null}={}) {
+export async function harness({body, authorized=true, hold=false, fetchImpl=async()=>{throw Error('unexpected network')}, dataOverrides={}, sourceRows=[PUBMED_ROW], sourceError=null, library=[], libraryError=null}={}) {
   const writes=[];
   const filters=[];
   let handler;
   const base={content_items:{id:'item-1',topic:'Healthy Daily Routine',hold},topic_briefs:{research_questions:['What helps healthy adults?'],search_queries:['healthy adults routine']},llm_settings:{provider:'deepseek',model:'deepseek-chat'},agent_executions:{id:'execution-1'},medical_research_dossiers:{id:'dossier-1',created_at:'2026-10-25'}};
   const client={auth:{getUser:async()=>({data:{user:authorized?{id:'owner-1'}:null},error:null})},from(table){
-    const q={select(){return q},eq(column,value){filters.push({table,column,value});return q},order(){return q},limit(){return q},insert(value){writes.push({table,action:'insert',value});return q},update(value){writes.push({table,action:'update',value});return q},maybeSingle:async()=>({data:Object.hasOwn(dataOverrides,table)?dataOverrides[table]:base[table],error:null}),single:async()=>({data:base[table],error:null}),then(resolve){resolve(table==='evidence_sources'?{data:sourceError?null:sourceRows,error:sourceError}:{data:[],error:null})}};return q;
+    const q={select(){return q},in(column,value){filters.push({table,column,value});return q},eq(column,value){filters.push({table,column,value});return q},order(){return q},limit(){return q},insert(value){writes.push({table,action:'insert',value});return q},update(value){writes.push({table,action:'update',value});return q},maybeSingle:async()=>({data:Object.hasOwn(dataOverrides,table)?dataOverrides[table]:base[table],error:null}),single:async()=>({data:base[table],error:null}),then(resolve){resolve(table==='evidence_sources'?{data:sourceError?null:sourceRows,error:sourceError}:table==='guidance_documents'?{data:libraryError?null:library,error:libraryError}:{data:[],error:null})}};return q;
   }};
   let source=readFileSync(new URL('./index.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
   source=stripTypeScriptTypes(source);
   const wrapFetch=(url,opts)=>fetchEvidence(url,opts,{fetcher:fetchImpl,sleep:async()=>{}});
-  const ctx={createClient:()=>client,routineSourceEligible,resolveSources,dedupeRecords,annotateCorroboration,validateConflicts,sourceMix,crypto:globalThis.crypto,TextEncoder,searchSource:(s,q,m,c,o)=>searchSource(s,q,m,c,{...o,fetcher:wrapFetch}),fetchSourceContent:(s,r,o)=>fetchSourceContent(s,r,{...o,fetcher:wrapFetch}),validateClaims,validateSourceLimit,parseAbstracts,fetchEvidence:(url,opts)=>fetchEvidence(url,opts,{fetcher:fetchImpl,sleep:async()=>{}}),Date,AbortSignal,Request,Response,URLSearchParams,AbortController,setTimeout,clearTimeout,console,fetch:fetchImpl,Deno:{env:{get:(key)=>key==='DEEPSEEK_API_KEY'?'test-key':'test'},serve:fn=>{handler=fn}}};
+  const ctx={createClient:()=>client,routineSourceEligible,resolveSources,dedupeRecords,annotateCorroboration,validateConflicts,sourceMix,LIBRARY_COLUMNS:'*',crypto:globalThis.crypto,TextEncoder,searchSource:(s,q,m,c,o)=>searchSource(s,q,m,c,{...o,fetcher:wrapFetch}),fetchSourceContent:(s,r,o)=>fetchSourceContent(s,r,{...o,fetcher:wrapFetch}),validateClaims,validateSourceLimit,parseAbstracts,fetchEvidence:(url,opts)=>fetchEvidence(url,opts,{fetcher:fetchImpl,sleep:async()=>{}}),Date,AbortSignal,Request,Response,URLSearchParams,AbortController,setTimeout,clearTimeout,console,fetch:fetchImpl,Deno:{env:{get:(key)=>key==='DEEPSEEK_API_KEY'?'test-key':'test'},serve:fn=>{handler=fn}}};
   vm.runInNewContext(source,ctx);
   const response=await handler(new Request('https://example.test',{method:'POST',headers:{Authorization:'Bearer test-token','Content-Type':'application/json'},body:JSON.stringify(body === undefined ? {} : body)}));
   return {status:response.status,body:await response.json(),writes,filters};
@@ -101,7 +101,7 @@ test('successful dossier records bounded public usage and runtime provenance',as
  const mock=mockResearch();const r=await harness({body:valid,fetchImpl:mock.fetchImpl});assert.equal(r.status,200);
  const d=r.writes.find(x=>x.table==='medical_research_dossiers').value.dossier;
  assert.equal(d.execution_audit.usage.total_tokens,400);assert.equal(d.execution_audit.usage_available,true);
- assert.equal(d.execution_audit.runtime_revision,'agent02-multi-source-20261124');
+ assert.equal(d.execution_audit.runtime_revision,'agent02-guidance-library-20261124');
  assert.ok(d.execution_audit.elapsed_ms>=0);assert.equal(d.execution_audit.abstract_bearing_sources,6);
  assert.equal(JSON.stringify(d).includes('test-key'),false);
 });
@@ -163,3 +163,20 @@ test('min_documents stops the run with a clear reason when a required source has
  assert.equal(r.writes.some(x=>x.table==='medical_research_dossiers'),false);
 });
 test('a background source alone cannot run research: a research source is still required',async()=>{const r=await harness({body:valid,sourceRows:[MEDLINE_ROW]});assert.equal(r.status,503);assert.match(r.body.error,/No enabled research evidence source/);assert.equal(r.writes.length,0)});
+
+// ---- Phase 4: guidance library in Agent 02 ----
+const ICMR_ROW={code:'icmr_nin',name:'ICMR-NIN guidance',connector_type:'curated_library',role:'GUIDANCE',enabled:true,priority:5,max_documents:2,min_documents:0,allowed_domains:['www.nin.res.in'],max_age_years:null,region:'IN'};
+const LIB=[{doc_key:'icmr_routine',source_code:'icmr_nin',title:'Dietary Guidelines for Indians 2024: Guideline 10, physical activity and daily routine',issuing_body:'ICMR-NIN',document_title:'Dietary Guidelines for Indians (2024)',section:'Guideline 10',publication_date:'2024',url:'https://www.nin.res.in/dg.pdf',region:'IN',audience:'Adults in India',keywords:['routine','physical activity','sleep'],content_text:'A minimum 30-45 minutes brisk walk among adults helps in maintaining good health.',content_sha256:'abc',status:'ACTIVE'}];
+test('a guidance source adds a labelled official excerpt from the library, recorded as guidance in the dossier',async()=>{
+ const m=mockMultiSource();const r=await harness({body:valid,fetchImpl:m.fetchImpl,sourceRows:[PUBMED_ROW,ICMR_ROW],library:LIB});assert.equal(r.status,200);
+ const d=dossierOf(r),g=d.evidence_sources.find(s=>s.source_id==='GUIDE:icmr_routine');
+ assert.ok(g);assert.equal(g.source_role,'GUIDANCE');assert.equal(g.source_code,'icmr_nin');assert.equal(g.region,'IN');assert.match(g.document_type,/Official guidance excerpt/);
+ assert.deepEqual(d.evidence_source_config.guidance_sources,['icmr_nin']);assert.ok(m.context.sources.some(s=>s.source_id==='GUIDE:icmr_routine'));
+ assert.ok(r.filters.some(f=>f.table==='guidance_documents'&&f.column==='status'&&f.value==='ACTIVE'));
+});
+test('an unreadable guidance library is recorded and skipped; research still runs',async()=>{
+ const r=await harness({body:valid,fetchImpl:mockMultiSource().fetchImpl,sourceRows:[PUBMED_ROW,ICMR_ROW],libraryError:{message:'relation missing'}});assert.equal(r.status,200);
+ const d=dossierOf(r);assert.equal(d.evidence_sources.some(s=>s.source_role==='GUIDANCE'),false);assert.match(d.background_retrieval_audit.icmr_nin.error,/Guidance library unavailable/);
+ assert.ok(d.evidence_gaps.some(g=>/ICMR-NIN guidance had no matching guidance document for this topic \(request failed\)/.test(g)));
+});
+test('no library row is read when no guidance source is switched on',async()=>{const r=await harness({body:valid,fetchImpl:mockMultiSource().fetchImpl,sourceRows:[PUBMED_ROW]});assert.equal(r.status,200);assert.equal(r.filters.some(f=>f.table==='guidance_documents'),false)});

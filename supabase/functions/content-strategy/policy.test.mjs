@@ -34,3 +34,8 @@ test('a MedlinePlus source ID in copy is a known source, and its digits are not 
  const ok=raw();ok.strategy.objective='Explain the research (see MEDLINEPLUS:covid19).';assert.doesNotThrow(()=>validateStrategy(ok,p));
  const bad=raw();bad.strategy.objective='Explain the research (see MEDLINEPLUS:hepatitis2).';assert.throws(()=>validateStrategy(bad,p),/Unknown source referenced/);
 });
+test('a guidance source ID in copy is a known source, and the year inside it is not read as a number',()=>{
+ const p=packet();p.sources.push({source_id:'GUIDE:icmr_nin_dgi_2024_salt',title:'Guideline 11',publication_date:'2024'});
+ const ok=raw();ok.strategy.objective='Explain the research (see GUIDE:icmr_nin_dgi_2024_salt).';assert.doesNotThrow(()=>validateStrategy(ok,p));
+ const bad=raw();bad.strategy.objective='Explain the research (see GUIDE:cdc_salt_2023).';assert.throws(()=>validateStrategy(bad,p),/Unknown source referenced/);
+});
