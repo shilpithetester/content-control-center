@@ -1,5 +1,7 @@
 export const POLICY_VERSION='research-evidence-v1';
-export const normalize = x => String(x||'').normalize('NFKC').replace(/<[^>]+>/g,' ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
+// Strip only real inline markup tags. A bare /<[^>]+>/ also deletes text between statistics such as "P < 0.001 ... >2400 mg/d", so exact abstract quotes failed.
+export const MARKUP_TAG_RE = /<\/?(?:i|b|u|em|strong|sup|sub|span|p|br|div|a|math|mml:[a-z]+)(?:\s[^<>]*)?\/?>/gi;
+export const normalize = x => String(x||'').normalize('NFKC').replace(MARKUP_TAG_RE,' ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
 export function buildResearchDecision(dossier, liveSources, modelReview) {
  const claims=dossier?.medical_claims;
  if(!Array.isArray(claims)||!claims.length)throw Error('No claims to review');

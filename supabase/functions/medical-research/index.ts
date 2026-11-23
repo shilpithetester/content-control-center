@@ -1,12 +1,13 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { validateClaims, validateSourceLimit } from "./safety-gate.mjs";
-import { parseAbstracts, fetchEvidence, routineSourceEligible } from "./evidence-utils.mjs";
+import { routineSourceEligible } from "./evidence-utils.mjs";
+import { resolveSources, searchSource, fetchSourceContent } from "../_shared/evidence-sources.mjs";
 
 const headers = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const reply = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers });
 const now = () => new Date().toISOString();
-const RUNTIME_REVISION = "agent02-routine-quality-20261026";
+const RUNTIME_REVISION = "agent02-source-registry-20261123";
 type Source = { source_id: string; title: string; authors_or_organization: string; publisher_or_journal: string; publication_date: string; accessed_at: string; url: string; doi_or_identifier: string; document_type: string; verification_status: "METADATA_VERIFIED"; verification_method: string; limitations: string; abstract_text?: string; abstract_retrieval_status?: string };
 function asStrings(x: unknown): string[] { return Array.isArray(x) ? x.filter((v): v is string => typeof v === "string" && v.trim().length > 0) : []; }
 function parseModel(text: string): Record<string, unknown> {
@@ -14,44 +15,6 @@ function parseModel(text: string): Record<string, unknown> {
   const parsed = JSON.parse(cleaned);
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid model object");
   return parsed;
-}
-async function pubmedSearch(query: string, max: number, cutoff: string): Promise<Source[]> {
-  const params = new URLSearchParams({ db: "pubmed", term: query, retmode: "json", retmax: String(max), sort: "relevance", datetype: "pdat", mindate: "1900/01/01", maxdate: cutoff.replaceAll("-", "/") });
-  const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 12000);
-  try {
-    const search = await fetchEvidence("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" + params, { signal: controller.signal });
-    if (!search.ok) throw new Error("PubMed search HTTP " + search.status);
-    const ids = asStrings((await search.json())?.esearchresult?.idlist).slice(0, max);
-    if (!ids.length) return [];
-    const summary = await fetchEvidence("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?" + new URLSearchParams({ db: "pubmed", id: ids.join(","), retmode: "json" }), { signal: controller.signal });
-    if (!summary.ok) throw new Error("PubMed metadata HTTP " + summary.status);
-    const result = (await summary.json())?.result || {};
-    return ids.flatMap((id): Source[] => {
-      const item = result[id]; if (!item || !item.title) return [];
-      const doi = (item.articleids || []).find((v: { idtype?: string }) => v.idtype === "doi")?.value || "";
-      return [{ source_id: "PMID:" + id, title: String(item.title), authors_or_organization: (item.authors || []).map((a: { name?: string }) => a.name || "").filter(Boolean).join(", "), publisher_or_journal: String(item.fulljournalname || item.source || ""), publication_date: String(item.pubdate || ""), accessed_at: now(), url: "https://pubmed.ncbi.nlm.nih.gov/" + id + "/", doi_or_identifier: doi ? "DOI:" + doi : "PMID:" + id, document_type: String(item.pubtype?.join(", ") || "PubMed indexed publication"), verification_status: "METADATA_VERIFIED", verification_method: "NCBI E-utilities esearch+esummary; content-level claim verification NOT performed", limitations: "Bibliographic metadata verified only; not proof that the paper supports a specific claim" }];
-    });
-  } finally { clearTimeout(timeout); }
-}
-let abstractFetchError = "";
-async function enrichAbstracts(sources: Source[]): Promise<Source[]> {
-  abstractFetchError = "";
-  if (!sources.length) return sources;
-  const ids = sources.map(s => s.source_id.replace("PMID:", "")).filter(id => /^\d+$/.test(id));
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
-  try {
-    const response = await fetchEvidence("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" +
-      new URLSearchParams({ db: "pubmed", id: ids.join(","), retmode: "xml" }), { signal: controller.signal });
-    if (!response.ok) throw new Error("PubMed abstract HTTP " + response.status);
-    const xml = await response.text();
-    const abstractById = parseAbstracts(xml);
-    return sources.map(source => ({ ...source, abstract_text: abstractById.get(source.source_id) || "",
-      abstract_retrieval_status: abstractById.has(source.source_id) ? "ABSTRACT_RETRIEVED_UNVERIFIED" : "ABSTRACT_UNAVAILABLE" }));
-  } catch (error) {
-    abstractFetchError = String(error);
-    return sources.map(source => ({ ...source, abstract_text: "", abstract_retrieval_status: "ABSTRACT_FETCH_FAILED" }));
-  } finally { clearTimeout(timeout); }
 }
 async function synthesize(apiKey: string, model: string, topic: string, questions: string[], sources: Source[], extraInstruction = "") {
   const system = "You are a medical literature research assistant. Return only strict compact JSON. Use ONLY supplied bibliographic metadata and explicitly provided PubMed abstracts when available; never claim to have read full texts. Abstracts are not independent verification. No diagnosis, prescribing, dosing or clinical approval. Every claim must be UNVERIFIED until content-level evidence is independently checked. If uncertain say so. No invented citations. Keep output concise: at most 12 claims, one or two per covered domain; avoid repeating source metadata or safety disclaimers in every field. Keep each string under 600 characters. Claim precision rules (an independent auditor rejects any claim that breaks them): state only what the cited abstract text explicitly reports, with no added mechanisms, recommendations, care pathways or inferences; keep each study's population, age group and setting inside the claim exactly as the abstract states them, and name a study design only when the abstract itself states it (never label a source as narrative, systematic, randomised or observational unless that word appears in its abstract); never merge findings from different populations or study types into one generalised statement, and write separate claims when adult and child or other population results differ; never use aggregating words such as consistently, all, always, proven or established unless the abstract itself says so; keep associations as associations, never causal; prefer one source per claim and cite only sources whose abstract directly supports every part of the claim; if a point is not directly stated in an abstract, put it in evidence_gaps instead of medical_claims." + extraInstruction;
@@ -102,6 +65,14 @@ Deno.serve(async (request: Request) => {
   const { data: cfg } = await admin.from("llm_settings").select("provider,model").eq("owner_id", owner).maybeSingle();
   if (cfg?.provider !== "deepseek") return reply({ error: "Agent 02 draft runner supports DeepSeek only" }, 422);
   const key = Deno.env.get("DEEPSEEK_API_KEY"); if (!key) return reply({ error: "DeepSeek key unavailable" }, 503);
+  // Which evidence sources are used comes from the evidence_sources table; the connectors and their host limits stay in code.
+  const { data: sourceRows, error: sourceError } = await admin.from("evidence_sources").select("code,name,connector_type,role,enabled,priority,max_documents,allowed_domains,max_age_years,region");
+  if (sourceError) return reply({ error: "Evidence source settings unavailable: " + sourceError.message }, 503);
+  const registry = resolveSources(sourceRows);
+  const researchSources = registry.sources.filter(s => s.role === "RESEARCH");
+  if (!researchSources.length) return reply({ error: "No enabled research evidence source" + (registry.rejected.length ? " (rejected: " + registry.rejected.map(r => r.code + " - " + r.reason).join("; ") + ")" : "") }, 503);
+  limit = Math.min(limit, researchSources.reduce((n, s) => n + s.max_documents, 0));
+  const sourceConfig = { config_version: registry.config_version, research_sources: researchSources.map(s => s.code), rejected_sources: registry.rejected };
   const { data: execution, error: executionError } = await admin.from("agent_executions").insert({ owner_id: owner, content_item_id: item.id, agent_code: "AGENT_02", agent_name: "Medical Research", status: "RUNNING", started_at: now(), input: { contract_version: 1, topic_brief_version: version, evidence_cutoff_date: cutoff, max_sources: limit } }).select("id").single();
   if (executionError) return reply({ error: "Execution log creation failed: " + executionError.message }, 500);
   try {
@@ -121,10 +92,16 @@ Deno.serve(async (request: Request) => {
     const retrievalAudit: Record<string, { query: string; found: number; selected: number; error?: string }> = {};
     const selectedByDomain: Record<string, Source[]> = {};
     const domainResults = [];
+    const recordSource = new Map<string, any>();
     for (const domain of evidenceDomains) {
       const result = await (async () => {
       try {
-        const found = await pubmedSearch(domain.query, 15, cutoff);
+        const found: Source[] = [];
+        for (const evidenceSource of researchSources) {
+          const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 12000);
+          try { for (const record of await searchSource(evidenceSource, domain.query, 15, cutoff, { signal: controller.signal })) { recordSource.set(record.source_id, evidenceSource); found.push(record); } }
+          finally { clearTimeout(timeout); }
+        }
         const eligible = dailyRoutine
           ? found.filter(x => routineSourceEligible(x, domain.name, cutoff))
           : found;
@@ -146,7 +123,15 @@ Deno.serve(async (request: Request) => {
         if (source && unique.size < limit) unique.set(source.source_id, source);
       }
     }
-    const sources = await enrichAbstracts([...unique.values()]);
+    const sources: Source[] = [];
+    const contentErrors: string[] = [];
+    for (const evidenceSource of researchSources) {
+      const own = [...unique.values()].filter(record => recordSource.get(record.source_id) === evidenceSource);
+      const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 12000);
+      try { const fetched = await fetchSourceContent(evidenceSource, own, { signal: controller.signal }); sources.push(...fetched.records); if (fetched.error) contentErrors.push(fetched.error); }
+      finally { clearTimeout(timeout); }
+    }
+    const abstractFetchError = contentErrors.join("; ");
     for (const domain of evidenceDomains) retrievalAudit[domain.name].selected = selectedByDomain[domain.name].filter(source => unique.has(source.source_id)).length;
     if (!sources.length) throw new Error("No retrievable PubMed sources. Research cannot be evidence verified.");
     const coverageGaps = evidenceDomains.filter(x => !retrievalAudit[x.name].selected).map(x => "No suitable PubMed source retained within the source budget for " + x.name + ".");
@@ -162,8 +147,8 @@ Deno.serve(async (request: Request) => {
       for (const [k, v] of Object.entries(more.usage)) synthesisUsage[k] = (synthesisUsage[k] || 0) + Number(v);
       try { const second = validateClaims(more.raw, usableSources); if (second.medical_claims.length > clean.medical_claims.length) clean = second; } catch { /* keep the first valid draft */ }
     }
-    const executionAudit = { runtime_revision: RUNTIME_REVISION, model: String(cfg.model || "deepseek-chat"), elapsed_ms: Date.now() - runStartedMs, usage: synthesisUsage, usage_available: Object.keys(synthesisUsage).length > 0, retrieved_sources: sources.length, abstract_bearing_sources: usableSources.length };
-    const dossier = { execution_audit: executionAudit, contract_version: 1, content_id: contentId, topic_brief_version: version, evidence_cutoff_date: cutoff, medical_summary: clean.medical_summary, evidence_sources: sources, medical_claims: clean.medical_claims, clinical_guidelines: clean.clinical_guidelines, contraindications: clean.contraindications, drug_interactions_or_precautions: clean.drug_interactions_or_precautions, vulnerable_populations: clean.vulnerable_populations, red_flags: clean.red_flags, evidence_gaps: [...clean.evidence_gaps, ...coverageGaps, ...(retrievalFailures.length ? ["Some PubMed retrieval requests failed; source coverage may be incomplete."] : [])], retrieval_audit: retrievalAudit, research_confidence: "LOW", research_status: "NEEDS_SOURCE_VERIFICATION", requires_medical_review: true, recommended_next_step: "MANUAL_SOURCE_VERIFICATION", agent03_handoff_allowed: false };
+    const executionAudit = { runtime_revision: RUNTIME_REVISION, evidence_source_config: sourceConfig, model: String(cfg.model || "deepseek-chat"), elapsed_ms: Date.now() - runStartedMs, usage: synthesisUsage, usage_available: Object.keys(synthesisUsage).length > 0, retrieved_sources: sources.length, abstract_bearing_sources: usableSources.length };
+    const dossier = { execution_audit: executionAudit, contract_version: 1, content_id: contentId, topic_brief_version: version, evidence_cutoff_date: cutoff, evidence_source_config: sourceConfig, medical_summary: clean.medical_summary, evidence_sources: sources, medical_claims: clean.medical_claims, clinical_guidelines: clean.clinical_guidelines, contraindications: clean.contraindications, drug_interactions_or_precautions: clean.drug_interactions_or_precautions, vulnerable_populations: clean.vulnerable_populations, red_flags: clean.red_flags, evidence_gaps: [...clean.evidence_gaps, ...coverageGaps, ...(retrievalFailures.length ? ["Some PubMed retrieval requests failed; source coverage may be incomplete."] : [])], retrieval_audit: retrievalAudit, research_confidence: "LOW", research_status: "NEEDS_SOURCE_VERIFICATION", requires_medical_review: true, recommended_next_step: "MANUAL_SOURCE_VERIFICATION", agent03_handoff_allowed: false };
     const { data: saved, error: saveError } = await admin.from("medical_research_dossiers").insert({ owner_id: owner, content_item_id: item.id, topic_brief_version: version, execution_id: execution.id, contract_version: 1, research_status: "NEEDS_SOURCE_VERIFICATION", dossier }).select("id,created_at").single();
     if (saveError) throw new Error("Dossier persistence failed: " + saveError.message);
     await admin.from("agent_executions").update({ status: "COMPLETED", finished_at: now(), model: "deepseek:" + cfg.model, output: { dossier_id: saved.id, research_status: dossier.research_status, execution_audit: executionAudit } }).eq("id", execution.id).eq("owner_id", owner);

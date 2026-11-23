@@ -5,23 +5,26 @@ import vm from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
 import { parseAbstracts, fetchEvidence, routineSourceEligible } from './evidence-utils.mjs';
 import { validateClaims, handoffAllowed, validateSourceLimit } from './safety-gate.mjs';
+import { resolveSources, searchSource, fetchSourceContent } from '../_shared/evidence-sources.mjs';
+export const PUBMED_ROW={code:'pubmed',name:'PubMed',connector_type:'pubmed',role:'RESEARCH',enabled:true,priority:10,max_documents:12,allowed_domains:['eutils.ncbi.nlm.nih.gov','pubmed.ncbi.nlm.nih.gov'],max_age_years:null,region:'GLOBAL'};
 
 test('empty citation array is rejected', () => assert.throws(() => validateClaims({ medical_summary:'x', medical_claims:[{statement:'x',source_ids:[]}] }, [{source_id:'PMID:1'}])));
 test('empty claims cannot approve handoff', () => assert.equal(handoffAllowed({ research_status:'APPROVED_FOR_HANDOFF', requires_medical_review:false, medical_claims:[] }), false));
 test('empty claims cannot become a completed research draft', () => assert.throws(() => validateClaims({medical_summary:'x',medical_claims:[]}, [{source_id:'PMID:1'}])));
 test('boolean is not a source limit', () => assert.throws(() => validateSourceLimit(true)));
 
-export async function harness({body, authorized=true, hold=false, fetchImpl=async()=>{throw Error('unexpected network')}, dataOverrides={}}={}) {
+export async function harness({body, authorized=true, hold=false, fetchImpl=async()=>{throw Error('unexpected network')}, dataOverrides={}, sourceRows=[PUBMED_ROW], sourceError=null}={}) {
   const writes=[];
   const filters=[];
   let handler;
   const base={content_items:{id:'item-1',topic:'Healthy Daily Routine',hold},topic_briefs:{research_questions:['What helps healthy adults?'],search_queries:['healthy adults routine']},llm_settings:{provider:'deepseek',model:'deepseek-chat'},agent_executions:{id:'execution-1'},medical_research_dossiers:{id:'dossier-1',created_at:'2026-10-25'}};
   const client={auth:{getUser:async()=>({data:{user:authorized?{id:'owner-1'}:null},error:null})},from(table){
-    const q={select(){return q},eq(column,value){filters.push({table,column,value});return q},order(){return q},limit(){return q},insert(value){writes.push({table,action:'insert',value});return q},update(value){writes.push({table,action:'update',value});return q},maybeSingle:async()=>({data:Object.hasOwn(dataOverrides,table)?dataOverrides[table]:base[table],error:null}),single:async()=>({data:base[table],error:null}),then(resolve){resolve({data:[],error:null})}};return q;
+    const q={select(){return q},eq(column,value){filters.push({table,column,value});return q},order(){return q},limit(){return q},insert(value){writes.push({table,action:'insert',value});return q},update(value){writes.push({table,action:'update',value});return q},maybeSingle:async()=>({data:Object.hasOwn(dataOverrides,table)?dataOverrides[table]:base[table],error:null}),single:async()=>({data:base[table],error:null}),then(resolve){resolve(table==='evidence_sources'?{data:sourceError?null:sourceRows,error:sourceError}:{data:[],error:null})}};return q;
   }};
   let source=readFileSync(new URL('./index.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
   source=stripTypeScriptTypes(source);
-  const ctx={createClient:()=>client,routineSourceEligible,validateClaims,validateSourceLimit,parseAbstracts,fetchEvidence:(url,opts)=>fetchEvidence(url,opts,{fetcher:fetchImpl,sleep:async()=>{}}),Date,AbortSignal,Request,Response,URLSearchParams,AbortController,setTimeout,clearTimeout,console,fetch:fetchImpl,Deno:{env:{get:(key)=>key==='DEEPSEEK_API_KEY'?'test-key':'test'},serve:fn=>{handler=fn}}};
+  const wrapFetch=(url,opts)=>fetchEvidence(url,opts,{fetcher:fetchImpl,sleep:async()=>{}});
+  const ctx={createClient:()=>client,routineSourceEligible,resolveSources,searchSource:(s,q,m,c,o)=>searchSource(s,q,m,c,{...o,fetcher:wrapFetch}),fetchSourceContent:(s,r,o)=>fetchSourceContent(s,r,{...o,fetcher:wrapFetch}),validateClaims,validateSourceLimit,parseAbstracts,fetchEvidence:(url,opts)=>fetchEvidence(url,opts,{fetcher:fetchImpl,sleep:async()=>{}}),Date,AbortSignal,Request,Response,URLSearchParams,AbortController,setTimeout,clearTimeout,console,fetch:fetchImpl,Deno:{env:{get:(key)=>key==='DEEPSEEK_API_KEY'?'test-key':'test'},serve:fn=>{handler=fn}}};
   vm.runInNewContext(source,ctx);
   const response=await handler(new Request('https://example.test',{method:'POST',headers:{Authorization:'Bearer test-token','Content-Type':'application/json'},body:JSON.stringify(body === undefined ? {} : body)}));
   return {status:response.status,body:await response.json(),writes,filters};
@@ -98,8 +101,13 @@ test('successful dossier records bounded public usage and runtime provenance',as
  const mock=mockResearch();const r=await harness({body:valid,fetchImpl:mock.fetchImpl});assert.equal(r.status,200);
  const d=r.writes.find(x=>x.table==='medical_research_dossiers').value.dossier;
  assert.equal(d.execution_audit.usage.total_tokens,400);assert.equal(d.execution_audit.usage_available,true);
- assert.equal(d.execution_audit.runtime_revision,'agent02-routine-quality-20261026');
+ assert.equal(d.execution_audit.runtime_revision,'agent02-source-registry-20261123');
  assert.ok(d.execution_audit.elapsed_ms>=0);assert.equal(d.execution_audit.abstract_bearing_sources,6);
  assert.equal(JSON.stringify(d).includes('test-key'),false);
 });
 test('a draft with fewer than three claims gets one more synthesis and keeps the richer valid draft',async()=>{const mock=mockResearch({moreOnRetry:true});const r=await harness({body:valid,fetchImpl:mock.fetchImpl});assert.equal(r.status,200);assert.equal(mock.modelCalls,2);const d=r.writes.find(x=>x.table==='medical_research_dossiers').value.dossier;assert.equal(d.medical_claims.length,3);assert.ok(d.medical_claims.every(c=>c.verification_status==='UNVERIFIED'))});
+
+test('no enabled research source stops the run before any spend or write',async()=>{const r=await harness({body:valid,sourceRows:[{...PUBMED_ROW,enabled:false}]});assert.equal(r.status,503);assert.match(r.body.error,/No enabled research evidence source/);assert.equal(r.writes.length,0)});
+test('an invalid source row is refused and named in the error',async()=>{const r=await harness({body:valid,sourceRows:[{...PUBMED_ROW,allowed_domains:['evil.example.com']}]});assert.equal(r.status,503);assert.match(r.body.error,/pubmed - allowed_domains outside/);assert.equal(r.writes.length,0)});
+test('unreadable source settings fail closed',async()=>{const r=await harness({body:valid,sourceError:{message:'relation does not exist'}});assert.equal(r.status,503);assert.match(r.body.error,/Evidence source settings unavailable/);assert.equal(r.writes.length,0)});
+test('the dossier records which source settings produced it, and max_documents caps the source count',async()=>{const mock=mockResearch();const r=await harness({body:valid,fetchImpl:mock.fetchImpl,sourceRows:[{...PUBMED_ROW,max_documents:4}]});assert.equal(r.status,200);assert.equal(r.body.source_count,4);const d=r.writes.find(x=>x.table==='medical_research_dossiers').value.dossier;assert.deepEqual(d.evidence_source_config.research_sources,['pubmed']);assert.match(d.evidence_source_config.config_version,/^src-/);assert.deepEqual(d.execution_audit.evidence_source_config,d.evidence_source_config)});

@@ -22,3 +22,10 @@ test('unsupported outcome or current guideline wording cannot pass in viewer cop
 test('visual food details require evidence in that section',()=>{const x=raw();x.strategy.sections[0].visual_direction='Illustrate legumes and vegetables.';assert.throws(()=>validateStrategy(x,packet()),/Visual food detail/)});
 test('unapproved numbers are rejected with the field and number named',()=>{const x=raw();x.languages.english.hook='About 77 percent of people ask this.';assert.throws(()=>validateStrategy(x,safetyPacket(record,origin)),/english\.hook uses 77/)});
 test('effect-claim wording names the exact phrase that must be rewritten',()=>{const x=raw();x.languages.english.titles[0]='Which routine works better?';assert.throws(()=>validateStrategy(x,safetyPacket(record,origin)),/matched "works better"/)});
+test('an over-long field is reported with its exact path so it can be shortened on its own; a missing field is named',()=>{
+ const p=safetyPacket(record,origin);
+ const long=raw();long.languages.hinglish.description='a'.repeat(950);
+ assert.throws(()=>validateStrategy(long,p),e=>e.path==='strategy.languages.hinglish.description'&&/950 characters, over the 900-character limit/.test(e.message));
+ const missing=raw();delete missing.languages.english.cta;
+ assert.throws(()=>validateStrategy(missing,p),e=>!e.path&&/english language strategy: cta is missing/.test(e.message));
+});

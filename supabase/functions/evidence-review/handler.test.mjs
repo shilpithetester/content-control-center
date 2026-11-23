@@ -5,7 +5,8 @@ import {readFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 import {webcrypto} from 'node:crypto';
 import {buildResearchDecision,buildExtractiveRevision,normalize,POLICY_VERSION} from './review-policy.mjs';
-import {parseAbstracts,fetchEvidence} from '../medical-research/evidence-utils.mjs';
+import {fetchEvidence} from '../medical-research/evidence-utils.mjs';
+import {verifySources} from '../_shared/evidence-sources.mjs';
 const id='a57addc0-023c-430b-bd44-871393a5da10';
 const abstract='Adults showed an association between activity and sleep; this observational study does not establish causality.';
 async function run({authorized=true,missing=false,hold=false,action='REVIEW',truncated=false,badQuote=false,claimCount=3,truncateOnce=false,revisionReady=false,slowModel=false,badQuoteOnce=false}={}){
@@ -22,7 +23,7 @@ async function run({authorized=true,missing=false,hold=false,action='REVIEW',tru
   throw Error('Unexpected URL');
  };
  const code=stripTypeScriptTypes(readFileSync(new URL('./index.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,''));
- vm.runInNewContext(code,{createClient:()=>admin,buildResearchDecision,buildExtractiveRevision,normalize,POLICY_VERSION,parseAbstracts,fetchEvidence:(url,opts)=>fetchEvidence(url,opts,{fetcher:mockFetch,sleep:async()=>{}}),fetch:mockFetch,Request,Response,URLSearchParams,AbortSignal,TextEncoder,crypto:webcrypto,Date,Deno:{env:{get:()=> 'test-value'},serve:fn=>handler=fn}});
+ vm.runInNewContext(code,{createClient:()=>admin,buildResearchDecision,buildExtractiveRevision,normalize,POLICY_VERSION,verifySources:(w,o,opts)=>verifySources(w,o,{...opts,fetcher:(url,fo)=>fetchEvidence(url,fo,{fetcher:mockFetch,sleep:async()=>{}})}),fetch:mockFetch,Request,Response,URLSearchParams,AbortSignal,TextEncoder,crypto:webcrypto,Date,Deno:{env:{get:()=> 'test-value'},serve:fn=>handler=fn}});
  const response=await handler(new Request('https://example.test',{method:'POST',headers:{Authorization:'Bearer test'},body:JSON.stringify({action,dossier_id:id})}));
  return {status:response.status,body:await response.json(),writes,filters,network,modelCalls,maxInFlight,reviewOrder};
 }

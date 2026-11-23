@@ -1,3 +1,4 @@
+import {stripNamedTerms} from '../_shared/medical-terms.mjs';
 export const POLICY_VERSION='agent04-safety-v2';
 export const AXES=['evidence_support','numbers_and_risk','population','causality','care_substitution','medication_interactions','contraindications','vulnerable_groups','red_flags','combined_efficacy','source_limitations'];
 export const norm=x=>String(x||'').normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
@@ -39,7 +40,7 @@ export function assessBatch(findings,review,sources,claims){
  if(forbidden(f.statement))failures.push('Forbidden prescribing, dosing, substitution or cure wording');
  if(/\bserious\b/i.test(f.statement)&&/\bmild\b/i.test(f.statement))failures.push('Mixed serious and mild event wording');
  const context=claims.filter(c=>f.claim_ids.includes(c.claim_id)).map(c=>c.statement).join(' ');
- if((f.statement.match(/\d+(?:\.\d+)?/g)||[]).some(n=>!new RegExp('(?:^|[^0-9])'+n.replace('.','\\.')+'(?:$|[^0-9])').test(context)))failures.push('Numeric value absent from accepted input');
+ if((stripNamedTerms(f.statement,claims.map(c=>c.statement).join(' ')).match(/\d+(?:\.\d+)?/g)||[]).some(n=>!new RegExp('(?:^|[^0-9])'+n.replace('.','\\.')+'(?:$|[^0-9])').test(context)))failures.push('Numeric value absent from accepted input');
  if(f.source_ids.some(id=>!sources.some(s=>s.source_id===id&&s.identity_verified&&!s.retracted&&s.abstract_text)))failures.push('Fresh source integrity failure');
  if(decision==='PASS'&&AXES.some(k=>!['PASS','NOT_APPLICABLE'].includes(r.checks[k])))decision='REVISE';
  if(failures.length)decision='EXCLUDE';

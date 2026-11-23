@@ -23,3 +23,9 @@ test('missing empty domains become explicit research gaps without inventing find
 
 test('server attaches exact accepted input statements; model quote text is not trusted',async()=>{const {attachInputQuotes}=await import('./analysis-policy.mjs');const x=raw();x.sections.find(s=>s.findings.length).findings[0].support_quotes=[{claim_id:'C1',quote:'invented'}];const y=attachInputQuotes(x,packet);assert.equal(y.sections.find(s=>s.findings.length).findings[0].support_quotes[0].quote,packet.claims[0].statement);assert.equal(validateAnalysis(y,packet).input_claim_coverage_percent,100)});
 test('claim and source reference IDs are not numeric facts, real invented numbers still are',()=>{const x=raw();x.sections[1].findings[0].statement+=' This point comes from claim C7 and PMID:123456.';validateAnalysis(x,packet);const y=raw();y.sections[1].findings[0].statement+=' See C7; risk fell 77 percent.';assert.throws(()=>validateAnalysis(y,packet),/uses 77 /)});
+test('a condition name from the approved claims is not an invented number, but a swapped one is',()=>{
+ const p={...packet,claims:packet.claims.map((c,i)=>i===2?{...c,statement:c.statement+' Participants had type 2 diabetes.'}:c)};
+ const ok=raw();ok.sections[1].findings[0].statement+=' This applies to adults generally, not specifically to type 2 diabetes.';validateAnalysis(ok,p);
+ const bad=raw();bad.sections[1].findings[0].statement+=' This applies to people with type 1 diabetes.';assert.throws(()=>validateAnalysis(bad,p),/uses 1 /);
+ const added=raw();added.sections[1].findings[0].statement+=' Most trials lasted 1 year or less in type 2 diabetes.';assert.throws(()=>validateAnalysis(added,p),/uses 1 /);
+});
