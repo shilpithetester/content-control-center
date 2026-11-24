@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {approvedPacket,validateAnalysis,assessAnalysis,DOMAINS} from './analysis-policy.mjs';
+import {mixesEventSeverity} from './analysis-policy.mjs';
 import {packet,raw} from './fixtures.mjs';
 const review={id:'review-1',decision:'APPROVED',review_source:'AUTOMATED_RESEARCH_EVIDENCE',findings:{status:'APPROVED_FOR_RESEARCH',approval_scope:'RESEARCH_ONLY',research_handoff_allowed:true,clinical_approval:false,publishing_allowed:false,dossier_sha256:'hash',accepted_claim_ids:['C1','C2','C3'],handoff:packet}};
 const origin={status:'COMPLETED',agent_code:'AGENT_02_EVIDENCE_REVIEW',output:{review_id:'review-1'}};
@@ -28,4 +29,9 @@ test('a condition name from the approved claims is not an invented number, but a
  const ok=raw();ok.sections[1].findings[0].statement+=' This applies to adults generally, not specifically to type 2 diabetes.';validateAnalysis(ok,p);
  const bad=raw();bad.sections[1].findings[0].statement+=' This applies to people with type 1 diabetes.';assert.throws(()=>validateAnalysis(bad,p),/uses 1 /);
  const added=raw();added.sections[1].findings[0].statement+=' Most trials lasted 1 year or less in type 2 diabetes.';assert.throws(()=>validateAnalysis(added,p),/uses 1 /);
+});
+test('describing how severe a condition is may say mild and serious; merged adverse-event severity is still rejected',()=>{
+ assert.equal(mixesEventSeverity('People with mild iron-deficiency anemia may have no symptoms, and more serious anemia may cause tiredness.'),false);
+ assert.equal(mixesEventSeverity('Serious adverse events were reported, mostly mild injuries.'),true);
+ assert.equal(mixesEventSeverity('Mild and serious side effects were pooled.'),true);
 });

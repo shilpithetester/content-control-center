@@ -116,3 +116,53 @@ test('an off-topic first result does not hide on-topic pages found by later ladd
   const r = await searchSource(medline, 'Managing type 2 diabetes with diet and walking', 3, '2026-11-24', { fetcher });
   assert.deepEqual(r.map(x => x.source_id), ['MEDLINEPLUS:diabetestype2']);
 });
+
+// ---- Phase 4: curated guidance library ----
+const icmr = { code: 'icmr_nin', name: 'ICMR-NIN', connector_type: 'curated_library', role: 'GUIDANCE', enabled: true, priority: 5, max_documents: 2, min_documents: 0, allowed_domains: ['www.nin.res.in', 'nin.res.in'], max_age_years: null, region: 'IN' };
+const gdoc = (k, over = {}) => ({ doc_key: k, source_code: 'icmr_nin', title: 'Dietary Guidelines for Indians 2024: Guideline 11, Restrict salt intake', issuing_body: 'ICMR-NIN', document_title: 'Dietary Guidelines for Indians (2024)', section: 'Guideline 11', publication_date: '2024', url: 'https://www.nin.res.in/dg.pdf', region: 'IN', audience: 'India', keywords: ['salt', 'sodium', 'blood pressure', 'processed foods'], content_text: 'Salt intake should not be more than 5g per day.', content_sha256: 'h1', status: 'ACTIVE', ...over });
+test('a curated library row is accepted for ICMR hosts; another host or a non-GUIDANCE role is refused', () => {
+  const r = resolveSources([icmr, { ...icmr, code: 'lib_bad', allowed_domains: ['evil.example.com'] }, { ...icmr, code: 'lib_role', role: 'RESEARCH' }]);
+  assert.deepEqual(r.sources.map(s => s.code), ['icmr_nin']);
+  assert.deepEqual(r.rejected.map(x => x.code), ['lib_bad', 'lib_role']);
+});
+test('library search uses stored excerpts only: on-topic, ACTIVE, own source and approved host; generic words alone never select a document', async () => {
+  const lib = [gdoc('salt'), gdoc('old', { status: 'WITHDRAWN' }), gdoc('other', { source_code: 'nih_guidance' }), gdoc('offsite', { url: 'https://evil.example.com/x' }),
+    gdoc('iron', { title: 'Dietary Guidelines for Indians 2024: iron and anaemia', keywords: ['iron', 'anaemia', 'green leafy vegetables'], content_text: 'Iron is available in plenty in green leafy vegetables.' })];
+  const salt = await searchSource(icmr, 'Reducing salt intake to control high blood pressure', 2, '2026-11-24', { library: lib, fetcher: noNetwork });
+  assert.deepEqual(salt.map(r => r.source_id), ['GUIDE:salt']);
+  assert.match(salt[0].document_type, /Official guidance excerpt.*not a study/);
+  assert.equal(salt[0].abstract_text, 'Salt intake should not be more than 5g per day.');
+  assert.equal((await searchSource(icmr, 'Benefits of green tea', 2, '2026-11-24', { library: lib })).length, 0);
+  assert.equal((await searchSource(icmr, 'Healthy diet for Indian adults', 2, '2026-11-24', { library: lib })).length, 0);
+  await assert.rejects(searchSource(icmr, 'salt', 2, '2026-11-24', {}), /Guidance library not loaded/);
+});
+test('max_age_years drops guidance older than the limit', async () => {
+  const r = await searchSource({ ...icmr, max_age_years: 5 }, 'salt', 2, '2026-11-24', { library: [gdoc('salt', { publication_date: '2015' })] });
+  assert.equal(r.length, 0);
+});
+test('guidance re-verification: same row verifies; WITHDRAWN counts as retracted; an edited excerpt is flagged; no library refuses', async () => {
+  const [rec] = await searchSource(icmr, 'salt', 1, '2026-11-24', { library: [gdoc('salt')] });
+  const [ok] = await verifySources([rec.source_id], [rec], { library: [gdoc('salt')], normalize, fetcher: noNetwork });
+  assert.equal(ok.identity_verified, true); assert.equal(ok.retracted, false); assert.equal(ok.content_changed, false); assert.match(ok.abstract_text, /5g/);
+  const [gone] = await verifySources([rec.source_id], [rec], { library: [gdoc('salt', { status: 'WITHDRAWN' })], normalize });
+  assert.equal(gone.retracted, true); assert.equal(gone.abstract_text, '');
+  const [edited] = await verifySources([rec.source_id], [rec], { library: [gdoc('salt', { content_sha256: 'h2' })], normalize });
+  assert.equal(edited.content_changed, true);
+  const [moved] = await verifySources([rec.source_id], [rec], { library: [gdoc('salt', { url: 'https://www.nin.res.in/other.pdf' })], normalize });
+  assert.equal(moved.identity_verified, false);
+  await assert.rejects(verifySources([rec.source_id], [rec], { normalize }), /Guidance library unavailable/);
+  assert.equal(sourceConnector('GUIDE:icmr_nin_dgi_2024_salt'), 'curated_library');
+  assert.equal(/\d/.test(stripSourceIds('GUIDE:icmr_nin_dgi_2024_salt')), false);
+});
+test('a second re-check (Agent 04) works from the copy the first re-check (evidence review) returned', async () => {
+  const [rec] = await searchSource(icmr, 'salt', 1, '2026-11-24', { library: [gdoc('salt')] });
+  const first = await verifySources([rec.source_id], [rec], { library: [gdoc('salt')], normalize });
+  const [second] = await verifySources([rec.source_id], first, { library: [gdoc('salt')], normalize });
+  assert.equal(second.identity_verified, true); assert.equal(second.content_changed, false);
+  const [edited] = await verifySources([rec.source_id], first, { library: [gdoc('salt', { content_sha256: 'h9' })], normalize });
+  assert.equal(edited.content_changed, true);
+  const page = async () => new Response(xml(doc('sodium', 'Sodium', '<p>Text.</p>')));
+  const ml = await verifySources(['MEDLINEPLUS:sodium'], [{ source_id: 'MEDLINEPLUS:sodium', title: 'Sodium' }], { fetcher: page, normalize });
+  const [ml2] = await verifySources(['MEDLINEPLUS:sodium'], ml, { fetcher: page, normalize });
+  assert.equal(ml2.identity_verified, true); assert.equal(ml2.content_changed, false);
+});

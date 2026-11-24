@@ -19,6 +19,15 @@ export const CONNECTORS = {
     idPattern: /^MEDLINEPLUS:[a-z0-9]+$/,
     idSearch: 'MEDLINEPLUS:[a-z0-9]+',
   },
+  // Curated library: verbatim excerpts of official guidance stored in public.guidance_documents. Nothing is fetched at run time;
+  // `hosts` lists the official sites a stored document's URL may point to.
+  curated_library: {
+    label: 'Guidance library',
+    hosts: ['www.nin.res.in', 'nin.res.in', 'www.icmr.gov.in', 'main.icmr.nic.in', 'www.nhlbi.nih.gov', 'www.niddk.nih.gov', 'ods.od.nih.gov', 'www.niams.nih.gov', 'www.nih.gov', 'www.cdc.gov'],
+    roles: ['GUIDANCE'],
+    idPattern: /^GUIDE:[a-z][a-z0-9_]{2,79}$/,
+    idSearch: 'GUIDE:[a-z][a-z0-9_]{2,79}',
+  },
 };
 // RESEARCH: studies with results. BACKGROUND: plain-language overviews. GUIDANCE: official recommendations (curated library, later phase).
 export const ROLES = ['RESEARCH', 'BACKGROUND', 'GUIDANCE'];
@@ -128,9 +137,39 @@ async function medlinePlusRecord(source, doc) {
     verification_status: 'METADATA_VERIFIED_CONTENT_UNREVIEWED', abstract_text: doc.text, abstract_retrieval_status: 'SUMMARY_RETRIEVED_UNVERIFIED', content_sha256: await sha256(doc.text) };
 }
 
+// ---------- Curated guidance library ----------
+const hostOf = url => { try { const u = new URL(url); return u.protocol === 'https:' ? u.hostname.toLowerCase() : ''; } catch { return ''; } };
+// A stored document is usable only if it belongs to this source, is ACTIVE, and its URL is on both the source's and the connector's approved hosts.
+const libraryDocOk = (source, d) => d && d.source_code === source.code && d.status === 'ACTIVE' && source.allowed_domains.includes(hostOf(d.url)) && CONNECTORS.curated_library.hosts.includes(hostOf(d.url));
+function libraryRecord(source, d) {
+  return { source_id: 'GUIDE:' + d.doc_key, title: d.title, authors_or_organization: d.issuing_body, publisher_or_journal: d.document_title + (d.section ? ' (' + d.section + ')' : ''),
+    publication_date: d.publication_date, accessed_at: new Date().toISOString(), url: d.url, doi_or_identifier: d.url, region: d.region, audience: d.audience,
+    document_type: 'Official guidance excerpt, ' + d.issuing_body + ' (curated library; recommendation, not a study)', verification_status: 'CURATED_EXCERPT_CONTENT_UNREVIEWED',
+    abstract_text: d.content_text, abstract_retrieval_status: 'CURATED_EXCERPT', content_sha256: d.content_sha256 };
+}
+// Words too general to choose a guidance document on their own (they still add to the score).
+const GENERIC = new Set(['green', 'food', 'healthy', 'health', 'habit', 'women', 'men', 'sign', 'warn', 'tip', 'life', 'lifestyle', 'diet', 'adult', 'people', 'eat', 'good', 'tea', 'home', 'day', 'week', 'india', 'indian']);
+// Ranks the library by topic words in the keywords and the section title, then the text. A document is eligible only if a specific
+// (non-generic) topic word is in its keywords or section title, and it is kept only if it scores at least half of this source's best match.
+function searchLibrary(source, topic, max, cutoff, library) {
+  const stems = topicStems(topic), specific = stems.filter(w => !GENERIC.has(w));
+  const minYear = source.max_age_years ? Number(cutoff.slice(0, 4)) - source.max_age_years : 0;
+  const scored = (library || []).filter(d => libraryDocOk(source, d) && Number(String(d.publication_date).slice(0, 4)) >= minYear).map(d => {
+    // The section title is the part after the publication name ("Dietary Guidelines for Indians 2024: Guideline 11, ...").
+    const kw = (d.keywords || []).join(' | ').toLowerCase(), title = d.title.toLowerCase().split(':').pop(), text = d.content_text.toLowerCase();
+    return { d, s: stems.reduce((n, w) => n + (kw.includes(w) ? 10 : 0) + (title.includes(w) ? 5 : 0) + (text.includes(w) ? 1 : 0), 0), on: specific.some(w => kw.includes(w) || title.includes(w)) };
+  }).filter(x => x.on).sort((a, b) => b.s - a.s || a.d.doc_key.localeCompare(b.d.doc_key));
+  const best = scored[0]?.s || 0;
+  return scored.filter(x => x.s >= best / 2).slice(0, max).map(x => libraryRecord(source, x.d));
+}
+
 // ---------- Search ----------
 // `query` is a PubMed query for research sources and the plain topic text for background sources.
-export async function searchSource(source, query, max, cutoff, { fetcher = fetchEvidence, signal } = {}) {
+export async function searchSource(source, query, max, cutoff, { fetcher = fetchEvidence, signal, library } = {}) {
+  if (source.connector_type === 'curated_library') {
+    if (!Array.isArray(library)) throw new Error('Guidance library not loaded for ' + source.code);
+    return searchLibrary(source, query, max, cutoff, library);
+  }
   if (source.connector_type === 'medlineplus') {
     // Every step of the ladder is searched (the first non-empty step can be poor), results are merged, ranked by title match,
     // and pages whose title shares no topic key word are dropped unless nothing better exists.
@@ -159,7 +198,7 @@ export async function searchSource(source, query, max, cutoff, { fetcher = fetch
 // Adds the text the model is allowed to read. A failed download never throws; it is reported in `error`.
 export async function fetchSourceContent(source, records, { fetcher = fetchEvidence, signal } = {}) {
   if (!records.length) return { records, error: '' };
-  if (source.connector_type === 'medlineplus') return { records, error: '' }; // the summary text arrives with the search result
+  if (source.connector_type === 'medlineplus' || source.connector_type === 'curated_library') return { records, error: '' }; // the text arrives with the search result
   if (source.connector_type !== 'pubmed') throw new Error('No content connector for ' + source.connector_type);
   const ids = records.map(s => s.source_id.replace('PMID:', '')).filter(id => /^\d+$/.test(id));
   try {
@@ -214,7 +253,7 @@ export function sourceMix(sources, records, claims, failures = {}) {
 // ---------- Re-verification ----------
 // Fresh re-check used by the evidence review and Agent 04: identity (title still matches), retraction and current text.
 // It depends only on the code connectors, so it works for every stored source ID even if a source was later switched off for new research.
-export async function verifySources(wanted, originals, { fetcher = fetchEvidence, normalize } = {}) {
+export async function verifySources(wanted, originals, { fetcher = fetchEvidence, normalize, library } = {}) {
   if (!Array.isArray(wanted) || !wanted.length || wanted.length > MAX_VERIFIED_SOURCES || !wanted.every(id => sourceConnector(id))) throw new Error('Invalid source identifiers');
   const out = new Map();
   const pubmedIds = wanted.filter(id => sourceConnector(id) === 'pubmed');
@@ -248,7 +287,22 @@ export async function verifySources(wanted, originals, { fetcher = fetchEvidence
     }
     const fresh = doc ? await sha256(doc.text) : '';
     out.set(id, { source_id: id, title: doc?.title || '', identity_verified: !!doc && !!original && normalize(doc.title) === normalize(original.title), retracted: false,
-      abstract_text: doc?.text || '', publication_date: original?.publication_date || '', content_changed: !!doc && !!original?.content_sha256 && fresh !== original.content_sha256 });
+      abstract_text: doc?.text || '', publication_date: original?.publication_date || '', url: doc?.url || '', content_sha256: fresh,
+      content_changed: !!doc && !!original?.content_sha256 && fresh !== original.content_sha256 });
+  }
+  // Curated guidance: re-read from the library table (the caller loads the rows). WITHDRAWN counts as retracted; a changed excerpt is flagged.
+  const guideIds = wanted.filter(id => sourceConnector(id) === 'curated_library');
+  if (guideIds.length && !Array.isArray(library)) throw new Error('Guidance library unavailable; retry shortly');
+  for (const id of guideIds) {
+    const row = library.find(d => d.doc_key === id.slice(6)), original = (originals || []).find(s => s.source_id === id);
+    const hostOk = !!row && CONNECTORS.curated_library.hosts.includes(hostOf(row.url));
+    // Later stages receive the copy this function returned earlier, so url and content_sha256 are passed on for the next re-check.
+    out.set(id, { source_id: id, title: row?.title || '', identity_verified: hostOk && !!original && normalize(row.title) === normalize(original.title) && (!original.url || row.url === original.url),
+      retracted: row?.status === 'WITHDRAWN', abstract_text: row?.status === 'ACTIVE' ? row.content_text : '', publication_date: row?.publication_date || '',
+      url: row?.url || '', content_sha256: row?.content_sha256 || '', content_changed: !!row && !!original?.content_sha256 && row.content_sha256 !== original.content_sha256 });
   }
   return wanted.map(id => out.get(id));
 }
+// IDs of curated documents among the given source IDs (doc keys), so callers load only those library rows.
+export const guidanceKeys = ids => (ids || []).filter(id => sourceConnector(id) === 'curated_library').map(id => id.slice(6));
+export const LIBRARY_COLUMNS = 'doc_key,source_code,title,issuing_body,document_title,section,publication_date,url,region,audience,keywords,content_text,content_sha256,status';
