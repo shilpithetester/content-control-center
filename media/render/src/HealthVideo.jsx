@@ -54,15 +54,17 @@ const OverlayText=({texts,kind,color,frame,fade})=>{
 };
 
 const ClosingText=({texts,closing,label,color,frame,fade})=>{
- const lines=[...texts];
+ // Source titles are always listed below, so overlay items that are source titles are not repeated as large text.
+ const lines=texts.filter(t=>!closing.sources.includes(t));
  if(closing.disclaimer&&!lines.includes(closing.disclaimer))lines.push(closing.disclaimer);
- const n=closing.sources.length,srcSize=n<=5?26:n<=8?22:19;
+ const n=closing.sources.length,srcSize=n<=5?24:n<=8?20:17;
  const opacity=interpolate(frame,[fade*0.5,fade*1.6],[0,1],clamp);
  return (
-  <AbsoluteFill style={{paddingLeft:SAFE.left,paddingRight:SAFE.right,paddingTop:SAFE.top,paddingBottom:SAFE.bottom,justifyContent:'center',opacity}}>
+  // Extra bottom space keeps the source list clear of the burned-in captions.
+  <AbsoluteFill style={{paddingLeft:SAFE.left,paddingRight:SAFE.right,paddingTop:SAFE.top+40,paddingBottom:SAFE.bottom+150,justifyContent:'center',opacity}}>
    <div style={{maxWidth:1620,display:'flex',flexDirection:'column',gap:22}}>
     <div style={{width:120,height:8,borderRadius:4,background:ACCENT}}/>
-    {lines.map((t,i)=>(<div key={i} style={{fontFamily:FONT,fontWeight:600,fontSize:40,lineHeight:1.3,color,textWrap:'balance'}}>{t}</div>))}
+    {lines.map((t,i)=>(<div key={i} style={{fontFamily:FONT,fontWeight:600,fontSize:36,lineHeight:1.3,color,textWrap:'balance'}}>{t}</div>))}
     {n>0&&(<>
      <div style={{height:2,background:color,opacity:0.25,marginTop:10}}/>
      <div style={{fontFamily:FONT,fontWeight:700,fontSize:22,letterSpacing:3,textTransform:'uppercase',color:ACCENT}}>{label}</div>
