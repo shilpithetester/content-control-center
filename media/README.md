@@ -35,7 +35,14 @@ Long-form 16:9 (1920x1080, 30 fps), English (Hinglish plans also build), synthet
 ```
 node media/tools/build-plans.mjs english          # fixtures/plan-*.english.json from fixtures/script-*.json
 node media/tools/make-sample-manifest.mjs <plan.json> <out>   # placeholder voice + cards, for building Stream 03
-node --test media/contracts/*.test.mjs
+node media/studio/build-assets.mjs <plan.json> <out> [--voice "<name>"] [--rate n] [--pause-ms 600] [--no-stock]
+node media/studio/review.mjs <out> --list | --approve <asset_id> --reviewer <name> | --reject <asset_id> --reviewer <name> --notes "why"
+node --test media/contracts/*.test.mjs media/studio/*.test.mjs
 ```
+
+## Stream 02: media studio (`media/studio`)
+- **Voice**: pluggable provider (`voice/provider.mjs`: `listVoices()`, `synthesize(items,{voice})`). Default is free Windows built-in speech (`voice/windows-speech.ps1`, System.Speech via PowerShell), one 16 kHz WAV per scene with word timings from SpeakProgress events. Voice choice is deterministic: en-IN, then en-GB, then en-US, alphabetical by name; `--voice` overrides. Durations are measured from the WAV header; scene `duration_ms` = voice + 600 ms.
+- **Cards**: per scene, CARD visuals with only approved text (opening: title; sections: on-screen lines; closing: disclaimer, then source titles), evenly timed over the scene, `studio-cards` provenance, review PASS by `studio-rules`.
+- **Stock (optional)**: only when `PEXELS_API_KEY` is set, one background VIDEO (`layer: "background"`, `loop: true`) per SECTION scene, query picked from a fixed list of neutral subjects. Stock starts `review.status: PENDING`, so the manifest is `ASSETS_PENDING_REVIEW` until `review.mjs` approves each clip.
 
 `media/fixtures/script-*.json` are the three real scripts that passed end to end (salt HT-0121, iron HT-0124, diabetes HT-0125).
