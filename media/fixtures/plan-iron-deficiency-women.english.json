@@ -1,0 +1,431 @@
+{
+ "contract": "scene-plan",
+ "version": 1,
+ "plan_id": "2bce45ce-5238-4c91-9442-66ef5a63189d:english:LONG_FORM_16x9",
+ "script_dossier_id": "2bce45ce-5238-4c91-9442-66ef5a63189d",
+ "content_item_id": "59e75eee-d097-40fb-9e57-84bb4f6755dd",
+ "script_input_sha256": "7287428e91fa9389a2bff9b5bdfffdd26654ed2feae7f3a0d7a2e46d883b2bab",
+ "topic": "Iron deficiency anemia in women: foods and warning signs",
+ "language": "english",
+ "format": "LONG_FORM_16x9",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "title": "Iron Deficiency Anemia: What Has Research Looked At On Fatigue, Heavy Periods And Blood Tests?",
+ "scenes": [
+  {
+   "scene_id": "opening",
+   "kind": "OPENING",
+   "heading": "Iron Deficiency Anemia: What Has Research Looked At On Fatigue, Heavy Periods And Blood Tests?",
+   "narration": [
+    {
+     "line_id": "opening.0",
+     "text": "Constant tiredness and heavy periods can feel like something you just push through. Let's look at what research and health guidance have described about iron deficiency anemia, the tests involved, and the nutrition questions people often ask.",
+     "finding_ids": [
+      "A03_precautions_1",
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Iron Deficiency Anemia: What Has Research Looked At On Fatigue, Heavy Periods And Blood Tests?",
+     "finding_ids": [
+      "A03_precautions_1",
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "visual_cue": "Title card with the video title.",
+   "voice_direction": "Warm, clear and unhurried.",
+   "source_ids": [],
+   "order": 0,
+   "estimated_duration_ms": 17077
+  },
+  {
+   "scene_id": "S1",
+   "kind": "SECTION",
+   "heading": "Symptoms: From Silent To Serious",
+   "narration": [
+    {
+     "line_id": "S1.0",
+     "text": "US guidance notes that mild or moderate iron deficiency anemia may cause no symptoms at all.",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    },
+    {
+     "line_id": "S1.1",
+     "text": "The same guidance says more serious cases may bring tiredness, shortness of breath, chest pain, fatigue, dizziness or lightheadedness, cold hands and feet, and pale skin.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S1.2",
+     "text": "MedlinePlus describes anemia as feeling tired, cold, dizzy and irritable, with possible shortness of breath or headache.",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    },
+    {
+     "line_id": "S1.3",
+     "text": "So which of these feelings have you noticed, and how long has it been going on?",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Mild or moderate cases may have no symptoms",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    },
+    {
+     "text": "Tiredness, breathlessness, dizziness, cold hands and feet, pale skin",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Anemia can feel like tiredness, coldness, dizziness, irritability",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    }
+   ],
+   "visual_cue": "Simple generic icons for tiredness, dizziness and a body outline on a calm neutral background.",
+   "voice_direction": "Calm and steady; slow down on the symptom list.",
+   "source_ids": [
+    "GUIDE:nhlbi_iron_deficiency_anemia",
+    "MEDLINEPLUS:anemia"
+   ],
+   "order": 1,
+   "estimated_duration_ms": 34616
+  },
+  {
+   "scene_id": "S2",
+   "kind": "SECTION",
+   "heading": "Why Heavy Periods Matter",
+   "narration": [
+    {
+     "line_id": "S2.0",
+     "text": "US guidance states that heavy menstrual periods or bleeding during childbirth cause iron loss.",
+     "finding_ids": [
+      "A03_precautions_3"
+     ]
+    },
+    {
+     "line_id": "S2.1",
+     "text": "MedlinePlus lists people with heavy periods among those more likely to have low iron, along with people who are pregnant or breastfeeding, infants, frequent blood donors, and people with certain cancers, digestive diseases, heart failure, kidney dialysis or iron absorption problems.",
+     "finding_ids": [
+      "A03_nutrition_4"
+     ]
+    },
+    {
+     "line_id": "S2.2",
+     "text": "The same US guidance notes that undiagnosed or untreated iron deficiency anemia may cause complications such as fatigue, headaches, restless legs syndrome, heart problems, pregnancy complications, and developmental delays in children.",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.3",
+     "text": "So it is worth asking yourself whether your periods feel heavier than you expected.",
+     "finding_ids": [
+      "A03_precautions_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Heavy periods cause iron loss",
+     "finding_ids": [
+      "A03_precautions_3"
+     ]
+    },
+    {
+     "text": "Heavy periods: one group more likely to have low iron",
+     "finding_ids": [
+      "A03_nutrition_4"
+     ]
+    },
+    {
+     "text": "Undiagnosed anemia may bring complications",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    }
+   ],
+   "visual_cue": "Generic calendar icon and a simple flow diagram with neutral shapes.",
+   "voice_direction": "Gentle and reflective; pause before the question.",
+   "source_ids": [
+    "GUIDE:nhlbi_iron_deficiency_anemia",
+    "MEDLINEPLUS:iron"
+   ],
+   "order": 2,
+   "estimated_duration_ms": 46154
+  },
+  {
+   "scene_id": "S3",
+   "kind": "SECTION",
+   "heading": "What A Blood Test Looks At",
+   "narration": [
+    {
+     "line_id": "S3.0",
+     "text": "US guidance describes that identifying iron deficiency anemia involves a blood test that checks complete blood count, hemoglobin levels, blood iron levels and ferritin levels.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    {
+     "line_id": "S3.1",
+     "text": "MedlinePlus adds that a physical exam and blood tests are used to identify anemia.",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    },
+    {
+     "line_id": "S3.2",
+     "text": "Have these tests ever been explained to you clearly?",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Complete blood count, hemoglobin, blood iron, ferritin",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    {
+     "text": "Physical exam plus blood tests help identify anemia",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    }
+   ],
+   "visual_cue": "Generic test-tube and clipboard icons; no lab values or numbers on screen.",
+   "voice_direction": "Clear and informative; slight pause between test names.",
+   "source_ids": [
+    "GUIDE:nhlbi_iron_deficiency_anemia",
+    "MEDLINEPLUS:anemia"
+   ],
+   "order": 3,
+   "estimated_duration_ms": 22154
+  },
+  {
+   "scene_id": "S4",
+   "kind": "SECTION",
+   "heading": "Food Questions People Ask",
+   "narration": [
+    {
+     "line_id": "S4.0",
+     "text": "The ICMR-NIN Dietary Guidelines for Indians state that iron is available in plenty in green leafy vegetables, but its absorption is limited.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S4.1",
+     "text": "The same guidelines suggest vitamin C-rich foods such as guava or orange after meals to improve iron absorption.",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    },
+    {
+     "line_id": "S4.2",
+     "text": "A GBD 2021 analysis reports that the most common cause of anemia years lived with disability was dietary iron deficiency, followed by hemoglobinopathies and hemolytic anemias, and other neglected tropical diseases.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S4.3",
+     "text": "What have you heard about iron absorption, and did it match what you were told?",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Green leafy vegetables: plenty of iron, limited absorption",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Vitamin C-rich foods after meals may help absorption",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    },
+    {
+     "text": "Dietary iron deficiency is a commonly described contributor",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "visual_cue": "Generic plate and fruit icons only, kept abstract; no specific meal plans.",
+   "voice_direction": "Friendly and curious; keep it conversational.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_iron",
+    "PMID:37536353"
+   ],
+   "order": 4,
+   "estimated_duration_ms": 39693
+  },
+  {
+   "scene_id": "S5",
+   "kind": "SECTION",
+   "heading": "Safety And Next Steps",
+   "narration": [
+    {
+     "line_id": "S5.0",
+     "text": "MedlinePlus states that too much iron can damage the body: healthy people taking too many iron supplements may have constipation, nausea and vomiting, abdominal pain and diarrhea, higher levels can cause ulcers, and extremely high levels can lead to organ damage, coma and death.",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    },
+    {
+     "line_id": "S5.1",
+     "text": "A clinical review case describes a woman with heavy menstrual bleeding and iron deficiency anemia, urinary symptoms, a negative colonoscopy, and ultrasonography showing an enlarged uterus with uterine fibroids.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S5.2",
+     "text": "That case is illustrative only, but it shows why persistent symptoms deserve a proper look.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S5.3",
+     "text": "Before your next healthcare visit, note down your symptoms and your questions.",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Too much iron can harm the body",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    },
+    {
+     "text": "Case example: heavy periods, anemia and uterine fibroids",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "text": "Note your symptoms and questions before your visit",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    }
+   ],
+   "visual_cue": "Generic shield icon and a simple conversation icon between a person and a clinician.",
+   "voice_direction": "Serious but reassuring; slow on the safety points.",
+   "source_ids": [
+    "MEDLINEPLUS:iron",
+    "PMID:25901428"
+   ],
+   "order": 5,
+   "estimated_duration_ms": 46154
+  },
+  {
+   "scene_id": "closing",
+   "kind": "CLOSING",
+   "heading": "Closing",
+   "narration": [
+    {
+     "line_id": "closing.0",
+     "text": "Thank you for watching. This video shares research information only, so please talk with your doctor about your own situation. If this helped you think through your questions, share it with someone who needs it, and talk to your healthcare provider about your fatigue and periods.",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    }
+   ],
+   "onscreen": [],
+   "visual_cue": "Closing card with the disclaimer and the sources shown on screen.",
+   "voice_direction": "Calm and reassuring.",
+   "source_ids": [],
+   "order": 6,
+   "estimated_duration_ms": 21231
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "GUIDE:nhlbi_iron_deficiency_anemia",
+   "title": "Iron-Deficiency Anemia",
+   "publication_date": "2022-03-24",
+   "url": null
+  },
+  {
+   "source_id": "MEDLINEPLUS:anemia",
+   "title": "Anemia",
+   "publication_date": null,
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_iron",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 6, iron and anaemia in vegetables and fruits",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "PMID:37536353",
+   "title": "Prevalence, years lived with disability, and trends in anaemia burden by severity and cause, 1990-2021: findings from the Global Burden of Disease Study 2021.",
+   "publication_date": "2023 Sep",
+   "url": null
+  },
+  {
+   "source_id": "MEDLINEPLUS:iron",
+   "title": "Iron",
+   "publication_date": null,
+   "url": null
+  },
+  {
+   "source_id": "PMID:25901428",
+   "title": "Clinical practice. Uterine fibroids.",
+   "publication_date": "2015 Apr 23",
+   "url": null
+  }
+ ],
+ "mandatory_caveats": [
+  "US guidance; excerpt only; no screening thresholds for non-pregnant women given.",
+  "Consumer overview, not a study.",
+  "Single-centre quality-improvement project, 49 patients; abstract only.",
+  "Official guidance excerpt, not a study; recommendation for India only.",
+  "Modelled attribution; abstract only.",
+  "Consumer overview, not a study; US context.",
+  "US guidance, not Indian guidance; excerpt only.",
+  "Consumer overview; no doses or thresholds given.",
+  "Most trials high risk of bias; most evidence low or very low certainty; abstract only.",
+  "2008 data; abstract only.",
+  "Illustrative case; abstract only; no management outcomes reported.",
+  "Modelled estimates; abstract only."
+ ],
+ "prohibited_statements": [
+  "No prescribing, medication changes, dosing or guaranteed cures",
+  "No treatment replacement or unsupported combined-treatment efficacy",
+  "No widening study populations or causal claims from associations",
+  "Do not present old guidelines as confirmed current guidance"
+ ],
+ "disclaimer": "Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.",
+ "approval_scope": "RESEARCH_ONLY",
+ "clinical_approval": false,
+ "publishing_allowed": false,
+ "plan_sha256": "0298e751b7d477c7eae990592e257d02031e4ba702de2a3246a86981fc7bfc49"
+}

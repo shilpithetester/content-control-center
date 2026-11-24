@@ -1,0 +1,510 @@
+{
+ "contract": "scene-plan",
+ "version": 1,
+ "plan_id": "d4ee0e66-a69c-419b-a3af-c7c0028d3cfe:english:LONG_FORM_16x9",
+ "script_dossier_id": "d4ee0e66-a69c-419b-a3af-c7c0028d3cfe",
+ "content_item_id": "0fb04b39-b895-47b9-a8ac-7b2b88a492f0",
+ "script_input_sha256": "8a79ce47c7e724fd5c69eac8242f1f28d4c1676635dd49d4401ddf295298c30b",
+ "topic": "Reducing salt intake to control high blood pressure",
+ "language": "english",
+ "format": "LONG_FORM_16x9",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "title": "Salt and High Blood Pressure: What Has Research Looked At?",
+ "scenes": [
+  {
+   "scene_id": "opening",
+   "kind": "OPENING",
+   "heading": "Salt and High Blood Pressure: What Has Research Looked At?",
+   "narration": [
+    {
+     "line_id": "opening.0",
+     "text": "Everyone says watch your salt, but what has research actually looked at when it comes to salt and blood pressure? Let's go through it clearly, without shortcuts.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Salt and High Blood Pressure: What Has Research Looked At?",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "visual_cue": "Title card with the video title.",
+   "voice_direction": "Warm, clear and unhurried.",
+   "source_ids": [],
+   "order": 0,
+   "estimated_duration_ms": 12462
+  },
+  {
+   "scene_id": "S1",
+   "kind": "SECTION",
+   "heading": "Namak aur BP: Research ka basic sawal",
+   "narration": [
+    {
+     "line_id": "S1.0",
+     "text": "The basic question is simple: how much does sodium intake affect blood pressure, and at what levels has that been studied?",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.1",
+     "text": "A systematic review prepared for the Nordic Nutrition Recommendations reports a progressive, linear dose-response relationship between sodium intake and blood pressure.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.2",
+     "text": "That relationship was described as starting from a sodium intake of less than 0.8 g per day.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.3",
+     "text": "The same review reports that reducing sodium lowers blood pressure linearly down to a sodium intake level of less than 2 g per day.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.4",
+     "text": "One caveat: these dose thresholds come from the review abstract only, so treat them as what was reported, not as a personal target.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Sodium and blood pressure: a progressive, linear dose-response was reported",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Thresholds as stated in the review abstract only",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "visual_cue": "Simple line graph icon with a downward arrow beside a blood pressure cuff icon; no food images.",
+   "voice_direction": "Calm, explanatory tone; slow down on the dose-response sentence.",
+   "source_ids": [
+    "PMID:38327996"
+   ],
+   "order": 1,
+   "estimated_duration_ms": 48924
+  },
+  {
+   "scene_id": "S2",
+   "kind": "SECTION",
+   "heading": "Kitna sodium? Alag-alag jagah, alag-alag numbers",
+   "narration": [
+    {
+     "line_id": "S2.0",
+     "text": "So how much sodium or salt should you aim for? Here the sources differ, and it helps to see why.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "line_id": "S2.1",
+     "text": "ICMR-NIN, in India, gives a recommended sodium intake with a corresponding salt amount.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "line_id": "S2.2",
+     "text": "NHLBI in the U.S. states that a lower sodium intake lowers blood pressure further than a higher one.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "line_id": "S2.3",
+     "text": "A 1999 Canadian guideline, which is historical guidance and not current guidance, set a target sodium range with a corresponding salt range for adults with hypertension.",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.4",
+     "text": "That historical guideline also noted that salt intake should be determined by interview, and its abstract says the recommendations were not clinically tested.",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.5",
+     "text": "ICMR-NIN Dietary Guidelines for Indians state that the current Indian as well as WHO recommendation for sodium intake corresponds to around 5 g, about a teaspoon, of common salt per day.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S2.6",
+     "text": "The same guidelines note that salt intake in the Indian population generally exceeds the requirement.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S2.7",
+     "text": "Different bodies, different regions and different eras explain much of the difference in numbers you may have heard.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Different bodies, regions and eras give different intake ranges",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "text": "The 1999 Canadian guideline is historical guidance, not current guidance",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "text": "ICMR-NIN: Indian and WHO sodium recommendation corresponds to around 5 g of common salt per day",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    }
+   ],
+   "visual_cue": "Three simple map-pin icons side by side with a calendar icon; generic only.",
+   "voice_direction": "Neutral and careful; pause before saying the 1999 guideline is historical.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_salt",
+    "GUIDE:nhlbi_dash_eating_plan",
+    "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+    "PMID:10333851"
+   ],
+   "order": 2,
+   "estimated_duration_ms": 75693
+  },
+  {
+   "scene_id": "S3",
+   "kind": "SECTION",
+   "heading": "DASH diet: group-level results kya dikhate hain",
+   "narration": [
+    {
+     "line_id": "S3.0",
+     "text": "Now let's look at the DASH diet, which often comes up in these conversations.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.1",
+     "text": "A systematic review and meta-analysis of 30 randomized trials, with 5545 adults with and without hypertension, compared the DASH diet with a control diet.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.2",
+     "text": "It found that the DASH diet reduced systolic blood pressure by 3.2 mm Hg and diastolic blood pressure by 2.5 mm Hg.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.3",
+     "text": "Hypertension status did not modify the effect, and systolic reduction was greater in trials with higher sodium intake than with lower sodium intake.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.4",
+     "text": "Two caveats matter here: the evidence quality was rated moderate in the abstract, and these effect sizes are group means, not a personal prediction.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "DASH diet trials: group-level results",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Evidence quality rated moderate in the abstract",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Effect sizes are group means, not personal predictions",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "visual_cue": "Bar chart icon with a small group-average label; no specific foods shown.",
+   "voice_direction": "Measured and clear; stress the words group means.",
+   "source_ids": [
+    "PMID:32330233"
+   ],
+   "order": 3,
+   "estimated_duration_ms": 49385
+  },
+  {
+   "scene_id": "S4",
+   "kind": "SECTION",
+   "heading": "Chhupa hua namak aur labels",
+   "narration": [
+    {
+     "line_id": "S4.0",
+     "text": "If salt is the question, the salt shaker is only part of the picture.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.1",
+     "text": "A review abstract states that a substantial proportion of sodium comes from hidden salt in processed and ultra-processed foods.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.2",
+     "text": "That limits how effective interventions focused only on the salt shaker can be.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.3",
+     "text": "The same review states that the most effective approach integrates individual and population measures, including label reading, culinary strategies and product reformulation.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.4",
+     "text": "This is a review abstract and gives no effect sizes, so it points to direction rather than a measured result.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "A substantial proportion of sodium comes from hidden salt in processed and ultra-processed foods",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "text": "Label reading, culinary strategies and product reformulation are described as part of an integrated approach",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "text": "Review abstract; no effect sizes given",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   ],
+   "visual_cue": "Generic food packet icon with a magnifying glass over a label area; no brand or product.",
+   "voice_direction": "Curious, practical tone; keep it light and clear.",
+   "source_ids": [
+    "PMID:42377342"
+   ],
+   "order": 4,
+   "estimated_duration_ms": 40616
+  },
+  {
+   "scene_id": "S5",
+   "kind": "SECTION",
+   "heading": "Safety aur clinician se baat",
+   "narration": [
+    {
+     "line_id": "S5.0",
+     "text": "Before wrapping up, a safety point that keeps clinician review central.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.1",
+     "text": "ICMR-NIN Dietary Guidelines for Indians recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.2",
+     "text": "The same guidance recommends that men and women over 40 consult a doctor before starting a vigorous physical activity program.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.3",
+     "text": "Those guidelines also describe yoga as including flexibility, breathing and relaxation exercises.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "line_id": "S5.4",
+     "text": "One open question: no yoga-specific blood pressure trial data were supplied, so yoga here is described, not presented as a blood pressure treatment.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Consult a physician before taking up an exercise program if you have an illness or chronic disease",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Men and women over 40: consult a doctor before starting a vigorous physical activity program",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Yoga is described as including flexibility, breathing and relaxation exercises",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "text": "No yoga-specific blood pressure trial data supplied",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    }
+   ],
+   "visual_cue": "Stethoscope icon and a walking figure icon; generic only.",
+   "voice_direction": "Warm but firm; slow down on the consult-a-physician lines.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_physical_activity"
+   ],
+   "order": 5,
+   "estimated_duration_ms": 46154
+  },
+  {
+   "scene_id": "closing",
+   "kind": "CLOSING",
+   "heading": "Closing",
+   "narration": [
+    {
+     "line_id": "closing.0",
+     "text": "Thank you for watching. This video shares research information only, so please talk with your doctor about your own situation. If you live with high blood pressure, talk with your clinician about your salt and diet questions. If this helped, share it and leave your questions below.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [],
+   "visual_cue": "Closing card with the disclaimer and the sources shown on screen.",
+   "voice_direction": "Calm and reassuring.",
+   "source_ids": [],
+   "order": 6,
+   "estimated_duration_ms": 21693
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "PMID:10333851",
+   "title": "Lifestyle modifications to prevent and control hypertension. 5. Recommendations on dietary salt. Canadian Hypertension Society, Canadian Coalition for High Blood Pressure Prevention and Control, Laboratory Centre for Disease Control at Health Canada, Heart and Stroke Foundation of Canada.",
+   "publication_date": "1999 May 4",
+   "url": null
+  },
+  {
+   "source_id": "PMID:38327996",
+   "title": "Sodium - a systematic review for Nordic Nutrition Recommendations 2023.",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "PMID:32330233",
+   "title": "Dietary Approaches to Stop Hypertension (DASH) Diet and Blood Pressure Reduction in Adults with and without Hypertension: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "publication_date": "2020 Sep 1",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_physical_activity",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 10, Be physically active and exercise regularly",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:nhlbi_dash_eating_plan",
+   "title": "DASH Eating Plan",
+   "publication_date": "2026-02-25",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+   "title": "High Blood Pressure Treatment: healthy lifestyle changes",
+   "publication_date": "2024-04-30",
+   "url": null
+  },
+  {
+   "source_id": "PMID:42377342",
+   "title": "[Dietary sodium intake: evidence, controversies and practical recommendations].",
+   "publication_date": "2026 Jul 20",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_salt",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 11, Restrict salt intake",
+   "publication_date": "2024",
+   "url": null
+  }
+ ],
+ "mandatory_caveats": [
+  "Abstract does not specify a sodium intake number.",
+  "1999 guideline; abstract notes recommendations were not clinically tested.",
+  "Review abstract; dose thresholds as stated in abstract only.",
+  "Suggested level is the review's own evaluation, not a guideline mandate.",
+  "Evidence quality rated moderate in the abstract; effect sizes are group means.",
+  "Guidance excerpt; no yoga-specific BP trial data supplied.",
+  "Historical (1999) position; may not reflect current guidance.",
+  "Review abstract; whether findings extend to the Mediterranean diet is stated as unsettled.",
+  "Review abstract; no effect sizes given.",
+  "Official guidance excerpt, not a study; recommendation for India.",
+  "U.S. guidance; not Indian guidance.",
+  "Policy landscape only; no clinical outcomes."
+ ],
+ "prohibited_statements": [
+  "No prescribing, medication changes, dosing or guaranteed cures",
+  "No treatment replacement or unsupported combined-treatment efficacy",
+  "No widening study populations or causal claims from associations",
+  "Do not present old guidelines as confirmed current guidance"
+ ],
+ "disclaimer": "Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.",
+ "approval_scope": "RESEARCH_ONLY",
+ "clinical_approval": false,
+ "publishing_allowed": false,
+ "plan_sha256": "3d30075af8bdef95ecb6b42979d2fa49095a72bec14dab5623b196bd749136b4"
+}
