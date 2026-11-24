@@ -1,0 +1,10 @@
+node_modules/
+# Render outputs belong in the output folder (outside the repo), never here.
+*.mp4
+*.srt
+*.wav
+*.png
+render-report.json
+out/
+build/
+.remotion-public/
