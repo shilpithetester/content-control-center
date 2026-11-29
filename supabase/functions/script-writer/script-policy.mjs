@@ -1,4 +1,4 @@
-export const POLICY_VERSION='agent06-script-v1';
+export const POLICY_VERSION='agent06-script-v2';
 const nonempty=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max;
 const FORBIDDEN_RE=/\b(?:cures?|guarantee(?:d|s)?|miracle|prescribe|diagnos(?:e|is))\b|\b\d+(?:\.\d+)?\s*(?:mg|mcg|milligrams?|tablets?)\b|\b(?:stop|discontinue|replace|increase|reduce|start|take)\b.{0,45}\b(?:medication|medicine|drug|dose)\b/i;
 const forbidden=s=>FORBIDDEN_RE.test(s);
@@ -67,4 +67,60 @@ export function assessScript(checked,audit,parityAudit,packet){
  const failed=[...audit.checks,...parityAudit.checks].filter(x=>x.verdict!=='PASS'),ready=!failed.length;
  const result={policy_version:POLICY_VERSION,script_status:ready?'READY_FOR_AGENT07':'REVISION_REQUIRED',approval_scope:'RESEARCH_ONLY',clinical_approval:false,publishing_allowed:false,scripts:checked.scripts,quality:{script_fields:checked.auditable.length,audited_fields:audit.checks.length,supported_fields:audit.checks.filter(x=>x.verdict==='PASS').length,parity_sections:checked.parity.length,parity_passed:parityAudit.checks.filter(x=>x.verdict==='PASS').length,failed_checks:failed.length},script_audit:audit.checks,parity_audit:parityAudit.checks,safety_boundaries:packet.safety_boundaries,sources:packet.sources};
  return {...result,agent07_handoff:ready?{mode:'VISUAL_DIRECTION_RESEARCH_INPUT',scripts:result.scripts,safety_boundaries:result.safety_boundaries,sources:result.sources,clinical_approval:false,publishing_allowed:false}:null};
+}
+
+// Packaging (v2): YouTube title options, thumbnail text and Short-ready moments for a script that is already
+// READY_FOR_AGENT07. Best effort: every item must pass the same deterministic rules as script text and then the
+// independent audit; items that fail are dropped (recorded in "dropped") and never block the script handoff.
+export const PACKAGING={title_max:70,thumbnail_max_words:5,options:3,shorts_min:2,shorts_max:4,short_min_words:40,short_max_words:170};
+export function packagingInput(checked,packet){
+ const lang=l=>({title:checked.scripts[l].title,opening:checked.scripts[l].opening.text,sections:checked.scripts[l].sections.map(s=>({section_id:s.section_id,lines:s.lines.map(x=>x.text)}))});
+ return {english_script:lang('english'),hinglish_script:lang('hinglish'),findings:packet.sections.flatMap(s=>s.findings.map(f=>({finding_id:f.finding_id,section_id:s.section_id,statement:f.statement}))),limits:PACKAGING};
+}
+export function validatePackaging(raw,checked,packet){
+ activeTopicPhrases=topicNamePhrases(packet.context?.topic);
+ const allFacts=checked.allFacts,allIds=new Set(allFacts.map(f=>f.finding_id)),dropped=[],auditable=[];
+ const keep=(text,path,ids,allowed,facts,{maxChars,maxWords}={})=>{
+  try{
+   if(typeof text!=='string'||(maxChars&&text.length>maxChars)||(maxWords&&text.trim().split(/\s+/).length>maxWords))throw Error('too long or not text');
+   const effect=text.match(TITLE_EFFECT_RE);if(effect)throw Error('unsupported effect or guideline framing ("'+effect[0]+'")');
+   const u=unit(text,path,ids,allowed,facts);auditable.push({...u,kind:'title'});return {text:u.text,finding_ids:u.finding_ids};
+  }catch(e){dropped.push({path,reason:String(e.message||e).slice(0,300)});return null;}
+ };
+ const out={english:{title_options:[],thumbnail_text:[]},hinglish:{title_options:[],thumbnail_text:[]},shorts:[]};
+ for(const l of ['english','hinglish']){
+  const src=raw?.[l]||{};
+  (Array.isArray(src.title_options)?src.title_options:[]).slice(0,PACKAGING.options).forEach((t,i)=>{const k=keep(t?.text,'packaging.'+l+'.title_options.'+i,t?.finding_ids,allIds,allFacts,{maxChars:PACKAGING.title_max});if(k)out[l].title_options.push({...k,path:'packaging.'+l+'.title_options.'+i});});
+  (Array.isArray(src.thumbnail_text)?src.thumbnail_text:[]).slice(0,PACKAGING.options).forEach((t,i)=>{const k=keep(t?.text,'packaging.'+l+'.thumbnail_text.'+i,t?.finding_ids,allIds,allFacts,{maxWords:PACKAGING.thumbnail_max_words,maxChars:40});if(k)out[l].thumbnail_text.push({...k,path:'packaging.'+l+'.thumbnail_text.'+i});});
+ }
+ const used=[];
+ (Array.isArray(raw?.shorts)?raw.shorts:[]).slice(0,PACKAGING.shorts_max).forEach((x,i)=>{
+  const path='packaging.shorts.'+i,en=checked.scripts.english.sections.find(s=>s.section_id===x?.section_id),brief=packet.sections.find(s=>s.section_id===x?.section_id);
+  const a=x?.from_line,b=x?.to_line;
+  if(!en||!brief||!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<a||b>=en.lines.length){dropped.push({path,reason:'unknown section or line range'});return;}
+  if(used.some(u=>u.section_id===x.section_id&&!(b<u.from_line||a>u.to_line))){dropped.push({path,reason:'overlaps another short'});return;}
+  const words=en.lines.slice(a,b+1).map(y=>y.text).join(' ').split(/\s+/).length;
+  if(words<PACKAGING.short_min_words||words>PACKAGING.short_max_words){dropped.push({path,reason:'short must be '+PACKAGING.short_min_words+'-'+PACKAGING.short_max_words+' English words (got '+words+')'});return;}
+  const allowed=new Set(brief.findings.map(f=>f.finding_id));
+  const et=keep(x.english_title?.text,path+'.english_title',x.english_title?.finding_ids,allowed,brief.findings,{maxChars:PACKAGING.title_max});
+  const ht=keep(x.hinglish_title?.text,path+'.hinglish_title',x.hinglish_title?.finding_ids,allowed,brief.findings,{maxChars:PACKAGING.title_max});
+  if(!et||!ht){dropped.push({path,reason:'short needs a valid title in both languages'});auditable.splice(0,auditable.length,...auditable.filter(f=>!f.path.startsWith(path+'.')));return;}
+  used.push({section_id:x.section_id,from_line:a,to_line:b});
+  out.shorts.push({section_id:x.section_id,from_line:a,to_line:b,english_words:words,english_title:{...et,path:path+'.english_title'},hinglish_title:{...ht,path:path+'.hinglish_title'}});
+ });
+ return {packaging:out,auditable,dropped};
+}
+// Applies the independent audit: only PASS items stay. Status READY needs 2+ titles and 1+ thumbnail text per
+// language and 2+ shorts; anything less that still has items is PARTIAL.
+export function finalizePackaging(checkedPackaging,checks){
+ const pass=new Set((checks||[]).filter(c=>c.verdict==='PASS').map(c=>c.path)),dropped=[...checkedPackaging.dropped];
+ const reason=p=>(checks||[]).find(c=>c.path===p)?.reason||'not audited';
+ // Title and thumbnail positions are paired across languages (English is the factual master): a position stays only if both pass.
+ const ok=x=>x&&pass.has(x.path);
+ const filt=(list,other)=>list.filter(x=>{const twin=other.find(y=>y.path.split('.').pop()===x.path.split('.').pop());if(ok(x)&&ok(twin))return true;dropped.push({path:x.path,reason:ok(x)?'paired '+(twin?'item failed: '+reason(twin.path):'item missing in the other language'):'audit: '+reason(x.path)});return false;}).map(({path,...x})=>x);
+ const p=checkedPackaging.packaging,out={english:{title_options:filt(p.english.title_options,p.hinglish.title_options),thumbnail_text:filt(p.english.thumbnail_text,p.hinglish.thumbnail_text)},hinglish:{title_options:filt(p.hinglish.title_options,p.english.title_options),thumbnail_text:filt(p.hinglish.thumbnail_text,p.english.thumbnail_text)},shorts:[]};
+ for(const s of p.shorts){if(pass.has(s.english_title.path)&&pass.has(s.hinglish_title.path)){const {path:_a,...et}=s.english_title,{path:_b,...ht}=s.hinglish_title;out.shorts.push({...s,english_title:et,hinglish_title:ht});}else dropped.push({path:s.english_title.path.replace(/\.english_title$/,''),reason:'audit: '+[reason(s.english_title.path),reason(s.hinglish_title.path)].join(' / ')});}
+ const full=['english','hinglish'].every(l=>out[l].title_options.length>=2&&out[l].thumbnail_text.length>=1)&&out.shorts.length>=PACKAGING.shorts_min;
+ const any=['english','hinglish'].some(l=>out[l].title_options.length||out[l].thumbnail_text.length)||out.shorts.length;
+ return {status:full?'READY':any?'PARTIAL':'NONE',...out,dropped,note:'Automated research-only packaging; a person chooses the final title and thumbnail.'};
 }
