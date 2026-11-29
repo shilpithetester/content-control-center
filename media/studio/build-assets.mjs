@@ -1,10 +1,13 @@
 // Stream 02 (media studio): builds the voice and visuals for a scene plan and writes a validated asset manifest.
 //   node media/studio/build-assets.mjs <plan.json> <out-folder> [--voice "<name>"] [--rate <-10..10>] [--pause-ms 600] [--no-stock]
+//   node media/studio/build-assets.mjs <plan.json> <out-folder> --recordings <folder> --speaker "<name>" [--pause-ms 600] [--no-stock]
+// With --recordings the voice is the presenter's own recording of each scene (<folder>/<scene_id>.m4a|wav|mp3|...,
+// see media/studio/recording-kit.mjs); every recording starts review PENDING until a person confirms it says the script.
 // Output: <out>/scene-plan.json, <out>/asset-manifest.json, <out>/voice/<scene_id>.wav, <out>/visuals/* (stock only).
 // Stock footage (Pexels) is only fetched when PEXELS_API_KEY is set, and leaves the manifest ASSETS_PENDING_REVIEW
 // until a person approves each clip with media/studio/review.mjs.
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
-import {join, resolve} from 'node:path';
+import {join, resolve, basename} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {sha256File, sha256Json} from '../contracts/common.mjs';
 import {validateScenePlan, verifyPlanHash} from '../contracts/scene-plan.mjs';
@@ -14,6 +17,7 @@ import {spokenText, wordsFromEvents, sceneDurationMs, wordsPerMinute, DEFAULT_PA
 import {cardVisuals} from './cards.mjs';
 import {chooseVoice, assertProvider} from './voice/provider.mjs';
 import {createWindowsSpeechProvider} from './voice/windows-speech.mjs';
+import {findRecording, importRecording, HUMAN_PROVIDER, VOICE_REVIEW_NOTE} from './voice/recordings.mjs';
 import {createPexelsProvider, stockQuery, PEXELS_LICENCE} from './stock/pexels.mjs';
 
 export const GENERATOR='media-studio';
@@ -46,17 +50,28 @@ async function stockVisual(stock,scene,durationMs,outDir,used,warnings){
 export async function buildAssets(plan,outDir,options={}){
  validateScenePlan(plan);verifyPlanHash(plan);
  const pauseMs=options.pauseMs??DEFAULT_PAUSE_MS;
- const voiceProvider=assertProvider(options.voiceProvider||createWindowsSpeechProvider({rate:options.rate??0}));
+ const rec=options.recordings||null;
  const stock=stockFrom(options);
  const log=options.log||(()=>{});
  mkdirSync(join(outDir,'voice'),{recursive:true});
  if(stock)mkdirSync(join(outDir,'visuals'),{recursive:true});
 
- const voice=chooseVoice(await voiceProvider.listVoices(),{voice:options.voice});
- log('voice: '+voice.name+' ('+voice.culture+') via '+voiceProvider.id);
  const items=plan.scenes.map(s=>({id:s.scene_id,text:spokenText(s),file:'voice/'+s.scene_id+'.wav'}));
- const spoken=await voiceProvider.synthesize(items.map(it=>({id:it.id,text:it.text,out:resolve(outDir,it.file)})),{voice:voice.name,rate:options.rate??0});
- const events=new Map(spoken.map(r=>[r.id,r.events]));
+ let voice,voiceProvider,events,recorded;
+ if(rec){
+  if(typeof rec.speaker!=='string'||!rec.speaker.trim())throw Error('--speaker "<name>" required with --recordings');
+  const found=plan.scenes.map(s=>({s,file:findRecording(rec.dir,s.scene_id)})),missing=found.filter(f=>!f.file);
+  if(missing.length)throw Error('Missing recordings in '+rec.dir+': '+missing.map(f=>f.s.scene_id).join(', ')+' (save each scene as <scene_id>.m4a, .wav or .mp3)');
+  voice={name:rec.speaker.trim(),culture:rec.culture||'hi-IN'};
+  recorded=new Map(found.map(({s,file},i)=>{const r=importRecording({input:file,outFile:join(outDir,items[i].file),lines:s.narration.map(n=>n.text.trim()),convert:rec.convert,ffmpeg:rec.ffmpeg});return [s.scene_id,{...r,source_file:basename(file)}];}));
+  log('voice: '+voice.name+' (own recordings from '+rec.dir+')');
+ }else{
+  voiceProvider=assertProvider(options.voiceProvider||createWindowsSpeechProvider({rate:options.rate??0}));
+  voice=chooseVoice(await voiceProvider.listVoices(),{voice:options.voice});
+  log('voice: '+voice.name+' ('+voice.culture+') via '+voiceProvider.id);
+  const spoken=await voiceProvider.synthesize(items.map(it=>({id:it.id,text:it.text,out:resolve(outDir,it.file)})),{voice:voice.name,rate:options.rate??0});
+  events=new Map(spoken.map(r=>[r.id,r.events]));
+ }
 
  const warnings=[],used=new Set(),scenes=[];
  for(const [i,s] of plan.scenes.entries()){
@@ -69,7 +84,9 @@ export async function buildAssets(plan,outDir,options={}){
   visuals.push(...cardVisuals(plan,s,durationMs));
   scenes.push({
    scene_id:s.scene_id,duration_ms:durationMs,
-   voice:{file:it.file,sha256:sha256File(wavPath),duration_ms:voiceMs,sample_rate:info.sample_rate,provider:voiceProvider.id,voice_name:voice.name,voice_culture:voice.culture,rate:options.rate??0,spoken_text:it.text,words:wordsFromEvents(it.text,events.get(s.scene_id),voiceMs)},
+   voice:rec
+    ?{asset_id:s.scene_id+'-voice',file:it.file,sha256:sha256File(wavPath),duration_ms:voiceMs,sample_rate:info.sample_rate,provider:HUMAN_PROVIDER,provider_kind:'HUMAN',voice_name:voice.name,voice_culture:voice.culture,source_file:recorded.get(s.scene_id).source_file,spoken_text:it.text,word_timing:'estimated from pauses between lines',words:recorded.get(s.scene_id).words,review:{status:'PENDING',notes:VOICE_REVIEW_NOTE}}
+    :{file:it.file,sha256:sha256File(wavPath),duration_ms:voiceMs,sample_rate:info.sample_rate,provider:voiceProvider.id,voice_name:voice.name,voice_culture:voice.culture,rate:options.rate??0,spoken_text:it.text,words:wordsFromEvents(it.text,events.get(s.scene_id),voiceMs)},
    visuals,
   });
   log(s.scene_id+': '+voiceMs+' ms voice, '+wordsPerMinute(it.text,voiceMs)+' wpm, '+visuals.length+' visual(s)');
@@ -101,9 +118,13 @@ export function parseArgs(argv){
   else if(a==='--rate')o.rate=Number(argv[++i]);
   else if(a==='--pause-ms')o.pauseMs=Number(argv[++i]);
   else if(a==='--no-stock')o.stock=false;
+  else if(a==='--recordings')(o.recordings??={}).dir=argv[++i];
+  else if(a==='--speaker')(o.recordings??={}).speaker=argv[++i];
   else if(a.startsWith('--'))throw Error('Unknown option '+a);
   else pos.push(a);
  }
+ if(o.recordings&&!o.recordings.dir)throw Error('--speaker needs --recordings <folder>');
+ if(o.recordings&&(o.voice!==undefined||o.rate!==undefined))throw Error('--voice and --rate are for synthetic speech; not used with --recordings');
  if(o.rate!==undefined&&!(Number.isInteger(o.rate)&&o.rate>=-10&&o.rate<=10))throw Error('--rate must be an integer from -10 to 10');
  if(o.pauseMs!==undefined&&!(Number.isInteger(o.pauseMs)&&o.pauseMs>=0&&o.pauseMs<=5000))throw Error('--pause-ms must be an integer from 0 to 5000');
  return {planFile:pos[0],outDir:pos[1],options:o};
@@ -112,7 +133,7 @@ export function parseArgs(argv){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
   const {planFile,outDir,options}=parseArgs(process.argv.slice(2));
-  if(!planFile||!outDir){console.error('usage: node media/studio/build-assets.mjs <plan.json> <out-folder> [--voice "<name>"] [--rate n] [--pause-ms n] [--no-stock]');process.exit(2);}
+  if(!planFile||!outDir){console.error('usage: node media/studio/build-assets.mjs <plan.json> <out-folder> [--voice "<name>" --rate n | --recordings <folder> --speaker "<name>"] [--pause-ms n] [--no-stock]');process.exit(2);}
   const plan=JSON.parse(readFileSync(planFile,'utf8'));
   const r=await buildAssets(plan,outDir,{...options,log:m=>console.log('  '+m)});
   for(const w of r.warnings)console.warn('warning: '+w);

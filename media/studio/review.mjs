@@ -1,4 +1,4 @@
-// Human review of assets that need it (stock footage starts PENDING).
+// Human review of assets that need it (stock footage and recorded voices start PENDING).
 //   node media/studio/review.mjs <out> --list
 //   node media/studio/review.mjs <out> --approve <asset_id> --reviewer <name> [--notes "..."]
 //   node media/studio/review.mjs <out> --reject  <asset_id> --reviewer <name>  --notes "why"
@@ -19,7 +19,10 @@ const load=outDir=>{
 export function listAssets(outDir){
  const {plan,manifest}=load(outDir);
  const result=validateAssetManifest(manifest,plan,{baseDir:outDir});
- const assets=manifest.scenes.flatMap(s=>s.visuals.map(v=>({scene_id:s.scene_id,asset_id:v.asset_id,type:v.type,status:v.review?.status,reviewer:v.review?.reviewer||null,source_url:v.provenance?.source_url||null,file:v.file||null})));
+ const assets=manifest.scenes.flatMap(s=>[
+  ...(s.voice?.review?[{scene_id:s.scene_id,asset_id:s.voice.asset_id,type:'VOICE',status:s.voice.review.status,reviewer:s.voice.review.reviewer||null,source_url:null,file:s.voice.file}]:[]),
+  ...s.visuals.map(v=>({scene_id:s.scene_id,asset_id:v.asset_id,type:v.type,status:v.review?.status,reviewer:v.review?.reviewer||null,source_url:v.provenance?.source_url||null,file:v.file||null})),
+ ]);
  return {status:result.status,pending_reviews:result.pending_reviews,assets};
 }
 
@@ -28,7 +31,7 @@ export function reviewAsset(outDir,{assetId,decision,reviewer,notes,now=new Date
  if(typeof reviewer!=='string'||!reviewer.trim())throw Error('--reviewer <name> required');
  if(decision==='REVISE'&&!(typeof notes==='string'&&notes.trim()))throw Error('--notes required when rejecting: say what is wrong');
  const {plan,manifest}=load(outDir);
- const hits=manifest.scenes.flatMap(s=>s.visuals.filter(v=>v.asset_id===assetId).map(v=>({s,v})));
+ const hits=manifest.scenes.flatMap(s=>[...(s.voice?.review?[s.voice]:[]),...s.visuals].filter(v=>v.asset_id===assetId).map(v=>({s,v})));
  if(hits.length!==1)throw Error(hits.length?'asset_id '+assetId+' is not unique':'No asset '+assetId+' in this manifest');
  const {v}=hits[0];
  v.review={status:decision,reviewer:reviewer.trim(),reviewed_at:now.toISOString(),...(notes?{notes:notes.trim()}:{})};
@@ -63,7 +66,7 @@ export function main(argv,out=console){
  try{
   if(o.list){
    const r=listAssets(o.outDir);
-   for(const a of r.assets)out.log([a.status,a.asset_id,a.type,a.source_url||''].join('  ').trim());
+   for(const a of r.assets)out.log([a.status,a.asset_id,a.type,a.source_url||a.file||''].join('  ').trim());
    out.log(r.status+(r.pending_reviews?' ('+r.pending_reviews+' to review)':''));
    return 0;
   }
