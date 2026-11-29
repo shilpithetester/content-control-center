@@ -31,6 +31,12 @@ export function validateAssetManifest(manifest,plan,{baseDir}={}){
    if(p.check(Array.isArray(v.words),w+'.voice','words (word timings for captions) required; may be empty only if the provider gives none')){
     let last=0;v.words.forEach((x,j)=>{if(!(nonempty(x?.text,80)&&isInt(x.start_ms)&&isInt(x.end_ms)&&x.start_ms>=last&&x.end_ms>=x.start_ms&&x.end_ms<=v.duration_ms))p.add(w+'.voice.words.'+j,'timings must be in order and inside the voice duration');else last=x.start_ms;});
    }
+   // A human recording can only be checked by listening, so it needs a review like any other asset.
+   if(v.provider_kind==='HUMAN'||v.review!==undefined){
+    if(v.provider_kind==='HUMAN')p.check(nonempty(v.asset_id,80),w+'.voice','asset_id required for a recorded voice (used by the review tool)');
+    const r=v.review;
+    if(p.check(r&&REVIEW_STATUSES.includes(r.status),w+'.voice','voice review.status must be one of '+REVIEW_STATUSES.join(', '))){if(r.status!=='PASS')pending++;p.check(r.status==='PENDING'||nonempty(r.reviewer,120),w+'.voice','review.reviewer required once reviewed');}
+   }
   }
   p.check(isInt(s.duration_ms,500)&&(!isInt(v?.duration_ms)||s.duration_ms>=v.duration_ms),w,'duration_ms required and at least as long as the voice');
   // Visuals: must cover the whole scene, without gaps.

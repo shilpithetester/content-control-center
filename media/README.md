@@ -36,12 +36,15 @@ Long-form 16:9 (1920x1080, 30 fps), English (Hinglish plans also build), synthet
 node media/tools/build-plans.mjs english          # fixtures/plan-*.english.json from fixtures/script-*.json
 node media/tools/make-sample-manifest.mjs <plan.json> <out>   # placeholder voice + cards, for building Stream 03
 node media/studio/build-assets.mjs <plan.json> <out> [--voice "<name>"] [--rate n] [--pause-ms 600] [--no-stock]
+node media/studio/recording-kit.mjs <plan.json> <recordings>      # teleprompter.html, one card per scene
+node media/studio/build-assets.mjs <plan.json> <out> --recordings <recordings> --speaker "<name>" [--no-stock]
 node media/studio/review.mjs <out> --list | --approve <asset_id> --reviewer <name> | --reject <asset_id> --reviewer <name> --notes "why"
 node --test media/contracts/*.test.mjs media/studio/*.test.mjs
 ```
 
 ## Stream 02: media studio (`media/studio`)
 - **Voice**: pluggable provider (`voice/provider.mjs`: `listVoices()`, `synthesize(items,{voice})`). Default is free Windows built-in speech (`voice/windows-speech.ps1`, System.Speech via PowerShell), one 16 kHz WAV per scene with word timings from SpeakProgress events. Voice choice is deterministic: en-IN, then en-GB, then en-US, alphabetical by name; `--voice` overrides. Durations are measured from the WAV header; scene `duration_ms` = voice + 600 ms.
+- **Own voice (recommended for anything published)**: `recording-kit.mjs` writes a teleprompter page; the presenter records each scene as `<scene_id>.m4a` (or wav, mp3, aac, ogg, opus, webm, flac). `--recordings` converts each file with ffmpeg (bundled with Remotion in media/render, or `$FFMPEG`) to 48 kHz mono, normalises loudness (about -16 LUFS), trims silence to 150 ms each side, and times caption words from the pauses between narration lines (no speech recognition: typically within about 0.2 s, worse where the reader runs two lines together). Every recorded voice starts `review.status: PENDING` (asset id `<scene_id>-voice`): approve it with review.mjs only after listening that it says exactly the approved narration. YouTube's July 2026 monetisation rules exclude synthetic "expert" health narration, so synthetic speech is for drafts.
 - **Cards**: per scene, CARD visuals with only approved text (opening: title; sections: on-screen lines; closing: disclaimer, then source titles), evenly timed over the scene, `studio-cards` provenance, review PASS by `studio-rules`.
 - **Stock (optional)**: only when `PEXELS_API_KEY` is set, one background VIDEO (`layer: "background"`, `loop: true`) per SECTION scene, query picked from a fixed list of neutral subjects. Stock starts `review.status: PENDING`, so the manifest is `ASSETS_PENDING_REVIEW` until `review.mjs` approves each clip.
 
