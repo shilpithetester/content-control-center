@@ -1,0 +1,631 @@
+{
+ "contract": "scene-plan",
+ "version": 1,
+ "plan_id": "d9a2253d-7426-46f3-8477-780bec0f421e:hinglish:LONG_FORM_16x9",
+ "script_dossier_id": "d9a2253d-7426-46f3-8477-780bec0f421e",
+ "content_item_id": "0fb04b39-b895-47b9-a8ac-7b2b88a492f0",
+ "script_input_sha256": "8a79ce47c7e724fd5c69eac8242f1f28d4c1676635dd49d4401ddf295298c30b",
+ "topic": "Reducing salt intake to control high blood pressure",
+ "language": "hinglish",
+ "format": "LONG_FORM_16x9",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "title": "Namak aur high BP: kitna namak zyada hai?",
+ "scenes": [
+  {
+   "scene_id": "opening",
+   "kind": "OPENING",
+   "heading": "Namak aur high BP: kitna namak zyada hai?",
+   "narration": [
+    {
+     "line_id": "opening.0",
+     "text": "Aapne suna hai ki namak BP badhata hai, lekin kya aapko pata hai ki bahut saari studies ka ek bada review batata hai ki BP 0.8 g sodium se bhi kam par step by step badhta raha? Yeh video saaf karta hai ki us review ne sodium aur BP ke baare mein kya paaya, aur aapke apne body ke baare mein kya nahi bataya.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Namak aur high BP: kitna namak zyada hai?",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "visual_cue": "Title card with the video title.",
+   "voice_direction": "Warm, clear and unhurried.",
+   "source_ids": [],
+   "order": 0,
+   "estimated_duration_ms": 29539
+  },
+  {
+   "scene_id": "S1",
+   "kind": "SECTION",
+   "heading": "Namak aur BP: Research ka basic sawal",
+   "narration": [
+    {
+     "line_id": "S1.0",
+     "text": "Kya aapne kabhi socha ki namak aur BP ka link kitna aur kis level tak dekha gaya hai?",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.1",
+     "text": "Nordic Nutrition Recommendations 2023 ke liye bahut saari studies ka ek bada review sodium intake aur BP ko dekhta hai.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.2",
+     "text": "Woh batata hai ki jitna zyada sodium, utna zyada BP gaya, step by step.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.3",
+     "text": "Yeh pattern 0.8 g se kam sodium roz se shuru hua.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.4",
+     "text": "Woh yeh bhi batata hai ki sodium kam karne se BP step by step gira, 2 g se kam roz tak.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.5",
+     "text": "Yeh dose levels sirf study ki summary se hain.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.6",
+     "text": "Toh yeh aapko batata hai ki us review mein adults mein ek pattern dikha, aapke apne BP ke liye koi promise nahi.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Jitna zyada sodium, utna zyada BP gaya, step by step",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Pattern 0.8 g se kam sodium roz se dikha",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Sodium kam karne se BP 2 g se kam roz tak gira",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "visual_cue": "Simple line graph icon with a downward arrow and a blood pressure cuff icon; no food images.",
+   "voice_direction": "Calm and clear; slow down on the numbers.",
+   "source_ids": [
+    "PMID:38327996"
+   ],
+   "order": 1,
+   "estimated_duration_ms": 53077
+  },
+  {
+   "scene_id": "S2",
+   "kind": "SECTION",
+   "heading": "Kitna sodium? Alag-alag jagah, alag-alag numbers",
+   "narration": [
+    {
+     "line_id": "S2.0",
+     "text": "Aapne kaunsa namak ka number suna hai? Log aksar bahut alag numbers sunte hain.",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S2.1",
+     "text": "ICMR-NIN Dietary Guidelines for Indians 2024 kehte hain ki Indian aur WHO recommendation roz lagbhag 5 g common namak hai, kareeb 1 teaspoon.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S2.2",
+     "text": "Yahi guidance kehti hai ki Indian population mein namak ka intake aam taur par zaroorat se zyada hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S2.3",
+     "text": "U.S. mein NHLBI kehta hai ki kam sodium intake BP ko zyada sodium se zyada neeche laata hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "line_id": "S2.4",
+     "text": "Ek purani 1999 Canadian guideline ne high BP wale adults ke liye roz 90-130 mmol sodium, kareeb 3-7 g namak, ka target rakha tha.",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.5",
+     "text": "Woh 1999 guideline historical guidance hai, aur uski study ki summary kehti hai ki recommendations clinically test nahi ki gayi thi.",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.6",
+     "text": "Yeh numbers alag bodies, regions aur eras se hain, toh yeh aapke liye ek hi rule nahi hain.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "ICMR-NIN 2024: roz lagbhag 5 g namak (1 teaspoon)",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "text": "NHLBI: kam sodium BP ko zyada neeche laata hai",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "text": "1999 Canadian guideline: high BP wale adults ke liye roz 3-7 g namak (historical)",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_conventional_care_2"
+     ]
+    }
+   ],
+   "visual_cue": "Three simple map-pin icons side by side with a calendar icon; generic only.",
+   "voice_direction": "Neutral and steady; stress the word historical.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_salt",
+    "GUIDE:nhlbi_dash_eating_plan",
+    "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+    "PMID:10333851"
+   ],
+   "order": 2,
+   "estimated_duration_ms": 62770
+  },
+  {
+   "scene_id": "S3",
+   "kind": "SECTION",
+   "heading": "DASH diet: group-level results kya dikhate hain",
+   "narration": [
+    {
+     "line_id": "S3.0",
+     "text": "Kya aapne suna hai ki DASH diet BP mein madad kar sakti hai? Groups ke results ne yeh dikhaya.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.1",
+     "text": "Bahut saari studies ke ek bade review ne 30 trials jode, jinmein 5545 adults the, kuch high BP ke saath aur kuch bina.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.2",
+     "text": "Control diet ke muqable DASH ne systolic BP average 3.2 mm Hg kam kiya.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.3",
+     "text": "Isne diastolic BP average 2.5 mm Hg kam kiya.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.4",
+     "text": "High BP hona ya na hona is asar ko badla nahi.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.5",
+     "text": "Systolic BP ki kami un trials mein zyada thi jahan sodium intake zyada tha, kam sodium wale trials se.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.6",
+     "text": "Study ki summary ne evidence ki quality moderate batayi, aur yeh groups ka average hai, aapke liye koi prediction nahi.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "DASH vs control: systolic BP average 3.2 mm Hg kam",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Diastolic BP average 2.5 mm Hg kam",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Groups ka average, aapke liye prediction nahi",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "visual_cue": "Bar chart icon with a small group average label; no specific foods shown.",
+   "voice_direction": "Measured and factual; pause before the caveat.",
+   "source_ids": [
+    "PMID:32330233"
+   ],
+   "order": 3,
+   "estimated_duration_ms": 53077
+  },
+  {
+   "scene_id": "S4",
+   "kind": "SECTION",
+   "heading": "Chhupa hua namak aur labels",
+   "narration": [
+    {
+     "line_id": "S4.0",
+     "text": "Kya aap ghar mein zyada namak ke dabbe ke baare mein sochte hain? Bahut sodium kahin aur se aata hai.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.1",
+     "text": "Ek review ki summary kehti hai ki sodium ka ek bada hissa processed aur ultra-processed foods ke chhupe namak se aata hai.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.2",
+     "text": "Isse un steps ki hadd kam ho jaati hai jo sirf namak ke dabbe par dhyan dete hain.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.3",
+     "text": "Yahi review ki summary kehti hai ki sabse asar wala approach individual aur population measures ko saath laata hai.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.4",
+     "text": "In measures mein label padhna, cooking strategies aur product reformulation shamil hain.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.5",
+     "text": "Yeh ek review ki summary se hai jismein koi effect size nahi, toh yeh batata hai sodium kahan chhupa hai, aapka BP kitna badlega yeh nahi.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Sodium ka bada hissa processed foods mein chhupa hai",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "text": "Label padhna, cooking strategies, product reformulation",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "text": "Review ki summary; koi effect size nahi diya",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   ],
+   "visual_cue": "Generic food packet icon with a magnifying glass over a label area; no brand or product.",
+   "voice_direction": "Curious and practical; keep it light.",
+   "source_ids": [
+    "PMID:42377342"
+   ],
+   "order": 4,
+   "estimated_duration_ms": 54000
+  },
+  {
+   "scene_id": "S5",
+   "kind": "SECTION",
+   "heading": "Safety aur clinician se baat",
+   "narration": [
+    {
+     "line_id": "S5.0",
+     "text": "High BP ke saath exercise ya yoga shuru karne ki soch rahe hain? Pehle ek step aata hai.",
+     "finding_ids": [
+      "A03_yoga_movement_1",
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.1",
+     "text": "ICMR-NIN Dietary Guidelines for Indians 2024 kehte hain ki heart disease, high blood pressure, diabetes, asthma, osteoporosis aur obesity jaise illnesses ya chronic diseases wale log exercise program shuru karne se pehle physician se salah lein.",
+     "finding_ids": [
+      "A03_yoga_movement_1",
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.2",
+     "text": "Yahi guidance kehti hai ki 40 se zyada umar ke men aur women vigorous physical activity program shuru karne se pehle doctor se salah lein.",
+     "finding_ids": [
+      "A03_yoga_movement_1",
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.3",
+     "text": "Yeh yoga ko flexibility, breathing aur relaxation exercises ke roop mein batati hai.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "line_id": "S5.4",
+     "text": "Yeh guidance ka ek hissa hai, aur yoga-specific BP trial data nahi diya gaya.",
+     "finding_ids": [
+      "A03_yoga_movement_1",
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.5",
+     "text": "Toh yeh nahi batata ki aapke liye kaunsi exercise ya yoga sahi hai; yeh sirf dikhata hai ki doctor se check pehle aata hai.",
+     "finding_ids": [
+      "A03_yoga_movement_1",
+      "A03_precautions_2"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Chronic illness ho toh exercise program se pehle physician se salah lein",
+     "finding_ids": [
+      "A03_yoga_movement_1",
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "40 se zyada umar: vigorous activity se pehle doctor se salah lein",
+     "finding_ids": [
+      "A03_yoga_movement_1",
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Yoga-specific BP trial data nahi diya gaya",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    }
+   ],
+   "visual_cue": "Stethoscope icon and a walking figure icon; generic only.",
+   "voice_direction": "Warm and careful; slow on the doctor advice.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_physical_activity"
+   ],
+   "order": 5,
+   "estimated_duration_ms": 60000
+  },
+  {
+   "scene_id": "closing",
+   "kind": "CLOSING",
+   "heading": "Closing",
+   "narration": [
+    {
+     "line_id": "closing.0",
+     "text": "Dekhne ke liye shukriya. Yeh video sirf research information share karta hai, toh apni situation ke baare mein apne doctor se baat karein. Agar isse madad mili, toh share karein aur apne sawal neeche chhodein.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [],
+   "visual_cue": "Closing card with the disclaimer and the sources shown on screen.",
+   "voice_direction": "Calm and reassuring.",
+   "source_ids": [],
+   "order": 6,
+   "estimated_duration_ms": 16154
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "PMID:10333851",
+   "title": "Lifestyle modifications to prevent and control hypertension. 5. Recommendations on dietary salt. Canadian Hypertension Society, Canadian Coalition for High Blood Pressure Prevention and Control, Laboratory Centre for Disease Control at Health Canada, Heart and Stroke Foundation of Canada.",
+   "publication_date": "1999 May 4",
+   "url": null
+  },
+  {
+   "source_id": "PMID:38327996",
+   "title": "Sodium - a systematic review for Nordic Nutrition Recommendations 2023.",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "PMID:32330233",
+   "title": "Dietary Approaches to Stop Hypertension (DASH) Diet and Blood Pressure Reduction in Adults with and without Hypertension: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "publication_date": "2020 Sep 1",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_physical_activity",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 10, Be physically active and exercise regularly",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:nhlbi_dash_eating_plan",
+   "title": "DASH Eating Plan",
+   "publication_date": "2026-02-25",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+   "title": "High Blood Pressure Treatment: healthy lifestyle changes",
+   "publication_date": "2024-04-30",
+   "url": null
+  },
+  {
+   "source_id": "PMID:42377342",
+   "title": "[Dietary sodium intake: evidence, controversies and practical recommendations].",
+   "publication_date": "2026 Jul 20",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_salt",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 11, Restrict salt intake",
+   "publication_date": "2024",
+   "url": null
+  }
+ ],
+ "mandatory_caveats": [
+  "Abstract does not specify a sodium intake number.",
+  "1999 guideline; abstract notes recommendations were not clinically tested.",
+  "Review abstract; dose thresholds as stated in abstract only.",
+  "Suggested level is the review's own evaluation, not a guideline mandate.",
+  "Evidence quality rated moderate in the abstract; effect sizes are group means.",
+  "Guidance excerpt; no yoga-specific BP trial data supplied.",
+  "Historical (1999) position; may not reflect current guidance.",
+  "Review abstract; whether findings extend to the Mediterranean diet is stated as unsettled.",
+  "Review abstract; no effect sizes given.",
+  "Official guidance excerpt, not a study; recommendation for India.",
+  "U.S. guidance; not Indian guidance.",
+  "Policy landscape only; no clinical outcomes."
+ ],
+ "prohibited_statements": [
+  "No prescribing, medication changes, dosing or guaranteed cures",
+  "No treatment replacement or unsupported combined-treatment efficacy",
+  "No widening study populations or causal claims from associations",
+  "Do not present old guidelines as confirmed current guidance"
+ ],
+ "disclaimer": "Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.",
+ "approval_scope": "RESEARCH_ONLY",
+ "clinical_approval": false,
+ "publishing_allowed": false,
+ "packaging": {
+  "status": "READY",
+  "title_options": [
+   {
+    "text": "Namak aur BP: bade reviews ne asal mein kya paaya",
+    "finding_ids": [
+     "A03_nutrition_1",
+     "A03_nutrition_3"
+    ]
+   },
+   {
+    "text": "Chhupa namak, DASH aur BP: reviews kya batate hain",
+    "finding_ids": [
+     "A03_combined_approach_3",
+     "A03_nutrition_3"
+    ]
+   }
+  ],
+  "thumbnail_text": [
+   {
+    "text": "Namak aur BP",
+    "finding_ids": [
+     "A03_nutrition_1"
+    ]
+   },
+   {
+    "text": "Kitna namak?",
+    "finding_ids": [
+     "A03_evidence_gaps_3"
+    ]
+   },
+   {
+    "text": "Chhupa namak",
+    "finding_ids": [
+     "A03_combined_approach_3"
+    ]
+   }
+  ],
+  "shorts": [
+   {
+    "short_id": "short-1",
+    "scene_id": "S1",
+    "from_line": 0,
+    "to_line": 6,
+    "title": {
+     "text": "Namak aur BP: step by step pattern",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   },
+   {
+    "short_id": "short-2",
+    "scene_id": "S3",
+    "from_line": 0,
+    "to_line": 6,
+    "title": {
+     "text": "DASH diet aur BP: 30 trials ne kya dikhaya",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   },
+   {
+    "short_id": "short-3",
+    "scene_id": "S4",
+    "from_line": 0,
+    "to_line": 5,
+    "title": {
+     "text": "Chhupa namak kahan se aata hai",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   }
+  ]
+ },
+ "plan_sha256": "5634cd1a9ae45f8a26f419522dae8f844543ad8508efa77fa17db1d17af15343"
+}

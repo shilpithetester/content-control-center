@@ -119,3 +119,12 @@ test('real ffmpeg converts a recording to 48 kHz mono and keeps its length',{ski
  const a=readWavInfo(join(dir,'in.wav')),b=readWavInfo(join(dir,'out.wav'));
  assert.equal(b.sample_rate,48000);assert.equal(b.channels,1);assert.ok(Math.abs(a.duration_ms-b.duration_ms)<=60);
 });
+
+test('with Agent 06 packaging, the teleprompter shows title options and marks each Short on its lines',()=>{
+ const plan=JSON.parse(readFileSync(join(FIXTURES,'plan-salt-blood-pressure-v2.hinglish.json'),'utf8'));
+ assert.ok(plan.packaging.shorts.length>=2);
+ const html=teleprompterHtml(plan);
+ for(const t of plan.packaging.title_options)assert.ok(html.includes(t.text.replace(/&/g,'&amp;').replace(/'/g,'&#39;')));
+ plan.packaging.shorts.forEach((x,i)=>{assert.ok(html.includes('✂ Short '+(i+1)+' starts'));assert.ok(html.includes('✂ Short '+(i+1)+' ends'));});
+ assert.ok(!teleprompterHtml(hinglish('salt-blood-pressure')).includes('Title options'));
+});

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scriptPacket,validateScript,assessScript} from './script-policy.mjs';
+import {scriptPacket,validateScript,assessScript,validatePackaging,finalizePackaging} from './script-policy.mjs';
 import {record,origin,safety,raw} from './fixtures.mjs';
 const packet=()=>scriptPacket(structuredClone(record),origin,structuredClone(safety));
 const audit=c=>({checks:c.auditable.map(x=>({path:x.path,verdict:'PASS',reason:'Within passed evidence'}))});
@@ -24,4 +24,21 @@ test('digits inside the topic name are not numeric facts, other numbers still ne
  assert.throws(()=>validateScript(structuredClone(r),withTopic('Diabetes')),/Unapproved number/);
  const s=raw();s.languages.english.sections[0].lines[0].text='Type 2 diabetes affects 12 people in this example.';
  assert.throws(()=>validateScript(s,withTopic('Type 2 Diabetes')),/Unapproved number.*12/);
+});
+
+test('shorts must be a valid, non-overlapping 40-170 word run of lines with titles in both languages',()=>{
+ const r=raw(),long='Research in adults reports an association with wellbeing, and the evidence here is observational, so it shows a link and not a cause.';
+ for(const l of ['english','hinglish'])r.languages[l].sections[0].lines=[0,1,2].map(()=>({text:long,finding_ids:['A03_movement_1']}));
+ const pk=packet(),c=validateScript(r,pk),t=x=>({text:x,finding_ids:['A03_movement_1']});
+ const v=validatePackaging({shorts:[{section_id:'S1',from_line:0,to_line:2,english_title:t('Routine and wellbeing'),hinglish_title:t('Routine aur wellbeing')},{section_id:'S1',from_line:1,to_line:2,english_title:t('Overlap'),hinglish_title:t('Overlap')},{section_id:'S2',from_line:0,to_line:1,english_title:t('Too short'),hinglish_title:t('Too short')},{section_id:'S1',from_line:0,to_line:9,english_title:t('Bad range'),hinglish_title:t('Bad')}]},c,pk);
+ assert.equal(v.packaging.shorts.length,1);assert.deepEqual(v.dropped.map(d=>d.path),['packaging.shorts.1','packaging.shorts.2','packaging.shorts.3']);
+ const short2=validatePackaging({shorts:[{section_id:'S1',from_line:0,to_line:2,english_title:t('Routine and wellbeing'),hinglish_title:{text:'Wrong section',finding_ids:['A03_sleep_1']}}]},c,pk);
+ assert.equal(short2.packaging.shorts.length,0);assert.equal(short2.auditable.length,0);
+ const all=v.auditable.map(f=>({path:f.path,verdict:'PASS',reason:'ok'})),f=finalizePackaging(v,all);
+ assert.equal(f.shorts[0].english_title.text,'Routine and wellbeing');assert.equal(f.shorts[0].english_title.path,undefined);assert.equal(f.status,'PARTIAL');
+});
+test('packaging titles and thumbnails follow the script rules: numbers, banned words, length, citations',()=>{
+ const pk=packet(),c=validateScript(raw(),pk),t=(x,ids=['A03_movement_1'])=>({text:x,finding_ids:ids});
+ const v=validatePackaging({english:{title_options:[t('Routine and wellbeing in 12 weeks'),t('A routine that will cure stress'),t('x'.repeat(71)),t('Routine and wellbeing',['A03_sleep_2'])],thumbnail_text:[t('One two three four five six'),t('Routine?')]}},c,pk);
+ assert.equal(v.packaging.english.title_options.length,0);assert.deepEqual(v.packaging.english.thumbnail_text.map(x=>x.text),['Routine?']);
 });

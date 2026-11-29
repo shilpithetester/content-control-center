@@ -86,3 +86,13 @@ test('a render report must match its plan and manifest and never allow publishin
  const msg=problems(()=>validateRenderReport({...report,publishing_allowed:true,video:{...report.video,duration_ms:total+5000,width:1280}},plan,manifest,{baseDir:dir}));
  assert.match(msg,/publishing_allowed must stay false/);assert.match(msg,/within 1 second/);assert.match(msg,/size and frame rate/);
 });
+test('Agent 06 v2 packaging is carried into the plan for its language and checked',()=>{
+ const r=script('salt-blood-pressure-v2');
+ for(const language of ['english','hinglish']){const plan=buildScenePlan(r,{language});
+  assert.ok(['READY','PARTIAL'].includes(plan.packaging.status));
+  assert.deepEqual(plan.packaging.title_options.map(t=>t.text),r.agent07_handoff.packaging[language].title_options.map(t=>t.text));
+  assert.ok(plan.packaging.shorts.every(x=>plan.scenes.some(s=>s.scene_id===x.scene_id&&x.to_line<s.narration.length)));}
+ const bad=structuredClone(r);bad.agent07_handoff.packaging.shorts[0].to_line=99;
+ assert.throws(()=>buildScenePlan(bad,{language:'hinglish'}),/line range inside one section/);
+ assert.equal(buildScenePlan(script('salt-blood-pressure')).packaging,undefined);
+});

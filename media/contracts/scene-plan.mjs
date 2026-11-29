@@ -39,6 +39,14 @@ export function buildScenePlan(record,{language='english',format='LONG_FORM_16x9
   disclaimer:DISCLAIMER,
   approval_scope:'RESEARCH_ONLY',clinical_approval:false,publishing_allowed:false,
  };
+ // Agent 06 v2 packaging (titles, thumbnail text, Short moments) for this language, when present. Never drawn on
+ // the video; a person picks the final title and thumbnail.
+ const pk=h.packaging;
+ if(pk&&pk.status&&pk.status!=='NONE'&&pk[language])plan.packaging={status:pk.status,
+  title_options:(pk[language].title_options||[]).map(t=>({text:t.text,finding_ids:[...t.finding_ids]})),
+  thumbnail_text:(pk[language].thumbnail_text||[]).map(t=>({text:t.text,finding_ids:[...t.finding_ids]})),
+  shorts:(pk.shorts||[]).map((x,i)=>({short_id:'short-'+(i+1),scene_id:x.section_id,from_line:x.from_line,to_line:x.to_line,title:{text:x[language+'_title'].text,finding_ids:[...x[language+'_title'].finding_ids]}})),
+ };
  validateScenePlan(plan);
  return {...plan,plan_sha256:sha256Json(plan)};
 }
@@ -52,6 +60,13 @@ export function allowedOverlayText(plan,scene){
 
 export function validateScenePlan(plan){
  const p=new Problems('Scene plan');
+ if(plan?.packaging!==undefined){
+  const k=plan.packaging,okText=t=>nonempty(t?.text,120)&&Array.isArray(t?.finding_ids)&&t.finding_ids.length>0;
+  p.check(['READY','PARTIAL'].includes(k?.status),'packaging','status must be READY or PARTIAL');
+  p.check([...(k?.title_options||[]),...(k?.thumbnail_text||[])].every(okText),'packaging','titles and thumbnail text need text and finding_ids');
+  (k?.shorts||[]).forEach((x,i)=>{const sc=(plan.scenes||[]).find(y=>y.scene_id===x?.scene_id&&y.kind==='SECTION');
+   p.check(sc&&isInt(x.from_line)&&isInt(x.to_line)&&x.from_line<=x.to_line&&x.to_line<sc.narration.length&&okText(x.title),'packaging.shorts.'+i,'a short is a line range inside one section scene, with a title');});
+ }
  p.check(plan?.contract==='scene-plan'&&plan?.version===SCENE_PLAN_VERSION,'plan','contract scene-plan version '+SCENE_PLAN_VERSION+' required');
  p.check(plan?.clinical_approval===false&&plan?.publishing_allowed===false&&plan?.approval_scope==='RESEARCH_ONLY','plan','must stay research-only (clinical_approval and publishing_allowed false)');
  p.check(LANGUAGES.includes(plan?.language)&&!!FORMATS[plan?.format],'plan','known language and format required');

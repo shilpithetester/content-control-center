@@ -48,4 +48,6 @@ node --test media/contracts/*.test.mjs media/studio/*.test.mjs
 - **Cards**: per scene, CARD visuals with only approved text (opening: title; sections: on-screen lines; closing: disclaimer, then source titles), evenly timed over the scene, `studio-cards` provenance, review PASS by `studio-rules`.
 - **Stock (optional)**: only when `PEXELS_API_KEY` is set, one background VIDEO (`layer: "background"`, `loop: true`) per SECTION scene, query picked from a fixed list of neutral subjects. Stock starts `review.status: PENDING`, so the manifest is `ASSETS_PENDING_REVIEW` until `review.mjs` approves each clip.
 
-`media/fixtures/script-*.json` are the three real scripts that passed end to end (salt HT-0121, iron HT-0124, diabetes HT-0125).
+Agent 06 v2 (`agent06-script-v2`) writes in a YouTube style (hook opening, viewer-question title, plain words, everyday Hinglish, approved numbers kept as digits) and adds audited **packaging**: title options, thumbnail text and 2-4 Short moments (line ranges inside one section). `buildScenePlan` copies the packaging for its language into `plan.packaging` (never drawn on the video), and the teleprompter lists the options and marks each Short with ✂.
+
+`media/fixtures/script-*.json` are the three real scripts that passed end to end (salt HT-0121, iron HT-0124, diabetes HT-0125), plus `script-salt-blood-pressure-v2.json`, the salt script rewritten by Agent 06 v2 in a local run (its dossier id exists only in the local database).
