@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {buildAssets, parseArgs} from './build-assets.mjs';
 import {reviewAsset, listAssets} from './review.mjs';
-import {writeRecordingKit, teleprompterHtml} from './recording-kit.mjs';
+import {writeRecordingKit, teleprompterHtml, bilingualText} from './recording-kit.mjs';
 import {findRecording, trimSpeech, lineSpans, wordsFromLines, writePcm16Mono, readPcm16Mono, defaultFfmpeg, convertWithFfmpeg, EDGE_PAD_MS} from './voice/recordings.mjs';
 import {validateAssetManifest} from '../contracts/asset-manifest.mjs';
 import {readWavInfo} from './wav.mjs';
@@ -127,4 +127,19 @@ test('with Agent 06 packaging, the teleprompter shows title options and marks ea
  for(const t of plan.packaging.title_options)assert.ok(html.includes(t.text.replace(/&/g,'&amp;').replace(/'/g,'&#39;')));
  plan.packaging.shorts.forEach((x,i)=>{assert.ok(html.includes('✂ Short '+(i+1)+' starts'));assert.ok(html.includes('✂ Short '+(i+1)+' ends'));});
  assert.ok(!teleprompterHtml(hinglish('salt-blood-pressure')).includes('Title options'));
+});
+
+test('with an English reference, every Hinglish line shows its English line, and a side-by-side text file is written',()=>{
+ const read=l=>JSON.parse(readFileSync(join(FIXTURES,'plan-salt-blood-pressure-v2.'+l+'.json'),'utf8'));
+ const h=read('hinglish'),e=read('english'),dir=tempDir(),r=writeRecordingKit(h,dir,{reference:e});
+ const html=readFileSync(r.file,'utf8'),txt=readFileSync(r.text,'utf8'),enc=t=>t.replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+ h.scenes.forEach((s,i)=>s.narration.forEach((n,j)=>{
+  const en=e.scenes[i].narration[j].text,a=html.indexOf(enc(n.text)),b=html.indexOf(enc(en),a);
+  assert.ok(a>=0&&b>a,'English follows its Hinglish line '+s.scene_id+'.'+j);
+  assert.ok(txt.includes(s.scene_id+'.'+(j+1)+'  HINGLISH: '+n.text)&&txt.includes('ENGLISH: '+en));
+ }));
+ assert.ok(html.includes(enc(e.packaging.title_options[0].text)));
+ const other=structuredClone(e);other.script_dossier_id='x';assert.throws(()=>teleprompterHtml(h,{reference:other}),/different script|hash mismatch/);
+ assert.throws(()=>bilingualText(h,hinglish('salt-blood-pressure')),/different script/);
+ assert.equal(writeRecordingKit(h,tempDir()).text,null);
 });
