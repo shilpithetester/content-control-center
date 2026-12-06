@@ -37,6 +37,7 @@ node media/tools/build-plans.mjs english          # fixtures/plan-*.english.json
 node media/tools/make-sample-manifest.mjs <plan.json> <out>   # placeholder voice + cards, for building Stream 03
 node media/studio/build-assets.mjs <plan.json> <out> [--voice "<name>"] [--rate n] [--pause-ms 600] [--no-stock]
 node media/studio/recording-kit.mjs <plan.json> <recordings>      # teleprompter.html, one card per scene
+node media/studio/recording-kit.mjs <plan.json> <recordings> --reference <english-plan.json>   # + each line's English version under it, and script-bilingual.txt
 node media/studio/build-assets.mjs <plan.json> <out> --recordings <recordings> --speaker "<name>" [--no-stock]
 node media/studio/review.mjs <out> --list | --approve <asset_id> --reviewer <name> | --reject <asset_id> --reviewer <name> --notes "why"
 node --test media/contracts/*.test.mjs media/studio/*.test.mjs
