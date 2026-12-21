@@ -21,6 +21,11 @@ export const RECORDING_TIPS=[
  'Talk to one person, a little slower than normal conversation. Smile on the first line; it can be heard.',
 ];
 
+// HTML language tags: Hindi is Devanagari ("hi"), Hinglish is Hindi in Roman letters ("hi-Latn").
+export const LANG_TAGS={english:'en',hinglish:'hi-Latn',hindi:'hi'};
+const tag=l=>LANG_TAGS[l]||'und';
+export const HINDI_TIPS=['Words in Roman letters (BP, sodium, review...) are said in English, the way you normally would.','The Hinglish button shows each line in Roman letters too, if that is quicker to read; say exactly the same words.'];
+
 // The reference plan must come from the same script: same scenes, same number of lines in each.
 export function checkReference(plan,ref){
  validateScenePlan(ref);verifyPlanHash(ref);
@@ -32,6 +37,8 @@ export function checkReference(plan,ref){
 export function teleprompterHtml(plan,{reference}={}){
  validateScenePlan(plan);verifyPlanHash(plan);
  const ref=reference?checkReference(plan,reference):null,refLang=ref?esc(ref.language):'';
+ const hasLatn=plan.scenes.some(s=>s.narration.some(n=>typeof n.text_latn==='string'));
+ const tips=[...RECORDING_TIPS,...(plan.language==='hindi'?HINDI_TIPS:[])];
  const total=plan.scenes.reduce((n,s)=>n+s.estimated_duration_ms,0);
  // Agent 06 packaging, when the plan has it: title and thumbnail options, and the lines each Short is cut from.
  const pk=plan.packaging,shorts=(pk?.shorts||[]).map((x,i)=>({...x,label:'Short '+(i+1)}));
@@ -44,8 +51,9 @@ export function teleprompterHtml(plan,{reference}={}){
   const starts=here.filter(x=>x.from_line===j).map(x=>'<p class="short">✂ '+esc(x.label)+' starts: '+esc(x.title.text)+'</p>').join('');
   const ends=here.filter(x=>x.to_line===j).map(x=>'<p class="short">✂ '+esc(x.label)+' ends</p>').join('');
   const inShort=here.some(x=>j>=x.from_line&&j<=x.to_line);
-  const refLine=ref?'<p class="ref'+(inShort?' in-short':'')+'" lang="'+refLang+'">'+esc(ref.scenes[i].narration[j].text)+'</p>':'';
-  return starts+'<p class="line'+(inShort?' in-short':'')+(ref?' paired':'')+'">'+esc(n.text)+'</p>'+refLine+ends;
+  const refLine=ref?'<p class="ref'+(inShort?' in-short':'')+'" lang="'+tag(ref.language)+'">'+esc(ref.scenes[i].narration[j].text)+'</p>':'';
+  const latnLine=typeof n.text_latn==='string'?'<p class="latn'+(inShort?' in-short':'')+'" lang="hi-Latn">'+esc(n.text_latn)+'</p>':'';
+  return starts+'<p class="line'+(inShort?' in-short':'')+(ref||latnLine?' paired':'')+'">'+esc(n.text)+'</p>'+latnLine+refLine+ends;
  };
  const cards=plan.scenes.map((s,i)=>`
 <section class="card" id="${esc(s.scene_id)}">
@@ -54,11 +62,12 @@ export function teleprompterHtml(plan,{reference}={}){
  ${s.narration.map((n,j)=>lineHtml(s,n,j,i)).join('\n ')}
 </section>`).join('\n');
  return `<!doctype html>
-<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${tag(plan.language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(plan.title)} · teleprompter</title>
 <style>
 :root{--bg:#0f1418;--fg:#f4f1ea;--muted:#9aa5ad;--accent:#7fd1c4;--card:#172028}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.5 system-ui,"Nirmala UI","Noto Sans Devanagari","Mangal",sans-serif}
+html[lang="hi"] .line{line-height:1.7}p.latn{display:none;color:#c9d3d9;font-size:19px;line-height:1.4;margin:0 0 .5em}body.show-latn p.latn{display:block}
 main{max-width:900px;margin:0 auto;padding:24px 16px 50vh}
 h1{font-size:28px;line-height:1.25;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 20px}
 ul.tips{color:var(--muted);font-size:17px;padding-left:20px;margin:0 0 28px}
@@ -74,11 +83,11 @@ ul.tips{color:var(--muted);font-size:17px;padding-left:20px;margin:0 0 28px}
 .short{color:var(--accent);font-size:15px;font-weight:600;margin:0 0 .4em}.in-short{border-left:3px solid var(--accent);padding-left:12px}
 button{font:inherit;font-size:16px;background:var(--card);color:var(--fg);border:1px solid #2c3a44;border-radius:8px;padding:6px 12px;cursor:pointer}
 </style></head><body><main>
-<div class="controls"><button onclick="z(-2)">A−</button><button onclick="z(2)">A+</button></div>
+<div class="controls"><button onclick="z(-2)">A−</button><button onclick="z(2)">A+</button>${hasLatn?'<button onclick="document.body.classList.toggle(\'show-latn\')">Hinglish</button>':''}</div>
 <h1>${esc(plan.title)}</h1>
 <p class="sub">${plan.scenes.length} recordings · about ${secs(total)} in total · language: ${esc(plan.language)}</p>
 ${ref?`<p class="sub">Grey text under each line is the ${refLang} version, for meaning only. Read the large ${esc(plan.language)} line. If you want to say something differently, get the script changed first so the captions match.</p>`:''}
-<ul class="tips">${RECORDING_TIPS.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+<ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
 ${packaging}
 ${cards}
 </main><script>
@@ -93,7 +102,7 @@ export function bilingualText(plan,ref){
  const out=[plan.title,ref.title,''];
  plan.scenes.forEach((s,i)=>{
   out.push('=== '+s.scene_id+' ('+s.kind.toLowerCase()+') ===');
-  s.narration.forEach((n,j)=>out.push(s.scene_id+'.'+(j+1)+'  '+plan.language.toUpperCase()+': '+n.text,'      '+ref.language.toUpperCase()+': '+ref.scenes[i].narration[j].text,''));
+  s.narration.forEach((n,j)=>out.push(s.scene_id+'.'+(j+1)+'  '+plan.language.toUpperCase()+': '+n.text,...(typeof n.text_latn==='string'?['      HINGLISH: '+n.text_latn]:[]),'      '+ref.language.toUpperCase()+': '+ref.scenes[i].narration[j].text,''));
  });
  return out.join('\n');
 }

@@ -40,8 +40,16 @@ node media/studio/recording-kit.mjs <plan.json> <recordings>      # teleprompter
 node media/studio/recording-kit.mjs <plan.json> <recordings> --reference <english-plan.json>   # + each line's English version under it, and script-bilingual.txt
 node media/studio/build-assets.mjs <plan.json> <out> --recordings <recordings> --speaker "<name>" [--no-stock]
 node media/studio/review.mjs <out> --list | --approve <asset_id> --reviewer <name> | --reject <asset_id> --reviewer <name> --notes "why"
+node media/tools/hindi-script.mjs media/fixtures/script-<name>.json   # adds a checked Hindi edition (DeepSeek), same code as Agent 06 HINDI
+node media/tools/build-plans.mjs hindi            # fixtures/plan-*.hindi.json (only scripts that have Hindi)
 node --test media/contracts/*.test.mjs media/studio/*.test.mjs
 ```
+
+## Hindi (Devanagari) videos
+- **Script**: Agent 06 action `HINDI` (app button "Make Hindi script", or `media/tools/hindi-script.mjs` on a fixture) translates the audited English master line by line. Hindi words are in Devanagari, English medical terms stay in Roman letters (BP, sodium...). Every item keeps the English finding IDs and exactly the English numbers; safety words are blocked in Hindi and Hinglish too; an independent audit checks meaning, safety and the Hinglish copy. It saves a new dossier version (old ones are never changed); a failed run saves nothing.
+- **Hinglish copy**: every Hindi line has `text_latn`, the same words in Roman letters, word for word (same word count). It is used for the teleprompter's Hinglish toggle and the second caption track.
+- **Teleprompter**: `recording-kit.mjs <hindi-plan> <folder> --reference <english-plan>` shows Hindi lines, a Hinglish toggle and the English line under each.
+- **Render**: Noto Sans Devanagari is loaded next to Inter. A Hindi render writes `captions.srt` (Hindi) and `captions.hi-Latn.srt` (Hinglish, same cue times); both are listed in render-report.json. Upload both to YouTube: the first as Hindi, the second as a second track named "Hinglish".
 
 ## Stream 02: media studio (`media/studio`)
 - **Voice**: pluggable provider (`voice/provider.mjs`: `listVoices()`, `synthesize(items,{voice})`). Default is free Windows built-in speech (`voice/windows-speech.ps1`, System.Speech via PowerShell), one 16 kHz WAV per scene with word timings from SpeakProgress events. Voice choice is deterministic: en-IN, then en-GB, then en-US, alphabetical by name; `--voice` overrides. Durations are measured from the WAV header; scene `duration_ms` = voice + 600 ms.

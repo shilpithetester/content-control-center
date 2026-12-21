@@ -103,7 +103,9 @@ const tokens=t=>t.split(/\s+/).filter(Boolean);
 
 // How long a line takes to say, relative to other lines: characters, with digits weighted up because
 // "5545" or "3.2" is read out as several words.
-export const spokenWeight=line=>line.length+(line.match(/d/g)||[]).length*4;
+// Length counts visible characters, so Devanagari vowel signs (matras) do not inflate Hindi lines.
+const visible=t=>t.replace(/\p{M}/gu,'').length;
+export const spokenWeight=line=>visible(line)+(line.match(/\d/g)||[]).length*4;
 
 // Splits [speech.start_ms, speech.end_ms] into one span per narration line, with every line boundary inside a
 // pause. The boundaries are chosen together (dynamic programming over the pauses, in order) so each line's
@@ -144,8 +146,8 @@ export function lineSpans(lines,pauses,speech){
 export function wordsFromLines(lines,spans){
  const words=[];
  lines.forEach((line,i)=>{
-  const t=tokens(line),{start_ms:a,end_ms:b}=spans[i],len=t.reduce((n,x)=>n+x.length+1,0)||1;let acc=0;
-  for(const tok of t){const s=a+Math.floor((b-a)*acc/len);acc+=tok.length+1;words.push({text:tok,start_ms:s,end_ms:Math.max(s,a+Math.floor((b-a)*acc/len))});}
+  const t=tokens(line),{start_ms:a,end_ms:b}=spans[i],len=t.reduce((n,x)=>n+visible(x)+1,0)||1;let acc=0;
+  for(const tok of t){const s=a+Math.floor((b-a)*acc/len);acc+=visible(tok)+1;words.push({text:tok,start_ms:s,end_ms:Math.max(s,a+Math.floor((b-a)*acc/len))});}
  });
  return words;
 }

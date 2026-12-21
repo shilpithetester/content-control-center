@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {createClient} from 'jsr:@supabase/supabase-js@2';
 import {scriptPacket,validateScript,assessScript,POLICY_VERSION,packagingInput,validatePackaging,finalizePackaging} from './script-policy.mjs';
+import {runHindiEdition,HINDI_POLICY_VERSION} from './hindi-policy.mjs';
 const headers={'Content-Type':'application/json','Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type'};
 const reply=(x:unknown,status=200)=>new Response(JSON.stringify(x),{status,headers});
 const hash=async(x:unknown)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x))))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -28,6 +29,34 @@ Deno.serve(async(req:Request)=>{
   if(typeof body.content_id!=='string'||!/^HT-\d+$/.test(body.content_id))return reply({error:'Valid content_id required'},400);
   const {data:item}=await db.from('content_items').select('id').eq('content_id',body.content_id).eq('owner_id',owner).maybeSingle();if(!item)return reply({error:'Content not found'},404);
   const {data,error}=await db.from('script_dossiers').select('id,strategy_report_id,script_status,dossier,created_at').eq('content_item_id',item.id).eq('owner_id',owner).order('created_at',{ascending:false}).limit(5);return error?reply({error:'Script read failed'},500):reply({ok:true,scripts:data||[]});
+ }
+ // Hindi edition: translates the latest READY script's audited English master into Hindi (Devanagari with English
+ // terms in Roman letters) plus a word-for-word Hinglish copy, checks and audits it, and saves a NEW dossier row
+ // (dossiers are append-only) that keeps every existing language unchanged. A failed edition saves nothing.
+ if(body.action==='HINDI'){
+  if(typeof body.script_dossier_id!=='string'||!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(body.script_dossier_id))return reply({error:'Valid script_dossier_id required'},400);
+  const {data:base}=await db.from('script_dossiers').select('id,content_item_id,strategy_report_id,input_sha256,script_status,dossier').eq('id',body.script_dossier_id).eq('owner_id',owner).maybeSingle();if(!base)return reply({error:'Script dossier not found'},404);
+  const {data:item}=await db.from('content_items').select('id,hold').eq('id',base.content_item_id).eq('owner_id',owner).maybeSingle();if(!item)return reply({error:'Content not found'},404);if(item.hold)return reply({error:'Content is on HOLD'},409);
+  const latestDossier=async()=>{const {data:l}=await db.from('script_dossiers').select('id').eq('content_item_id',item.id).eq('owner_id',owner).order('created_at',{ascending:false}).limit(1).maybeSingle();return l?.id;};
+  if(await latestDossier()!==base.id)return reply({error:'Use the latest script version'},409);
+  const h=base.dossier?.agent07_handoff,englishScript=h?.scripts?.english;
+  if(base.script_status!=='READY_FOR_AGENT07'||!h||h.clinical_approval!==false||h.publishing_allowed!==false||!englishScript)return reply({error:'A READY_FOR_AGENT07 script with an English master is required'},422);
+  if(h.scripts.hindi)return reply({error:'This script version already has a Hindi edition'},409);
+  const {data:cfg}=await db.from('llm_settings').select('provider,model').eq('owner_id',owner).maybeSingle();if(cfg?.provider!=='deepseek')return reply({error:'DeepSeek configuration required'},422);
+  const key=Deno.env.get('DEEPSEEK_API_KEY');if(!key)return reply({error:'DeepSeek key unavailable'},503);
+  const {data:execution,error:execError}=await db.from('agent_executions').insert({owner_id:owner,content_item_id:item.id,agent_code:'AGENT_06',agent_name:'Health YouTube Script Writer (Hindi edition)',status:'RUNNING',started_at:new Date().toISOString(),input:{base_script_dossier_id:base.id,input_sha256:base.input_sha256,policy_version:HINDI_POLICY_VERSION}}).select('id').single();if(execError)return reply({error:'Execution creation failed'},500);
+  const started=Date.now(),usage:Record<string,number>={},timeLeft=()=>125000-(Date.now()-started);
+  const call=async(system:string,input:unknown)=>{for(let formatAttempt=0;formatAttempt<2;formatAttempt++){if(timeLeft()<1000)throw Error('Hindi edition time budget exhausted');const response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',signal:AbortSignal.timeout(Math.min(60000,timeLeft())),headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:String(cfg.model),thinking:{type:'disabled'},response_format:{type:'json_object'},temperature:0,max_tokens:6000,messages:[{role:'system',content:system+' Return exactly one complete JSON object and nothing else.'},{role:'user',content:JSON.stringify(input)}]})});const data=await response.json();if(!response.ok)throw Error('Hindi provider failed (HTTP '+response.status+'): '+String(data?.error?.message||'no details').slice(0,200));for(const k of ['prompt_tokens','completion_tokens','total_tokens'])if(Number.isSafeInteger(data.usage?.[k]))usage[k]=(usage[k]||0)+data.usage[k];if(data.choices?.[0]?.finish_reason!=='stop')throw Error('Hindi output truncated/incomplete');try{return JSON.parse(String(data.choices?.[0]?.message?.content||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));}catch{if(formatAttempt===1)throw Error('Provider returned malformed JSON after retry');}}throw Error('Provider response unavailable');};
+  try{
+   const r=await runHindiEdition({english:englishScript,facts:englishScript.approved_evidence||[],call,timeLeft});
+   const audit_trail={policy_version:HINDI_POLICY_VERSION,base_script_dossier_id:base.id,status:r.status,quality:r.quality,audit:r.audit,repairs:r.repairs,problems:r.problems,model:String(cfg.model),usage,elapsed_ms:Date.now()-started};
+   if(r.status!=='READY'){await db.from('agent_executions').update({status:'FAILED',finished_at:new Date().toISOString(),error_message:'Hindi edition did not pass every check',output:{hindi_edition:audit_trail}}).eq('id',execution.id).eq('owner_id',owner);return reply({error:'Hindi edition did not pass every check; the script is unchanged',hindi_edition:{status:r.status,quality:r.quality,problems:r.problems.slice(0,10),failed:r.audit.filter((c:any)=>c.verdict!=='PASS').slice(0,10)},execution_id:execution.id},422);}
+   const {data:still}=await db.from('content_items').select('hold').eq('id',item.id).eq('owner_id',owner).maybeSingle();if(!still||still.hold||await latestDossier()!==base.id)throw Error('Content HOLD or a newer script appeared during the Hindi edition');
+   const dossier={...base.dossier,scripts:{...base.dossier.scripts,hindi:r.script},agent07_handoff:{...h,scripts:{...h.scripts,hindi:r.script}},hindi_edition:audit_trail,provenance:{...base.dossier.provenance,execution_id:execution.id,base_script_dossier_id:base.id}};
+   const {data:saved,error:saveError}=await db.from('script_dossiers').insert({owner_id:owner,content_item_id:item.id,strategy_report_id:base.strategy_report_id,execution_id:execution.id,input_sha256:base.input_sha256,script_status:'READY_FOR_AGENT07',dossier}).select('id').single();if(saveError)throw Error('Script persistence failed');
+   await db.from('agent_executions').update({status:'COMPLETED',finished_at:new Date().toISOString(),model:'deepseek:'+cfg.model,output:{script_dossier_id:saved.id,base_script_dossier_id:base.id,hindi_quality:r.quality}}).eq('id',execution.id).eq('owner_id',owner);
+   return reply({ok:true,script_dossier_id:saved.id,script_status:'READY_FOR_AGENT07',hindi_quality:r.quality});
+  }catch(e){const error=e instanceof Error?e.message:String(e);await db.from('agent_executions').update({status:'FAILED',finished_at:new Date().toISOString(),error_message:error}).eq('id',execution.id).eq('owner_id',owner);return reply({error,execution_id:execution.id},500);}
  }
  if(body.action!=='RUN'||typeof body.strategy_report_id!=='string'||! /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(body.strategy_report_id))return reply({error:'Valid strategy_report_id required'},400);
  const {data:record}=await db.from('content_strategy_reports').select('id,content_item_id,safety_report_id,execution_id,input_sha256,strategy_status,report').eq('id',body.strategy_report_id).eq('owner_id',owner).maybeSingle();if(!record)return reply({error:'Strategy report not found'},404);
