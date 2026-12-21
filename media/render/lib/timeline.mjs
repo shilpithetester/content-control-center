@@ -51,11 +51,24 @@ export function visualLayers(plan,manifest,fps){
 // Voice tracks, one per scene, starting at the scene start.
 export const audioTracks=(manifest,fps)=>sceneTimeline(manifest,fps).map((sc,i)=>({scene_id:sc.scene_id,file:manifest.scenes[i].voice.file,from:sc.from,durationInFrames:sc.durationInFrames}));
 
+// Hindi plans carry text_latn (the same words in Roman letters). Each voice word gets its Hinglish spelling by
+// position, which only works when the voice words are exactly the script's words; anything else is refused.
+export function withHinglish(plan,manifest){
+ if(plan?.language!=='hindi')return manifest.scenes.map(s=>s.voice.words||[]);
+ return manifest.scenes.map((s,i)=>{
+  const ps=plan.scenes[i],words=(s.voice.words||[]).filter(w=>String(w?.text||'').trim());
+  const main=ps.narration.flatMap(n=>n.text.split(/\s+/).filter(Boolean)),latn=ps.narration.flatMap(n=>String(n.text_latn||'').split(/\s+/).filter(Boolean));
+  if(main.length!==latn.length||words.length!==main.length||words.some((w,k)=>w.text!==main[k]))throw Error('Hinglish captions for scene '+s.scene_id+' need the voice words to match the Hindi script word for word');
+  return words.map((w,k)=>({...w,alt:latn[k]}));
+ });
+}
+
 // Caption cues on the whole-video timeline (milliseconds). A cue never runs past its scene.
-export function videoCues(manifest,opts={}){
- let offset=0;const out=[];
- manifest.scenes.forEach(s=>{
-  for(const c of buildCues(s.voice.words||[],{...opts,sceneEndMs:s.duration_ms}))out.push({...c,start_ms:c.start_ms+offset,end_ms:c.end_ms+offset});
+// With a Hindi plan, every cue also carries its Hinglish text (alt_text, alt_lines).
+export function videoCues(manifest,opts={},plan=null){
+ let offset=0;const out=[];const perScene=withHinglish(plan,manifest);
+ manifest.scenes.forEach((s,i)=>{
+  for(const c of buildCues(perScene[i],{...opts,sceneEndMs:s.duration_ms}))out.push({...c,start_ms:c.start_ms+offset,end_ms:c.end_ms+offset});
   offset+=s.duration_ms;
  });
  return out;

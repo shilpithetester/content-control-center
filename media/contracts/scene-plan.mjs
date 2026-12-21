@@ -4,14 +4,19 @@
 import {sha256Json, nonempty, isInt, Problems} from './common.mjs';
 
 export const SCENE_PLAN_VERSION=1;
-export const LANGUAGES=['english','hinglish'];
+export const LANGUAGES=['english','hinglish','hindi'];
+// Hindi plans carry text_latn next to every text: the same Hindi words in Roman letters (Hinglish), word for word,
+// used for the second caption track. Other languages never carry it.
+export const TRANSLITERATED=new Set(['hindi']);
 export const FORMATS={LONG_FORM_16x9:{width:1920,height:1080,fps:30}};
 export const WORDS_PER_MINUTE=130; // Same estimate Agent 06 uses.
 export const DISCLAIMER='Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.';
 
 const words=t=>String(t).trim().split(/\s+/).filter(Boolean).length;
+const tokenCount=words;
 const estimateMs=lines=>Math.max(3000,Math.ceil(words(lines.map(l=>l.text).join(' '))/WORDS_PER_MINUTE*60000));
-const line=(x,id)=>({line_id:id,text:x.text,finding_ids:[...x.finding_ids]});
+const latn=x=>typeof x?.text_latn==='string'?{text_latn:x.text_latn}:{};
+const line=(x,id)=>({line_id:id,text:x.text,...latn(x),finding_ids:[...x.finding_ids]});
 
 export function buildScenePlan(record,{language='english',format='LONG_FORM_16x9'}={}){
  const h=record?.agent07_handoff;
@@ -20,10 +25,10 @@ export function buildScenePlan(record,{language='english',format='LONG_FORM_16x9
  if(!FORMATS[format])throw Error('Unknown format '+format);
  const s=h.scripts?.[language];
  if(!s?.title||!s.opening||!s.closing||!Array.isArray(s.sections)||!s.sections.length)throw Error('Complete '+language+' script required');
- const title={text:s.title,finding_ids:[...s.opening.finding_ids]};
+ const title={text:s.title,...(s.title_latn?{text_latn:s.title_latn}:{}),finding_ids:[...s.opening.finding_ids]};
  const scenes=[
   {scene_id:'opening',kind:'OPENING',heading:s.title,narration:[line(s.opening,'opening.0')],onscreen:[title],visual_cue:'Title card with the video title.',voice_direction:'Warm, clear and unhurried.',source_ids:[]},
-  ...s.sections.map(x=>({scene_id:x.section_id,kind:'SECTION',heading:x.heading,narration:x.lines.map((l,i)=>line(l,x.section_id+'.'+i)),onscreen:x.onscreen.map(o=>({text:o.text,finding_ids:[...o.finding_ids]})),visual_cue:x.visual_cue,voice_direction:x.voice_direction,source_ids:[...x.source_ids]})),
+  ...s.sections.map(x=>({scene_id:x.section_id,kind:'SECTION',heading:x.heading,...(x.heading_latn?{heading_latn:x.heading_latn}:{}),narration:x.lines.map((l,i)=>line(l,x.section_id+'.'+i)),onscreen:x.onscreen.map(o=>({text:o.text,...latn(o),finding_ids:[...o.finding_ids]})),visual_cue:x.visual_cue,voice_direction:x.voice_direction,source_ids:[...x.source_ids]})),
   {scene_id:'closing',kind:'CLOSING',heading:'Closing',narration:[line(s.closing,'closing.0')],onscreen:[],visual_cue:'Closing card with the disclaimer and the sources shown on screen.',voice_direction:'Calm and reassuring.',source_ids:[]},
  ].map((x,i)=>({...x,order:i,estimated_duration_ms:estimateMs(x.narration)}));
  const used=new Set(scenes.flatMap(x=>x.source_ids));
@@ -31,7 +36,7 @@ export function buildScenePlan(record,{language='english',format='LONG_FORM_16x9
   contract:'scene-plan',version:SCENE_PLAN_VERSION,
   plan_id:record.script_dossier_id+':'+language+':'+format,
   script_dossier_id:record.script_dossier_id,content_item_id:record.content_item_id,script_input_sha256:record.input_sha256,
-  topic:record.topic||'',language,format,...FORMATS[format],title:s.title,
+  topic:record.topic||'',language,format,...FORMATS[format],title:s.title,...(s.title_latn?{title_latn:s.title_latn}:{}),
   scenes,
   sources:(h.sources||[]).filter(x=>used.has(x.source_id)).map(x=>({source_id:x.source_id,title:x.title,publication_date:x.publication_date||null,url:x.url||null})),
   mandatory_caveats:[...(h.safety_boundaries?.mandatory_caveats||[])],
@@ -80,6 +85,8 @@ export function validateScenePlan(plan){
   p.check(Array.isArray(s?.narration)&&s.narration.length>0&&s.narration.every(n=>nonempty(n.text)&&Array.isArray(n.finding_ids)&&(n.finding_ids.length>0)),w,'narration lines with finding IDs required');
   p.check(Array.isArray(s?.onscreen)&&s.onscreen.every(o=>nonempty(o.text)&&Array.isArray(o.finding_ids)),w,'onscreen must be a list of text with finding IDs');
   p.check(isInt(s?.estimated_duration_ms,1000),w,'estimated_duration_ms required');
+  if(TRANSLITERATED.has(plan?.language)&&Array.isArray(s?.narration))s.narration.forEach((n,j)=>p.check(typeof n?.text_latn==='string'&&tokenCount(n.text_latn)===tokenCount(n?.text),w+'.narration.'+j,'Hindi lines need text_latn: the same words in Roman letters, word for word (same word count)'));
+  else if(Array.isArray(s?.narration))p.check(s.narration.every(n=>n?.text_latn===undefined),w,'text_latn is only for Hindi plans');
  });
  p.throwIfAny();
  return plan;

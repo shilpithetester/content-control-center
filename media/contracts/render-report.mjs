@@ -17,7 +17,12 @@ export function validateRenderReport(report,plan,manifest,{baseDir}={}){
   p.check(isInt(v.duration_ms,1000)&&Math.abs(v.duration_ms-expected)<=1000,'video','duration_ms must be within 1 second of the scene total ('+expected+' ms)');
  }
  const c=report?.captions;
- if(p.check(c&&typeof c==='object','captions','captions required'))checkFile(p,'captions',c.file,c.sha256,baseDir);
+ if(p.check(c&&typeof c==='object','captions','captions required')){
+  checkFile(p,'captions',c.file,c.sha256,baseDir);
+  // Hindi videos also ship a Hinglish caption track; other languages never do.
+  if(plan.language==='hindi'){if(p.check(c.hinglish&&typeof c.hinglish==='object','captions.hinglish','Hindi videos need the Hinglish caption track'))checkFile(p,'captions.hinglish',c.hinglish.file,c.hinglish.sha256,baseDir);}
+  else p.check(c.hinglish===undefined,'captions.hinglish','only Hindi videos have a Hinglish caption track');
+ }
  p.check(report?.ai_disclosure_required===manifest.ai_generated_any,'report','ai_disclosure_required must follow the manifest');
  p.check(report?.render_status==='RENDERED','report','render_status RENDERED required');
  p.check(['PENDING','APPROVED','CHANGES_REQUESTED'].includes(report?.human_review?.status),'report','human_review.status required');

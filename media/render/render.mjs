@@ -13,7 +13,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {loadFolder, buildRenderReport, parseProbe, RefusedError} from './lib/folder.mjs';
 import {buildInputProps, referencedFiles, videoCues, msToFrame} from './lib/timeline.mjs';
-import {toSrt} from './lib/captions.mjs';
+import {toSrt,toAltSrt} from './lib/captions.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url));
 const require=createRequire(import.meta.url);
@@ -83,8 +83,11 @@ export async function render(opts){
   }
 
   // Captions file from the voice word timings (2 lines of up to 42 characters per cue).
-  const cues=videoCues(manifest,{maxLineChars:42,maxLines:2});
+  // A Hindi plan also gets the Hinglish track (same cue times, Roman letters) for a second YouTube caption file.
+  const cues=videoCues(manifest,{maxLineChars:42,maxLines:2},plan);
   writeFileSync(join(baseDir,draft?'draft-captions.srt':'captions.srt'),toSrt(cues));
+  const latnFile=plan.language==='hindi'?(draft?'draft-captions.hi-Latn.srt':'captions.hi-Latn.srt'):null;
+  if(latnFile){writeFileSync(join(baseDir,latnFile),toAltSrt(cues));log('Hinglish caption track ->',latnFile);}
   const reportFile=join(baseDir,'render-report.json');
   if(!draft&&existsSync(reportFile))rmSync(reportFile);
 
@@ -97,7 +100,7 @@ export async function render(opts){
   log('video',probed.width+'x'+probed.height,probed.fps+'fps',probed.duration_ms+'ms',probed.video_codec+'/'+probed.audio_codec,'in',Math.round(renderMs/1000)+'s');
   if(draft){log('draft render at scale',opts.scale,'->',videoFile,'(no render-report.json: only a full-size render of fully reviewed assets gets one)');return {draft:true,videoFile,pending_reviews,probe:probed,renderMs};}
   const rendererVersion=JSON.parse(readFileSync(require.resolve('remotion/package.json'),'utf8')).version;
-  const report=buildRenderReport({baseDir,plan,manifest,probe:probed,captions:{cue_count:cues.length,burned_in:opts.burnCaptions},rendererVersion,renderMs});
+  const report=buildRenderReport({baseDir,plan,manifest,probe:probed,captions:{cue_count:cues.length,burned_in:opts.burnCaptions,hinglish_file:latnFile},rendererVersion,renderMs});
   writeFileSync(reportFile,JSON.stringify(report,null,1)+'\n');
   log('render-report.json valid; human_review PENDING; publishing_allowed false');
   return {report,renderMs};

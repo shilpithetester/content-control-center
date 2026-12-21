@@ -3,13 +3,19 @@ import {AbsoluteFill, Sequence, Html5Audio, Img, OffthreadVideo, staticFile, use
 import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2';
 import inter600 from '@fontsource/inter/files/inter-latin-600-normal.woff2';
 import inter700 from '@fontsource/inter/files/inter-latin-700-normal.woff2';
+import deva400 from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2';
+import deva600 from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-600-normal.woff2';
+import deva700 from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff2';
 
 // Draws only: manifest overlay text, the plan disclaimer and source titles (closing), the corner label,
 // the "Sources" label and the captions (the spoken words). Nothing else is written on screen.
 
-const FONT='Inter';
-const fontHandle=delayRender('Loading Inter');
-Promise.all([[inter400,400],[inter600,600],[inter700,700]].map(([url,weight])=>new FontFace(FONT,`url(${url}) format('woff2')`,{weight:String(weight)}).load().then(f=>document.fonts.add(f))))
+// Inter draws Latin text; Noto Sans Devanagari draws Hindi (the browser falls back per character, so a Hindi line
+// with English terms such as BP uses both).
+const FONT="Inter, 'Noto Sans Devanagari', sans-serif";
+const fontHandle=delayRender('Loading fonts');
+Promise.all([...[[inter400,400],[inter600,600],[inter700,700]].map(([url,weight])=>['Inter',url,weight]),...[[deva400,400],[deva600,600],[deva700,700]].map(([url,weight])=>['Noto Sans Devanagari',url,weight])]
+ .map(([family,url,weight])=>new FontFace(family,`url(${url}) format('woff2')`,{weight:String(weight)}).load().then(f=>document.fonts.add(f))))
  .then(()=>continueRender(fontHandle)).catch(e=>cancelRender(e));
 
 // Safe areas on the 1920x1080 canvas: title-safe sides, room for the corner label above and captions below.
