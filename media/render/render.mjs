@@ -1,8 +1,9 @@
 // Stream 03: renders an output folder (scene-plan.json + asset-manifest.json) into
 // video.mp4 (H.264 + AAC), captions.srt and render-report.json.
 //   node media/render/render.mjs <out-folder> [--no-burned-captions] [--scale 0.5] [--stills 1000,60000] [--concurrency N]
-// --scale below 1 is a draft: it writes video.mp4 and captions.srt but no render report (the report must
-// match the plan resolution). --stills renders PNGs to <out>/stills/ instead of the video.
+// --scale below 1 is a draft for checking: it writes draft-video.mp4 and draft-captions.srt and never a render
+// report. A draft may be made while voices or visuals are still waiting for review (watching it is part of the
+// review); the full-size video.mp4 needs every review to be PASS. --stills renders PNGs to <out>/stills/ instead of the video.
 import {writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readFileSync} from 'node:fs';
 import {join, dirname, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -49,10 +50,12 @@ export function probe(file){
 
 export async function render(opts){
  const t0=Date.now();
- const {baseDir,plan,manifest}=loadFolder(opts.outDir);
+ const draft=opts.scale!==1;
+ const {baseDir,plan,manifest,pending_reviews}=loadFolder(opts.outDir,{allowPending:draft});
  const {fps}=plan;
  const inputProps=buildInputProps(plan,manifest,{burnCaptions:opts.burnCaptions});
  const log=(...a)=>console.log('[render]',...a);
+ if(draft&&pending_reviews)log('DRAFT ONLY:',pending_reviews,'asset(s) still waiting for review; this draft is for checking, not for publishing');
  log(plan.plan_id,'|',manifest.scenes.length,'scenes |',inputProps.durationInFrames,'frames @',fps,'fps | captions burned in:',opts.burnCaptions);
 
  // Only the files the manifest references are served to the renderer.
@@ -81,18 +84,18 @@ export async function render(opts){
 
   // Captions file from the voice word timings (2 lines of up to 42 characters per cue).
   const cues=videoCues(manifest,{maxLineChars:42,maxLines:2});
-  writeFileSync(join(baseDir,'captions.srt'),toSrt(cues));
+  writeFileSync(join(baseDir,draft?'draft-captions.srt':'captions.srt'),toSrt(cues));
   const reportFile=join(baseDir,'render-report.json');
-  if(existsSync(reportFile))rmSync(reportFile);
+  if(!draft&&existsSync(reportFile))rmSync(reportFile);
 
-  const videoFile=join(baseDir,'video.mp4');
+  const videoFile=join(baseDir,draft?'draft-video.mp4':'video.mp4');
   let last=-1;
   await renderMedia({...common,codec:'h264',audioCodec:'aac',outputLocation:videoFile,overwrite:true,concurrency:opts.concurrency||null,
    onProgress:({progress})=>{const p=Math.floor(progress*20);if(p!==last){last=p;log('progress',(p*5)+'%','after',Math.round((Date.now()-t0)/1000)+'s');}}});
   const probed=probe(videoFile);
   const renderMs=Date.now()-t0;
   log('video',probed.width+'x'+probed.height,probed.fps+'fps',probed.duration_ms+'ms',probed.video_codec+'/'+probed.audio_codec,'in',Math.round(renderMs/1000)+'s');
-  if(opts.scale!==1){log('draft render at scale',opts.scale,'- no render-report.json written (the report must match the plan resolution)');return {draft:true,probe:probed,renderMs};}
+  if(draft){log('draft render at scale',opts.scale,'->',videoFile,'(no render-report.json: only a full-size render of fully reviewed assets gets one)');return {draft:true,videoFile,pending_reviews,probe:probed,renderMs};}
   const rendererVersion=JSON.parse(readFileSync(require.resolve('remotion/package.json'),'utf8')).version;
   const report=buildRenderReport({baseDir,plan,manifest,probe:probed,captions:{cue_count:cues.length,burned_in:opts.burnCaptions},rendererVersion,renderMs});
   writeFileSync(reportFile,JSON.stringify(report,null,1)+'\n');

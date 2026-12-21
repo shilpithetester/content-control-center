@@ -15,7 +15,7 @@ npm ci                       # remotion, @remotion/bundler, @remotion/renderer 4
 cd ../..
 node media/tools/make-sample-manifest.mjs media/fixtures/plan-salt-blood-pressure.english.json <out>   # placeholder folder
 node media/render/render.mjs <out>                         # full 1080p render + report
-node media/render/render.mjs <out> --scale 0.5             # quick draft (960x540): video + captions, no report
+node media/render/render.mjs <out> --scale 0.5             # quick draft (960x540): draft-video.mp4 + draft-captions.srt, no report; allowed while reviews are pending
 node media/render/render.mjs <out> --no-burned-captions    # captions only in captions.srt
 node media/render/render.mjs <out> --stills 2000,30000,285000   # PNGs in <out>/stills/, no video
 ```
@@ -56,4 +56,4 @@ Remotion is not open source. It uses its own licence (https://www.remotion.dev/d
 
 ## Known limits
 - A VIDEO visual shorter than its slot is not looped. Stream 02 should supply clips at least as long as the visual's `start_ms..end_ms` range.
-- `--scale` below 1 is for drafts only. The report contract requires the plan's resolution, so a draft writes no `render-report.json` (and deletes any stale one).
+- `--scale` below 1 is for drafts only: it writes `draft-video.mp4` and `draft-captions.srt`, never `render-report.json`, and leaves any final `video.mp4` and its report untouched. A draft may be made while voices or visuals are still PENDING review (watching it is part of the review); every other check still applies, and the full-size render still needs every review PASS.
