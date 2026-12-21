@@ -68,7 +68,7 @@ function fakeTranslator({breakOnce=null,auditFailOnce=null}={}){
   if(system===TRANSLATE_SYSTEM){calls.translate++;return {items:input.items.map(x=>{
    const ws=String(x.english).split(/\s+/);
    if(breakOnce===x.path&&!calls.broken){calls.broken=true;return {path:x.path,hi:'यह '+x.english,latn:'Yeh extra '+x.english};}
-   return {path:x.path,hi:['यह',...ws].join(' '),latn:['Yeh',...ws].join(' ')};
+   return {path:x.path,hi:['यह',...(/\bday\b|daily/i.test(x.english)?['रोज़']:[]),...ws].join(' '),latn:['Yeh',...(/\bday\b|daily/i.test(x.english)?['roz']:[]),...ws].join(' ')};
   })};}
   if(system===AUDIT_SYSTEM){calls.audit++;return {checks:input.items.map(x=>{
    if(auditFailOnce===x.path&&!calls.failed){calls.failed=true;return {path:x.path,verdict:'REVISE',reason:'meaning drift'};}
@@ -122,9 +122,16 @@ test('style: stiff English or formal words get one rewrite but never block the e
  let styleCalls=0;
  const base=fakeTranslator();
  const call=async(system,input)=>{if(system===TRANSLATE_SYSTEM&&input.items.some(x=>String(x.problem||'').startsWith('Style')))styleCalls++;
-  if(system===TRANSLATE_SYSTEM&&!input.items[0].problem)return {items:input.items.map(x=>{const ws=String(x.english).split(/\s+/);return {path:x.path,hi:['सीमित',...ws].join(' '),latn:['Seemit',...ws].join(' ')};})};
+  if(system===TRANSLATE_SYSTEM&&!input.items[0].problem)return {items:input.items.map(x=>{const ws=String(x.english).split(/\s+/);return {path:x.path,hi:['सीमित',...(/\bday\b|daily/i.test(x.english)?['रोज़']:[]),...ws].join(' '),latn:['Seemit',...(/\bday\b|daily/i.test(x.english)?['roz']:[]),...ws].join(' ')};})};
   return base.call(system,input);};
  const r=await runHindiEdition({english,facts,call});
  assert.equal(r.status,'READY');assert.ok(styleCalls>=1);assert.ok(r.repairs.some(x=>x.kind==='style'));
  assert.ok(!JSON.stringify(r.script.sections).includes('सीमित'));
+});
+
+test('time periods must survive: "a day" needs रोज़ in Hindi and roz in Hinglish',()=>{
+ const it=item('This pattern started below 0.8 g of sodium a day.');
+ assert.match(hindiItemProblems(it,'यह pattern 0.8 g से कम sodium से शुरू हुआ।','Yeh pattern 0.8 g se kam sodium se shuru hua.').join(' '),/drops "a day"/);
+ assert.deepEqual(hindiItemProblems(it,'यह pattern रोज़ 0.8 g से कम sodium से शुरू हुआ।','Yeh pattern roz 0.8 g se kam sodium se shuru hua.'),[]);
+ assert.match(hindiItemProblems(item('Walk each week.'),'चलिए।','Chaliye.').join(' '),/time period/);
 });

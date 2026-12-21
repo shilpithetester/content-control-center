@@ -25,7 +25,7 @@ async function run({row=baseRow(),latest=null,hold=false,auditAlwaysFails=false,
    return {data:null};},
   single:async()=>({data:{id:table==='agent_executions'?'hindi-execution':'hindi-dossier'}})};return q;}};
  const fetch=async(url,options)=>{network++;const b=JSON.parse(options.body),system=b.messages[0].content,input=JSON.parse(b.messages[1].content);let out;
-  if(system.startsWith(TRANSLATE_SYSTEM))out={items:input.items.map(x=>{const ws=String(x.english).split(/\s+/);return {path:x.path,hi:['यह',...ws].join(' '),latn:['Yeh',...ws].join(' ')};})};
+  if(system.startsWith(TRANSLATE_SYSTEM))out={items:input.items.map(x=>{const ws=String(x.english).split(/\s+/);return {path:x.path,hi:['यह',...(/\bday\b|daily/i.test(x.english)?['रोज़']:[]),...ws].join(' '),latn:['Yeh',...(/\bday\b|daily/i.test(x.english)?['roz']:[]),...ws].join(' ')};})};
   else if(system.startsWith(AUDIT_SYSTEM))out={checks:input.items.map(x=>({path:x.path,verdict:auditAlwaysFails&&x.path==='opening'?'REVISE':'PASS',reason:'checked'}))};
   else throw Error('unexpected prompt');
   return Response.json({usage:{total_tokens:5},choices:[{finish_reason:'stop',message:{content:JSON.stringify(out)}}]});};
