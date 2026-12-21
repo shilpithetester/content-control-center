@@ -139,6 +139,14 @@ test('loadFolder refuses a manifest with visuals still PENDING review',t=>{
  assert.throws(()=>loadFolder(dir),e=>e instanceof RefusedError&&/ASSETS_PENDING_REVIEW/.test(e.message));
 });
 
+test('a draft may load a folder with reviews pending, but never an invalid one',t=>{
+ const {dir}=sampleFolder(t);
+ rewriteManifest(dir,m=>{m.scenes[1].visuals[0].review={status:'PENDING'};});
+ assert.equal(loadFolder(dir,{allowPending:true}).pending_reviews,1);
+ rewriteManifest(dir,m=>{m.publishing_allowed=true;});
+ assert.throws(()=>loadFolder(dir,{allowPending:true}),RefusedError);
+});
+
 test('loadFolder refuses invalid manifests: invented on-screen text, changed voice file, publishing allowed',t=>{
  const {dir}=sampleFolder(t);
  rewriteManifest(dir,m=>{m.scenes[1].visuals[0].overlay=[{text:'Salt cures everything',finding_ids:[]}];});

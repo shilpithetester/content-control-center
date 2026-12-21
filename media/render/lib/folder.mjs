@@ -16,7 +16,8 @@ const readJson=(file,label)=>{
 };
 
 // Refuses (throws RefusedError) unless the plan is intact and the manifest is valid and ASSETS_READY.
-export function loadFolder(outDir){
+// allowPending (drafts only): assets still waiting for review are accepted, but every other check still applies.
+export function loadFolder(outDir,{allowPending=false}={}){
  const baseDir=resolve(outDir);
  if(!existsSync(baseDir)||!statSync(baseDir).isDirectory())throw new RefusedError('Output folder not found: '+baseDir);
  const plan=readJson(join(baseDir,'scene-plan.json'),'scene-plan.json');
@@ -24,8 +25,8 @@ export function loadFolder(outDir){
  let result;
  try{validateScenePlan(plan);verifyPlanHash(plan);result=validateAssetManifest(manifest,plan,{baseDir});}
  catch(e){throw new RefusedError('Refusing to render: '+e.message);}
- if(result.status!=='ASSETS_READY')throw new RefusedError('Refusing to render: manifest is '+result.status+' ('+result.pending_reviews+' visual review(s) not PASS)');
- return {baseDir,plan,manifest,manifest_sha256:result.manifest_sha256};
+ if(result.status!=='ASSETS_READY'&&!allowPending)throw new RefusedError('Refusing to render: manifest is '+result.status+' ('+result.pending_reviews+' review(s) not PASS). Approve them with media/studio/review.mjs, or make a draft with --scale below 1.');
+ return {baseDir,plan,manifest,manifest_sha256:result.manifest_sha256,pending_reviews:result.pending_reviews};
 }
 
 // Builds and validates the render report. probe = what ffprobe measured on the written video.
