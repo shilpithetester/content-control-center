@@ -21,8 +21,8 @@
    "narration": [
     {
      "line_id": "opening.0",
-     "text": "आपने सुना है कि नमक BP बढ़ाता है, लेकिन क्या आपको पता है कि कई studies के एक बड़े review में, BP 0.8 g sodium रोज़ से कम पर भी धीरे-धीरे बढ़ता रहा? यह video साफ़ करता है कि उस review ने sodium और BP के बारे में क्या पाया, और आपके अपने शरीर के बारे में यह क्या नहीं बताता।",
-     "text_latn": "Aapne suna hai ki namak BP badhata hai, lekin kya aapko pata hai ki kai studies ke ek bade review mein, BP 0.8 g sodium roz se kam par bhi dheere-dheere badhta raha? Yah video saaf karta hai ki us review ne sodium aur BP ke baare mein kya paaya, aur aapke apne shareer ke baare mein yah kya nahin batata.",
+     "text": "आपने सुना है कि नमक BP बढ़ाता है, लेकिन क्या आप जानते हैं कि कई studies के एक बड़े review में, BP 0.8 g sodium रोज़ से कम पर भी धीरे-धीरे बढ़ता रहा? यह video साफ़ करता है कि उस review ने sodium और BP के बारे में क्या पाया, और यह आपके अपने शरीर के बारे में आपको क्या नहीं बताता।",
+     "text_latn": "Aapne suna hai ki namak BP badhata hai, lekin kya aap jaante hain ki kai studies ke ek bade review mein, BP 0.8 g sodium roz se kam par bhi dheere-dheere badhta raha? Yah video saaf karta hai ki us review ne sodium aur BP ke baare mein kya paaya, aur yah aapke apne shareer ke baare mein aapko kya nahin batata.",
      "finding_ids": [
       "A03_nutrition_1"
      ]
@@ -41,7 +41,7 @@
    "voice_direction": "Warm, clear and unhurried.",
    "source_ids": [],
    "order": 0,
-   "estimated_duration_ms": 28154
+   "estimated_duration_ms": 28616
   },
   {
    "scene_id": "S1",
@@ -59,32 +59,32 @@
     },
     {
      "line_id": "S1.1",
-     "text": "Nordic Nutrition Recommendations 2023 के लिए कई studies के एक बड़े review ने sodium intake और BP को देखा।",
-     "text_latn": "Nordic Nutrition Recommendations 2023 ke liye kai studies ke ek bade review ne sodium intake aur BP ko dekha.",
+     "text": "Nordic Nutrition Recommendations 2023 के लिए कई studies की एक बड़ी review ने sodium intake और BP को देखा।",
+     "text_latn": "Nordic Nutrition Recommendations 2023 ke liye kai studies ki ek badi review ne sodium intake aur BP ko dekha.",
      "finding_ids": [
       "A03_nutrition_1"
      ]
     },
     {
      "line_id": "S1.2",
-     "text": "यह बताता है कि sodium जितना ज़्यादा, blood pressure उतना ही ऊपर गया, step by step।",
-     "text_latn": "Yeh batata hai ki sodium jitna zyada, blood pressure utna hi upar gaya, step by step.",
+     "text": "इसमें बताया गया है कि sodium जितना ज़्यादा, blood pressure उतना ही ऊपर गया, step by step।",
+     "text_latn": "Ismein bataya gaya hai ki sodium jitna zyada, blood pressure utna hi upar gaya, step by step.",
      "finding_ids": [
       "A03_nutrition_1"
      ]
     },
     {
      "line_id": "S1.3",
-     "text": "यह pattern 0.8 g से कम sodium intake से शुरू हुआ।",
-     "text_latn": "Yeh pattern 0.8 g se kam sodium intake se shuru hua.",
+     "text": "यह pattern 0.8 g से कम sodium रोज़ लेने से शुरू हुआ।",
+     "text_latn": "Yeh pattern 0.8 g se kam sodium roz lene se shuru hua.",
      "finding_ids": [
       "A03_nutrition_1"
      ]
     },
     {
      "line_id": "S1.4",
-     "text": "यह यह भी बताता है कि sodium कम करने से BP step by step नीचे आया, 2 g से कम तक।",
-     "text_latn": "Yeh yeh bhi batata hai ki sodium kam karne se BP step by step neeche aaya, 2 g se kam tak.",
+     "text": "इसमें यह भी बताया गया है कि sodium कम करने से BP step by step नीचे आया, 2 g रोज़ से कम तक।",
+     "text_latn": "Ismein yeh bhi bataya gaya hai ki sodium kam karne se BP step by step neeche aaya, 2 g roz se kam tak.",
      "finding_ids": [
       "A03_nutrition_1"
      ]
@@ -100,7 +100,7 @@
     {
      "line_id": "S1.6",
      "text": "तो यह आपको बताता है कि उस review में adults में एक pattern देखा गया, आपके अपने BP के लिए कोई वादा नहीं।",
-     "text_latn": "To yeh aapko batata hai ki us review mein adults mein ek pattern dekha gaya, aapke apne BP ke liye koi vaada nahi.",
+     "text_latn": "To yeh aapko batata hai ki us review mein adults mein ek pattern dekha gaya, aapke apne BP ke liye koi wada nahi.",
      "finding_ids": [
       "A03_nutrition_1"
      ]
@@ -108,22 +108,22 @@
    ],
    "onscreen": [
     {
-     "text": "Sodium जितना ज़्यादा, BP उतना ही ऊपर गया, step by step",
+     "text": "sodium जितना ज़्यादा, BP उतना ही ऊपर गया, step by step",
      "text_latn": "Sodium jitna zyada, BP utna hi upar gaya, step by step",
      "finding_ids": [
       "A03_nutrition_1"
      ]
     },
     {
-     "text": "Pattern 0.8 g से कम sodium रोज़ से देखा गया",
-     "text_latn": "Pattern 0.8 g se kam sodium roz se dekha gaya",
+     "text": "0.8 g से कम sodium रोज़ से pattern देखा गया",
+     "text_latn": "0.8 g se kam sodium roz se pattern dekha gaya",
      "finding_ids": [
       "A03_nutrition_1"
      ]
     },
     {
-     "text": "Sodium कम करने से BP 2 g से कम तक नीचे आया",
-     "text_latn": "Sodium kam karne se BP 2 g se kam tak neeche aaya",
+     "text": "sodium कम करने से BP 2 g रोज़ से कम तक नीचे आया",
+     "text_latn": "Sodium kam karne se BP 2 g roz se kam tak neeche aaya",
      "finding_ids": [
       "A03_nutrition_1"
      ]
@@ -135,7 +135,7 @@
     "PMID:38327996"
    ],
    "order": 1,
-   "estimated_duration_ms": 54462
+   "estimated_duration_ms": 56308
   },
   {
    "scene_id": "S2",
@@ -154,24 +154,24 @@
     },
     {
      "line_id": "S2.1",
-     "text": "ICMR-NIN Dietary Guidelines for Indians 2024 कहती हैं कि भारतीय और WHO की recommendation रोज़ लगभग 5 g नमक है, करीब 1 teaspoon।",
-     "text_latn": "ICMR-NIN Dietary Guidelines for Indians 2024 kehti hain ki bharatiya aur WHO ki recommendation roz lagbhag 5 g namak hai, karib 1 teaspoon.",
+     "text": "ICMR-NIN Dietary Guidelines for Indians 2024 कहती हैं कि भारतीय और WHO की recommendation रोज़ लगभग 5 g नमक है, यानी लगभग 1 teaspoon।",
+     "text_latn": "ICMR-NIN Dietary Guidelines for Indians 2024 kehti hain ki bharatiya aur WHO ki recommendation roz lagbhag 5 g namak hai, yani lagbhag 1 teaspoon.",
      "finding_ids": [
       "A03_evidence_gaps_3"
      ]
     },
     {
      "line_id": "S2.2",
-     "text": "यही guidance कहती है कि भारत के लोगों में नमक का intake आम तौर पर ज़रूरत से ज़्यादा है।",
-     "text_latn": "Yahi guidance kehti hai ki bharat ke logon mein namak ka intake aam taur par zaroorat se zyada hai.",
+     "text": "यही guidance कहती है कि भारतीय लोगों में नमक का intake आम तौर पर ज़रूरत से ज़्यादा है।",
+     "text_latn": "Yahi guidance kehti hai ki bharatiya logon mein namak ka intake aam taur par zaroorat se zyada hai.",
      "finding_ids": [
       "A03_evidence_gaps_3"
      ]
     },
     {
      "line_id": "S2.3",
-     "text": "U.S. में NHLBI कहता है कि कम sodium लेने से BP उससे ज़्यादा कम होता है जितना ज़्यादा sodium लेने से होता है।",
-     "text_latn": "U.S. Mein NHLBI kehta hai ki kam sodium lene se BP usse zyada kam hota hai jitna zyada sodium lene se hota hai.",
+     "text": "अमेरिका का NHLBI कहता है कि कम sodium intake ज़्यादा sodium intake से BP को और ज़्यादा कम करता है।",
+     "text_latn": "Amerika ka NHLBI kehta hai ki kam sodium intake zyada sodium intake se BP ko aur zyada kam karta hai.",
      "finding_ids": [
       "A03_evidence_gaps_1"
      ]
@@ -187,8 +187,8 @@
     },
     {
      "line_id": "S2.5",
-     "text": "वह 1999 की guideline पुरानी guidance है, और उसके study summary में लिखा है कि recommendations clinically test नहीं की गई थीं।",
-     "text_latn": "Vah 1999 ki guideline purani guidance hai, aur uske study summary mein likha hai ki recommendations clinically test nahin ki gayi thin.",
+     "text": "वह 1999 की guideline पुरानी guidance है, और उसके study summary में लिखा है कि recommendations को clinically test नहीं किया गया था।",
+     "text_latn": "Vah 1999 ki guideline purani guidance hai, aur uske study summary mein likha hai ki recommendations ko clinically test nahin kiya gaya tha.",
      "finding_ids": [
       "A03_evidence_gaps_1",
       "A03_conventional_care_2"
@@ -196,8 +196,8 @@
     },
     {
      "line_id": "S2.6",
-     "text": "ये numbers अलग-अलग संस्थाओं, इलाकों और दौर से आते हैं, इसलिए ये आपके लिए एक ही rule नहीं हैं।",
-     "text_latn": "Ye numbers alag-alag sansthaon, ilakon aur daur se aate hain, isliye ye aapke liye ek hi rule nahin hain.",
+     "text": "ये numbers अलग-अलग संस्थाओं, इलाकों और दौरों से आए हैं, इसलिए ये आपके लिए एक ही rule नहीं हैं।",
+     "text_latn": "Ye numbers alag-alag sansthaon, ilakon aur dauron se aaye hain, isliye ye aapke liye ek hi rule nahin hain.",
      "finding_ids": [
       "A03_evidence_gaps_1"
      ]
@@ -212,8 +212,8 @@
      ]
     },
     {
-     "text": "NHLBI: कम sodium से BP और कम होता है",
-     "text_latn": "NHLBI: kam sodium se BP aur kam hota hai",
+     "text": "NHLBI: कम sodium से BP और ज़्यादा कम होता है",
+     "text_latn": "NHLBI: kam sodium se BP aur zyada kam hota hai",
      "finding_ids": [
       "A03_evidence_gaps_1"
      ]
@@ -236,7 +236,7 @@
     "PMID:10333851"
    ],
    "order": 2,
-   "estimated_duration_ms": 68770
+   "estimated_duration_ms": 67847
   },
   {
    "scene_id": "S3",
@@ -255,15 +255,15 @@
     {
      "line_id": "S3.1",
      "text": "कई studies के एक बड़े review ने 5545 adults के 30 trials को एक साथ जोड़ा, कुछ को high BP था और कुछ को नहीं।",
-     "text_latn": "Kai studies ke ek bade review ne 5545 adults ke 30 trials ko ek saath joda, kuch ko high BP tha aur kuch ko nahi.",
+     "text_latn": "Kai studies ke ek bade review ne 5545 adults ke 30 trials ko ek saath joda, kuch ko high BP tha aur kuch ko nahin.",
      "finding_ids": [
       "A03_nutrition_3"
      ]
     },
     {
      "line_id": "S3.2",
-     "text": "एक control diet की तुलना में, DASH ने systolic BP को औसतन 3.2 mm Hg कम किया।",
-     "text_latn": "Ek control diet ki tulna mein, DASH ne systolic BP ko ausatan 3.2 mm Hg kam kiya.",
+     "text": "control diet की तुलना में, DASH ने systolic BP को औसतन 3.2 mm Hg कम किया।",
+     "text_latn": "Control diet ki tulna mein, DASH ne systolic BP ko ausatan 3.2 mm Hg kam kiya.",
      "finding_ids": [
       "A03_nutrition_3"
      ]
@@ -279,7 +279,7 @@
     {
      "line_id": "S3.4",
      "text": "high BP होना या न होना इस असर को नहीं बदला।",
-     "text_latn": "High BP hona ya na hona is asar ko nahi badla.",
+     "text_latn": "High BP hona ya na hona is asar ko nahin badla.",
      "finding_ids": [
       "A03_nutrition_3"
      ]
@@ -294,8 +294,8 @@
     },
     {
      "line_id": "S3.6",
-     "text": "study summary ने evidence quality को moderate बताया, और ये groups के औसत results हैं, आपके लिए कोई prediction नहीं।",
-     "text_latn": "Study summary ne evidence quality ko moderate bataya, aur ye groups ke ausat results hain, aapke liye koi prediction nahi.",
+     "text": "study summary ने evidence की quality को moderate बताया, और ये groups के औसत results हैं, आपके लिए कोई prediction नहीं।",
+     "text_latn": "Study summary ne evidence ki quality ko moderate bataya, aur ye groups ke ausat results hain, aapke liye koi prediction nahin.",
      "finding_ids": [
       "A03_nutrition_3"
      ]
@@ -318,7 +318,7 @@
     },
     {
      "text": "groups के औसत results, आपके लिए कोई prediction नहीं",
-     "text_latn": "Groups ke ausat results, aapke liye koi prediction nahi",
+     "text_latn": "Groups ke ausat results, aapke liye koi prediction nahin",
      "finding_ids": [
       "A03_nutrition_3"
      ]
@@ -340,8 +340,8 @@
    "narration": [
     {
      "line_id": "S4.0",
-     "text": "क्या आप ज़्यादातर घर के नमक के डिब्बे के बारे में ही सोचते हैं? बहुत सारा sodium कहीं और से आता है।",
-     "text_latn": "Kya aap zyadatar ghar ke namak ke dibbe ke baare mein hi sochte hain? Bahut saara sodium kahin aur se aata hai.",
+     "text": "क्या आप ज़्यादातर घर के नमक के डिब्बे के बारे में ही सोचते हैं? sodium की बहुत बड़ी मात्रा कहीं और से आती है।",
+     "text_latn": "Kya aap zyadatar ghar ke namak ke dibbe ke baare mein hi sochte hain? Sodium ki bahut badi matra kahin aur se aati hai.",
      "finding_ids": [
       "A03_combined_approach_3"
      ]
@@ -356,32 +356,32 @@
     },
     {
      "line_id": "S4.2",
-     "text": "इससे यह कम हो जाता है कि सिर्फ़ नमक के डिब्बे पर ध्यान देने वाले steps कितना कर सकते हैं।",
-     "text_latn": "Isse yeh kam ho jata hai ki sirf namak ke dibbe par dhyan dene wale steps kitna kar sakte hain.",
+     "text": "इससे यह कम हो जाता है कि सिर्फ़ नमक के डिब्बे पर ध्यान देने वाले कदम कितना कर सकते हैं।",
+     "text_latn": "Isse yeh kam ho jata hai ki sirf namak ke dibbe par dhyan dene wale kadam kitna kar sakte hain.",
      "finding_ids": [
       "A03_combined_approach_3"
      ]
     },
     {
      "line_id": "S4.3",
-     "text": "वही review summary कहती है कि सबसे असरदार तरीका हर व्यक्ति और पूरे समाज के तरीकों को साथ लाता है।",
-     "text_latn": "Wahi review summary kehti hai ki sabse asardar tarika har vyakti aur poore samaj ke tarikon ko saath laata hai.",
+     "text": "वही review summary कहती है कि सबसे असरदार तरीका हर व्यक्ति और पूरे समाज के कदमों को साथ लाता है।",
+     "text_latn": "Wahi review summary kehti hai ki sabse asardar tarika har vyakti aur poore samaj ke kadmon ko saath laata hai.",
      "finding_ids": [
       "A03_combined_approach_3"
      ]
     },
     {
      "line_id": "S4.4",
-     "text": "उन तरीकों में label पढ़ना, खाना बनाने के तरीके और product reformulation शामिल हैं।",
-     "text_latn": "Un tarikon mein label padhna, khana banane ke tarike aur product reformulation shamil hain.",
+     "text": "उन कदमों में label पढ़ना, खाना बनाने के तरीके और product की बनावट बदलना शामिल हैं।",
+     "text_latn": "Un kadmon mein label padhna, khana banane ke tarike aur product ki banawat badalna shamil hain.",
      "finding_ids": [
       "A03_combined_approach_3"
      ]
     },
     {
      "line_id": "S4.5",
-     "text": "यह एक review summary से आता है जिसमें कोई effect sizes नहीं हैं, इसलिए यह बताता है कि sodium कहाँ छुपा है, यह नहीं कि आपका BP कितना बदलेगा।",
-     "text_latn": "Yeh ek review summary se aata hai jismein koi effect sizes nahin hain, isliye yeh batata hai ki sodium kahan chhupa hai, yeh nahin ki aapka BP kitna badlega.",
+     "text": "यह एक review summary से आता है जिसमें कोई effect sizes नहीं दिए गए, इसलिए यह बताता है कि sodium कहाँ छुपता है, यह नहीं कि आपका BP कितना बदलेगा।",
+     "text_latn": "Yeh ek review summary se aata hai jismein koi effect sizes nahin diye gaye, isliye yeh batata hai ki sodium kahan chhupta hai, yeh nahin ki aapka BP kitna badlega.",
      "finding_ids": [
       "A03_combined_approach_3"
      ]
@@ -389,21 +389,21 @@
    ],
    "onscreen": [
     {
-     "text": "sodium का एक बड़ा हिस्सा processed foods में छुपा है",
-     "text_latn": "Sodium ka ek bada hissa processed foods mein chhupa hai",
+     "text": "sodium का एक बड़ा हिस्सा processed foods में छुपा होता है",
+     "text_latn": "Sodium ka ek bada hissa processed foods mein chhupa hota hai",
      "finding_ids": [
       "A03_combined_approach_3"
      ]
     },
     {
-     "text": "Label पढ़ना, खाना बनाने के तरीके, product reformulation",
-     "text_latn": "Label padhna, khana banane ke tarike, product reformulation",
+     "text": "label पढ़ना, खाना बनाने के तरीके, product की बनावट बदलना",
+     "text_latn": "Label padhna, khana banane ke tarike, product ki banawat badalna",
      "finding_ids": [
       "A03_combined_approach_3"
      ]
     },
     {
-     "text": "Review summary; कोई effect sizes नहीं दिए गए",
+     "text": "review summary; कोई effect sizes नहीं दिए गए",
      "text_latn": "Review summary; koi effect sizes nahin diye gaye",
      "finding_ids": [
       "A03_combined_approach_3"
@@ -416,13 +416,13 @@
     "PMID:42377342"
    ],
    "order": 4,
-   "estimated_duration_ms": 58154
+   "estimated_duration_ms": 60462
   },
   {
    "scene_id": "S5",
    "kind": "SECTION",
-   "heading": "Safety और clinician से बात",
-   "heading_latn": "Safety aur clinician se baat",
+   "heading": "Safety और doctor से बात",
+   "heading_latn": "Safety aur doctor se baat",
    "narration": [
     {
      "line_id": "S5.0",
@@ -435,8 +435,8 @@
     },
     {
      "line_id": "S5.1",
-     "text": "ICMR-NIN Dietary Guidelines for Indians 2024 कहती हैं कि जिन लोगों को बीमारियाँ या chronic diseases हैं, जैसे heart disease, high blood pressure, diabetes, asthma, osteoporosis और obesity, उन्हें exercise program शुरू करने से पहले physician से सलाह लेनी चाहिए।",
-     "text_latn": "ICMR-NIN Dietary Guidelines for Indians 2024 kehti hain ki jin logon ko bimariyan ya chronic diseases hain, jaise heart disease, high blood pressure, diabetes, asthma, osteoporosis aur obesity, unhe exercise program shuru karne se pehle physician se salah leni chahiye.",
+     "text": "ICMR-NIN Dietary Guidelines for Indians 2024 कहती हैं कि जिन लोगों को बीमारी या लंबी बीमारी है, जैसे दिल की बीमारी, high blood pressure, diabetes, asthma, osteoporosis और obesity, उन्हें exercise program शुरू करने से पहले doctor से सलाह लेनी चाहिए।",
+     "text_latn": "ICMR-NIN Dietary Guidelines for Indians 2024 kehti hain ki jin logon ko bimari ya lambi bimari hai, jaise dil ki bimari, high blood pressure, diabetes, asthma, osteoporosis aur obesity, unhe exercise program shuru karne se pehle doctor se salah leni chahiye.",
      "finding_ids": [
       "A03_yoga_movement_1",
       "A03_precautions_2"
@@ -444,8 +444,8 @@
     },
     {
      "line_id": "S5.2",
-     "text": "यही guidance कहती है कि 40 से ज़्यादा उम्र के पुरुषों और महिलाओं को ज़ोर-शोर वाला physical activity program शुरू करने से पहले doctor से सलाह लेनी चाहिए।",
-     "text_latn": "Yahi guidance kehti hai ki 40 se zyada umar ke purushon aur mahilaon ko zor-shor wala physical activity program shuru karne se pehle doctor se salah leni chahiye.",
+     "text": "यही guidance कहती है कि 40 से ज़्यादा उम्र के पुरुष और महिलाएँ ज़ोरदार physical activity program शुरू करने से पहले doctor से सलाह लें।",
+     "text_latn": "Yahi guidance kehti hai ki 40 se zyada umar ke purush aur mahilayen zordar physical activity program shuru karne se pehle doctor se salah len.",
      "finding_ids": [
       "A03_yoga_movement_1",
       "A03_precautions_2"
@@ -461,8 +461,8 @@
     },
     {
      "line_id": "S5.4",
-     "text": "यह guidance का एक अंश है, और yoga-specific BP trial data नहीं दिया गया है।",
-     "text_latn": "Yeh guidance ka ek ansh hai, aur yoga-specific BP trial data nahi diya gaya hai.",
+     "text": "यह guidance का एक अंश है, और yoga से जुड़ा कोई BP trial data नहीं दिया गया है।",
+     "text_latn": "Yeh guidance ka ek ansh hai, aur yoga se juda koi BP trial data nahi diya gaya hai.",
      "finding_ids": [
       "A03_yoga_movement_1",
       "A03_precautions_2"
@@ -470,8 +470,8 @@
     },
     {
      "line_id": "S5.5",
-     "text": "तो यह आपको नहीं बताता कि आपके लिए कौन सी exercise या yoga सही है; यह सिर्फ़ दिखाता है कि doctor का check पहले आता है।",
-     "text_latn": "To yeh aapko nahi batata ki aapke liye kaun si exercise ya yoga sahi hai; yeh sirf dikhata hai ki doctor ka check pehle aata hai.",
+     "text": "तो यह आपको नहीं बताता कि आपके लिए कौन सी exercise या yoga सही है; यह सिर्फ़ दिखाता है कि doctor की जाँच पहले आती है।",
+     "text_latn": "To yeh aapko nahi batata ki aapke liye kaun si exercise ya yoga sahi hai; yeh sirf dikhata hai ki doctor ki jaanch pehle aati hai.",
      "finding_ids": [
       "A03_yoga_movement_1",
       "A03_precautions_2"
@@ -480,24 +480,24 @@
    ],
    "onscreen": [
     {
-     "text": "अगर आपको chronic illness है तो exercise program से पहले physician से सलाह लें",
-     "text_latn": "Agar aapko chronic illness hai to exercise program se pehle physician se salah len",
+     "text": "अगर आपको लंबी बीमारी है तो exercise program से पहले doctor से सलाह लें",
+     "text_latn": "Agar aapko lambi bimari hai to exercise program se pehle doctor se salah len",
      "finding_ids": [
       "A03_yoga_movement_1",
       "A03_precautions_2"
      ]
     },
     {
-     "text": "40 से ज़्यादा उम्र: ज़ोर-शोर वाली activity से पहले doctor से सलाह लें",
-     "text_latn": "40 se zyada umar: zor-shor wali activity se pehle doctor se salah len",
+     "text": "40 से ज़्यादा उम्र: ज़ोरदार activity से पहले doctor से सलाह लें",
+     "text_latn": "40 se zyada umar: zordar activity se pehle doctor se salah len",
      "finding_ids": [
       "A03_yoga_movement_1",
       "A03_precautions_2"
      ]
     },
     {
-     "text": "yoga-specific BP trial data नहीं दिया गया है",
-     "text_latn": "Yoga-specific BP trial data nahi diya gaya hai",
+     "text": "yoga से जुड़ा कोई BP trial data नहीं दिया गया",
+     "text_latn": "Yoga se juda koi BP trial data nahi diya gaya",
      "finding_ids": [
       "A03_yoga_movement_1"
      ]
@@ -509,7 +509,7 @@
     "GUIDE:icmr_nin_dgi_2024_physical_activity"
    ],
    "order": 5,
-   "estimated_duration_ms": 63693
+   "estimated_duration_ms": 64154
   },
   {
    "scene_id": "closing",
@@ -607,5 +607,5 @@
  "approval_scope": "RESEARCH_ONLY",
  "clinical_approval": false,
  "publishing_allowed": false,
- "plan_sha256": "cbea470f2f3e8a0c14684d2aa97578801b74b62c4acc094dd64ffd4fd1ae8306"
+ "plan_sha256": "9ff0ac3a68498d878b844007a889575ec12e0ba35166671e1055d415b0eb52d5"
 }
