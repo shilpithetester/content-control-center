@@ -6,11 +6,11 @@ import {readFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 import {webcrypto} from 'node:crypto';
 import {scriptPacket,validateScript,assessScript,POLICY_VERSION,packagingInput,validatePackaging,finalizePackaging} from './script-policy.mjs';
-import {runHindiEdition,HINDI_POLICY_VERSION,TRANSLATE_SYSTEM,AUDIT_SYSTEM} from './hindi-policy.mjs';
+import {runHindiEdition,HINDI_POLICY_VERSION,mergeHindiPackaging,TRANSLATE_SYSTEM,AUDIT_SYSTEM} from './hindi-policy.mjs';
 
 const fixture=JSON.parse(readFileSync(new URL('../../../media/fixtures/script-salt-blood-pressure-v2.json',import.meta.url),'utf8'));
 // The fixture may already carry a Hindi edition (media/tools/hindi-script.mjs); these tests start from the version without it.
-delete fixture.agent07_handoff.scripts.hindi;delete fixture.hindi_edition;
+delete fixture.agent07_handoff.scripts.hindi;delete fixture.hindi_edition;delete fixture.agent07_handoff.packaging?.hindi;fixture.agent07_handoff.packaging?.shorts?.forEach(x=>delete x.hindi_title);delete fixture.hindi_packaging;
 const baseRow=()=>({id:'11111111-2222-3333-4444-555555555555',content_item_id:'item',strategy_report_id:'strategy',input_sha256:'a'.repeat(64),script_status:'READY_FOR_AGENT07',
  dossier:{scripts:structuredClone(fixture.agent07_handoff.scripts),agent07_handoff:structuredClone(fixture.agent07_handoff),provenance:{strategy_report_id:'strategy',execution_id:'old'}}});
 
@@ -30,7 +30,7 @@ async function run({row=baseRow(),latest=null,hold=false,auditAlwaysFails=false,
   else throw Error('unexpected prompt');
   return Response.json({usage:{total_tokens:5},choices:[{finish_reason:'stop',message:{content:JSON.stringify(out)}}]});};
  const code=stripTypeScriptTypes(readFileSync(new URL('./index.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,''));
- vm.runInNewContext(code,{createClient:()=>db,scriptPacket,validateScript,assessScript,POLICY_VERSION,packagingInput,validatePackaging,finalizePackaging,runHindiEdition,HINDI_POLICY_VERSION,crypto:webcrypto,TextEncoder,Date,Request,Response,AbortSignal,fetch,Deno:{env:{get:()=>'test-only'},serve:fn=>handler=fn}});
+ vm.runInNewContext(code,{createClient:()=>db,scriptPacket,validateScript,assessScript,POLICY_VERSION,packagingInput,validatePackaging,finalizePackaging,runHindiEdition,HINDI_POLICY_VERSION,mergeHindiPackaging,crypto:webcrypto,TextEncoder,Date,Request,Response,AbortSignal,fetch,Deno:{env:{get:()=>'test-only'},serve:fn=>handler=fn}});
  const r=await handler(new Request('https://example.test',{method:'POST',headers:{Authorization:'Bearer test'},body:JSON.stringify({action:'HINDI',script_dossier_id:badId?'nope':row.id})}));
  return {status:r.status,body:await r.json(),writes,network};
 }
@@ -41,6 +41,7 @@ test('HINDI adds a checked Hindi edition as a new dossier row and leaves English
  const w=r.writes.find(x=>x.table==='script_dossiers');assert.equal(w.action,'insert');
  const d=w.value.dossier;
  assert.equal(d.agent07_handoff.scripts.hindi.language,'hindi');
+ assert.ok(d.agent07_handoff.packaging.hindi.title_options.length>0);assert.ok(d.agent07_handoff.packaging.shorts.every(x=>x.hindi_title));assert.deepEqual(d.agent07_handoff.packaging.english,fixture.agent07_handoff.packaging.english);
  assert.deepEqual(d.agent07_handoff.scripts.english,fixture.agent07_handoff.scripts.english);
  assert.deepEqual(d.agent07_handoff.scripts.hinglish,fixture.agent07_handoff.scripts.hinglish);
  assert.equal(d.agent07_handoff.publishing_allowed,false);

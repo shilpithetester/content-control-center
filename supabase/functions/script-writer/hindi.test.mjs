@@ -135,3 +135,37 @@ test('time periods must survive: "a day" needs रोज़ in Hindi and roz in 
  assert.deepEqual(hindiItemProblems(it,'यह pattern रोज़ 0.8 g से कम sodium से शुरू हुआ।','Yeh pattern roz 0.8 g se kam sodium se shuru hua.'),[]);
  assert.match(hindiItemProblems(item('Walk each week.'),'चलिए।','Chaliye.').join(' '),/time period/);
 });
+
+test('packaging: Hindi titles, thumbnail text and Short titles are translated, checked and merged beside English and Hinglish',async()=>{
+ const {mergeHindiPackaging}=await import('./hindi-policy.mjs');
+ const packaging=record.agent07_handoff.packaging;
+ const r=await runHindiEdition({english,packaging,facts,call:fakeTranslator().call});
+ assert.equal(r.status,'READY');
+ assert.equal(r.packaging.title_options.length,packaging.english.title_options.length);
+ assert.equal(r.packaging.thumbnail_text.length,packaging.english.thumbnail_text.length);
+ assert.equal(r.packaging.shorts.length,packaging.shorts.length);
+ assert.ok(r.packaging.title_options[0].text_latn);
+ const merged=mergeHindiPackaging(packaging,r.packaging);
+ assert.deepEqual(merged.english,packaging.english);assert.deepEqual(merged.hinglish,packaging.hinglish);
+ assert.ok(merged.hindi.title_options.length);assert.ok(merged.shorts.every(s=>s.hindi_title&&s.english_title));
+});
+
+test('packaging: a failing item is dropped and never blocks the script',async()=>{
+ const packaging=record.agent07_handoff.packaging;
+ const base=fakeTranslator();
+ const call=async(system,input)=>system===AUDIT_SYSTEM?{checks:input.items.map(x=>({path:x.path,verdict:x.path==='packaging.title_options.0'?'REVISE':'PASS',reason:'clickbait'}))}:base.call(system,input);
+ const r=await runHindiEdition({english,packaging,facts,call});
+ assert.equal(r.status,'READY');assert.ok(r.script);
+ assert.equal(r.packaging.title_options.length,packaging.english.title_options.length-1);
+ assert.ok(r.packaging.dropped.some(d=>d.path==='packaging.title_options.0'));
+});
+
+test('keepScript: an existing Hindi script stays word for word and only packaging is translated',async()=>{
+ const first=await runHindiEdition({english,facts,call:fakeTranslator().call});
+ const seen=[];const base=fakeTranslator();
+ const call=async(system,input)=>{seen.push(...input.items.map(x=>x.path));return base.call(system,input);};
+ const r=await runHindiEdition({english,packaging:record.agent07_handoff.packaging,keepScript:first.script,facts,call});
+ assert.equal(r.status,'READY');assert.equal(r.script,first.script);
+ assert.ok(seen.length>0&&seen.every(p=>p.startsWith('packaging.')));
+ await assert.rejects(runHindiEdition({english,keepScript:{language:'english'},facts,call}),/keepScript/);
+});

@@ -2313,6 +2313,13 @@
       "finding_ids": [
        "A03_nutrition_1"
       ]
+     },
+     "hindi_title": {
+      "text": "नमक और BP: एक-एक कदम का पैटर्न",
+      "text_latn": "Namak aur BP: ek-ek kadam ka pattern",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
      }
     },
     {
@@ -2331,6 +2338,13 @@
       "finding_ids": [
        "A03_nutrition_3"
       ]
+     },
+     "hindi_title": {
+      "text": "DASH diet और BP: 30 trials ने क्या दिखाया",
+      "text_latn": "DASH diet aur BP: 30 trials ne kya dikhaya",
+      "finding_ids": [
+       "A03_nutrition_3"
+      ]
      }
     },
     {
@@ -2346,6 +2360,13 @@
      "english_words": 99,
      "hinglish_title": {
       "text": "Chhupa namak kahan se aata hai",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     },
+     "hindi_title": {
+      "text": "छिपा नमक कहाँ से आता है",
+      "text_latn": "Chhipa namak kahan se aata hai",
       "finding_ids": [
        "A03_combined_approach_3"
       ]
@@ -2437,6 +2458,49 @@
      },
      {
       "text": "Chhupa namak",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     }
+    ]
+   },
+   "hindi": {
+    "title_options": [
+     {
+      "text": "नमक और BP: बड़े review में असल में क्या मिला",
+      "text_latn": "Namak aur BP: bade review mein asal mein kya mila",
+      "finding_ids": [
+       "A03_nutrition_1",
+       "A03_nutrition_3"
+      ]
+     },
+     {
+      "text": "छिपा नमक, DASH और BP: review क्या बताते हैं",
+      "text_latn": "Chhipa namak, DASH aur BP: review kya batate hain",
+      "finding_ids": [
+       "A03_combined_approach_3",
+       "A03_nutrition_3"
+      ]
+     }
+    ],
+    "thumbnail_text": [
+     {
+      "text": "नमक और BP",
+      "text_latn": "Namak aur BP",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
+     },
+     {
+      "text": "कितना नमक?",
+      "text_latn": "Kitna namak?",
+      "finding_ids": [
+       "A03_evidence_gaps_3"
+      ]
+     },
+     {
+      "text": "छिपा नमक",
+      "text_latn": "Chhipa namak",
       "finding_ids": [
        "A03_combined_approach_3"
       ]
@@ -2847,5 +2911,72 @@
   "calls": 16,
   "elapsed_ms": 11676,
   "created_at": "2026-12-21T18:16:30.688Z"
+ },
+ "hindi_packaging": {
+  "policy_version": "agent06-hindi-v1",
+  "generated_by": "media/tools/hindi-script.mjs",
+  "base_script_dossier_id": "d9a2253d-7426-46f3-8477-780bec0f421e",
+  "status": "READY",
+  "quality": {
+   "items": 56,
+   "audited": 0,
+   "passed": 56,
+   "failed": 0,
+   "packaging_items": 8,
+   "packaging_kept": 8
+  },
+  "audit": [
+   {
+    "path": "packaging.title_options.0",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly, natural spoken Hindi with BP in Roman letters, no overclaim; Hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "packaging.title_options.1",
+    "verdict": "PASS",
+    "reason": "Hindi conveys the same meaning as English, natural and clear; Hinglish mirrors the Hindi word for word."
+   },
+   {
+    "path": "packaging.thumbnail_text.0",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   },
+   {
+    "path": "packaging.thumbnail_text.1",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   },
+   {
+    "path": "packaging.thumbnail_text.2",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   },
+   {
+    "path": "packaging.shorts.0.title",
+    "verdict": "PASS",
+    "reason": "Hindi matches English meaning, natural phrasing; Hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "packaging.shorts.1.title",
+    "verdict": "PASS",
+    "reason": "Hindi matches English including the 30 trials figure, natural with English terms in Roman; Hinglish mirrors it exactly."
+   },
+   {
+    "path": "packaging.shorts.2.title",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   }
+  ],
+  "repairs": [],
+  "problems": [],
+  "model": "deepseek-flash",
+  "usage": {
+   "prompt_tokens": 2411,
+   "completion_tokens": 679,
+   "total_tokens": 3090
+  },
+  "calls": 2,
+  "elapsed_ms": 2454,
+  "created_at": "2026-12-21T18:50:52.996Z"
  }
 }

@@ -603,9 +603,94 @@
   "No widening study populations or causal claims from associations",
   "Do not present old guidelines as confirmed current guidance"
  ],
- "disclaimer": "Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.",
+ "disclaimer": "प्रकाशित research और official guidance का आसान सारांश, सिर्फ़ जानकारी के लिए। यह medical सलाह नहीं है। खाने, exercise, नींद या इलाज में कोई भी बदलाव करने से पहले किसी qualified doctor से बात करें।",
  "approval_scope": "RESEARCH_ONLY",
  "clinical_approval": false,
  "publishing_allowed": false,
- "plan_sha256": "9ff0ac3a68498d878b844007a889575ec12e0ba35166671e1055d415b0eb52d5"
+ "packaging": {
+  "status": "READY",
+  "title_options": [
+   {
+    "text": "नमक और BP: बड़े review में असल में क्या मिला",
+    "text_latn": "Namak aur BP: bade review mein asal mein kya mila",
+    "finding_ids": [
+     "A03_nutrition_1",
+     "A03_nutrition_3"
+    ]
+   },
+   {
+    "text": "छिपा नमक, DASH और BP: review क्या बताते हैं",
+    "text_latn": "Chhipa namak, DASH aur BP: review kya batate hain",
+    "finding_ids": [
+     "A03_combined_approach_3",
+     "A03_nutrition_3"
+    ]
+   }
+  ],
+  "thumbnail_text": [
+   {
+    "text": "नमक और BP",
+    "text_latn": "Namak aur BP",
+    "finding_ids": [
+     "A03_nutrition_1"
+    ]
+   },
+   {
+    "text": "कितना नमक?",
+    "text_latn": "Kitna namak?",
+    "finding_ids": [
+     "A03_evidence_gaps_3"
+    ]
+   },
+   {
+    "text": "छिपा नमक",
+    "text_latn": "Chhipa namak",
+    "finding_ids": [
+     "A03_combined_approach_3"
+    ]
+   }
+  ],
+  "shorts": [
+   {
+    "short_id": "short-1",
+    "scene_id": "S1",
+    "from_line": 0,
+    "to_line": 6,
+    "title": {
+     "text": "नमक और BP: एक-एक कदम का पैटर्न",
+     "text_latn": "Namak aur BP: ek-ek kadam ka pattern",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   },
+   {
+    "short_id": "short-2",
+    "scene_id": "S3",
+    "from_line": 0,
+    "to_line": 6,
+    "title": {
+     "text": "DASH diet और BP: 30 trials ने क्या दिखाया",
+     "text_latn": "DASH diet aur BP: 30 trials ne kya dikhaya",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   },
+   {
+    "short_id": "short-3",
+    "scene_id": "S4",
+    "from_line": 0,
+    "to_line": 5,
+    "title": {
+     "text": "छिपा नमक कहाँ से आता है",
+     "text_latn": "Chhipa namak kahan se aata hai",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   }
+  ]
+ },
+ "plan_sha256": "4c75283470ebb2381a24eed6e38a9dca42501474095219a26569d79eb51fef03"
 }

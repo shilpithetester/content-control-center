@@ -11,6 +11,9 @@ export const TRANSLITERATED=new Set(['hindi']);
 export const FORMATS={LONG_FORM_16x9:{width:1920,height:1080,fps:30}};
 export const WORDS_PER_MINUTE=130; // Same estimate Agent 06 uses.
 export const DISCLAIMER='Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.';
+// The same disclaimer for Hindi videos (fixed text, written once and reviewed; English terms stay in Roman letters).
+export const DISCLAIMER_HINDI='प्रकाशित research और official guidance का आसान सारांश, सिर्फ़ जानकारी के लिए। यह medical सलाह नहीं है। खाने, exercise, नींद या इलाज में कोई भी बदलाव करने से पहले किसी qualified doctor से बात करें।';
+export const disclaimerFor=language=>language==='hindi'?DISCLAIMER_HINDI:DISCLAIMER;
 
 const words=t=>String(t).trim().split(/\s+/).filter(Boolean).length;
 const tokenCount=words;
@@ -41,16 +44,17 @@ export function buildScenePlan(record,{language='english',format='LONG_FORM_16x9
   sources:(h.sources||[]).filter(x=>used.has(x.source_id)).map(x=>({source_id:x.source_id,title:x.title,publication_date:x.publication_date||null,url:x.url||null})),
   mandatory_caveats:[...(h.safety_boundaries?.mandatory_caveats||[])],
   prohibited_statements:[...(h.safety_boundaries?.prohibited_statements||[])],
-  disclaimer:DISCLAIMER,
+  disclaimer:disclaimerFor(language),
   approval_scope:'RESEARCH_ONLY',clinical_approval:false,publishing_allowed:false,
  };
  // Agent 06 v2 packaging (titles, thumbnail text, Short moments) for this language, when present. Never drawn on
  // the video; a person picks the final title and thumbnail.
  const pk=h.packaging;
  if(pk&&pk.status&&pk.status!=='NONE'&&pk[language])plan.packaging={status:pk.status,
-  title_options:(pk[language].title_options||[]).map(t=>({text:t.text,finding_ids:[...t.finding_ids]})),
-  thumbnail_text:(pk[language].thumbnail_text||[]).map(t=>({text:t.text,finding_ids:[...t.finding_ids]})),
-  shorts:(pk.shorts||[]).map((x,i)=>({short_id:'short-'+(i+1),scene_id:x.section_id,from_line:x.from_line,to_line:x.to_line,title:{text:x[language+'_title'].text,finding_ids:[...x[language+'_title'].finding_ids]}})),
+  title_options:(pk[language].title_options||[]).map(t=>({text:t.text,...latn(t),finding_ids:[...t.finding_ids]})),
+  thumbnail_text:(pk[language].thumbnail_text||[]).map(t=>({text:t.text,...latn(t),finding_ids:[...t.finding_ids]})),
+  // A Short keeps its number even when its title in this language was dropped by the checks.
+  shorts:(pk.shorts||[]).map((x,i)=>x[language+'_title']?{short_id:'short-'+(i+1),scene_id:x.section_id,from_line:x.from_line,to_line:x.to_line,title:{text:x[language+'_title'].text,...latn(x[language+'_title']),finding_ids:[...x[language+'_title'].finding_ids]}}:null).filter(Boolean),
  };
  validateScenePlan(plan);
  return {...plan,plan_sha256:sha256Json(plan)};

@@ -71,3 +71,19 @@ test('video cues for a Hindi plan pick up text_latn by word position, and refuse
  const broken=structuredClone(manifest);broken.scenes[1].voice.words[2].text='बदला';
  assert.throws(()=>withHinglish(plan,broken),/word for word/);
 });
+
+test('Hindi plans carry the Hindi disclaimer, Hindi packaging with Hinglish copies, and the renderer uses Hindi labels',async()=>{
+ const {DISCLAIMER,DISCLAIMER_HINDI}=await import('../contracts/scene-plan.mjs');
+ const {buildInputProps,HINDI_LABELS,CORNER_LABEL,FIXED_TEXT}=await import('./lib/timeline.mjs');
+ const p=hindiPlan();
+ assert.equal(p.disclaimer,DISCLAIMER_HINDI);assert.equal(englishPlan().disclaimer,DISCLAIMER);
+ assert.ok(p.packaging.title_options.length>=2&&p.packaging.title_options.every(t=>/[ऀ-ॿ]/.test(t.text)&&t.text_latn));
+ assert.ok(p.packaging.shorts.length>=2&&p.packaging.shorts.every(s=>s.title.text_latn));
+ assert.ok(!englishPlan().packaging.title_options.some(t=>t.text_latn));
+ const manifest={scenes:p.scenes.map(s=>({scene_id:s.scene_id,duration_ms:2000,visuals:[],voice:{file:'v.wav',words:[]}}))};
+ assert.equal(buildInputProps(p,manifest,{burnCaptions:false}).cornerLabel,HINDI_LABELS.corner);
+ assert.equal(buildInputProps(englishPlan(),manifest,{burnCaptions:false}).cornerLabel,CORNER_LABEL);
+ assert.ok(FIXED_TEXT.includes(HINDI_LABELS.corner));
+ // The teleprompter lists the Hindi title options with the English ones under them.
+ assert.match(teleprompterHtml(p,{reference:englishPlan()}),/बड़े review/);
+});
