@@ -6,7 +6,10 @@ import {buildCues} from './captions.mjs';
 // the plan disclaimer or the plan source titles).
 export const CORNER_LABEL='Educational — not medical advice';
 export const SOURCES_LABEL='Sources';
-export const FIXED_TEXT=[CORNER_LABEL,SOURCES_LABEL];
+// Hindi videos: the same two labels in Hindi (fixed text, reviewed once).
+export const HINDI_LABELS={corner:'सिर्फ़ जानकारी के लिए — medical सलाह नहीं',sources:'Sources'};
+export const labelsFor=language=>language==='hindi'?HINDI_LABELS:{corner:CORNER_LABEL,sources:SOURCES_LABEL};
+export const FIXED_TEXT=[CORNER_LABEL,SOURCES_LABEL,HINDI_LABELS.corner];
 export const FADE_MS=500;
 
 export const msToFrame=(ms,fps)=>Math.round(ms*fps/1000);
@@ -84,7 +87,7 @@ export function buildInputProps(plan,manifest,{burnCaptions=true}={}){
   audio:audioTracks(manifest,fps),
   captions:burned,burnCaptions:!!burnCaptions,
   closing:{disclaimer:plan.disclaimer,sources:plan.sources.map(s=>s.title)},
-  cornerLabel:CORNER_LABEL,sourcesLabel:SOURCES_LABEL,
+  cornerLabel:labelsFor(plan.language).corner,sourcesLabel:labelsFor(plan.language).sources,
  };
 }
 

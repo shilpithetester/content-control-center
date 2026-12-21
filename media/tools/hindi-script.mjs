@@ -1,12 +1,15 @@
 // Adds a checked Hindi edition to a READY script fixture, on this PC, with the same code as Agent 06's HINDI action:
 //   node media/tools/hindi-script.mjs media/fixtures/script-<name>.json [--model deepseek-flash]
+//   node media/tools/hindi-script.mjs media/fixtures/script-<name>.json --packaging-only
+//     keeps the existing Hindi script word for word (the presenter may already be recording from it) and adds only
+//     the Hindi YouTube packaging (title options, thumbnail text, Short titles).
 // Reads DEEPSEEK_API_KEY from the environment or supabase/functions/.env (never printed). Writes the Hindi script into
 // agent07_handoff.scripts.hindi of the same file, plus a hindi_edition audit trail. English and Hinglish are not touched.
 // A fixture that already has Hindi is refused (no silent replacement); a run that fails any check writes nothing.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {runHindiEdition, HINDI_POLICY_VERSION} from '../../supabase/functions/script-writer/hindi-policy.mjs';
+import {runHindiEdition, HINDI_POLICY_VERSION, mergeHindiPackaging} from '../../supabase/functions/script-writer/hindi-policy.mjs';
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..','..');
 const args=process.argv.slice(2),file=args.find(a=>!a.startsWith('--')),mi=args.indexOf('--model');
@@ -22,7 +25,9 @@ function apiKey(){
 
 const path=resolve(file),record=JSON.parse(readFileSync(path,'utf8')),h=record.agent07_handoff;
 if(record.script_status!=='READY_FOR_AGENT07'||!h?.scripts?.english)throw Error('A READY_FOR_AGENT07 script with an English master is required');
-if(h.scripts.hindi){console.error('This fixture already has a Hindi script; refusing to replace it.');process.exit(2);}
+const packagingOnly=args.includes('--packaging-only');
+if(packagingOnly){if(!h.scripts.hindi){console.error('--packaging-only needs an existing Hindi script');process.exit(2);}if(h.packaging?.hindi){console.error('This fixture already has Hindi packaging; refusing to replace it.');process.exit(2);}}
+else if(h.scripts.hindi){console.error('This fixture already has a Hindi script; refusing to replace it (use --packaging-only to add only the packaging).');process.exit(2);}
 const key=apiKey(),usage={},started=Date.now();let calls=0;
 async function call(system,input){
  for(let attempt=0;attempt<3;attempt++){
@@ -37,7 +42,7 @@ async function call(system,input){
  }
 }
 console.log('Translating',record.topic,'with',model,'...');
-const r=await runHindiEdition({english:h.scripts.english,facts:h.scripts.english.approved_evidence||[],call});
+const r=await runHindiEdition({english:h.scripts.english,packaging:h.packaging||null,keepScript:packagingOnly?h.scripts.hindi:null,facts:h.scripts.english.approved_evidence||[],call});
 const trail={policy_version:HINDI_POLICY_VERSION,generated_by:'media/tools/hindi-script.mjs',base_script_dossier_id:record.script_dossier_id,status:r.status,quality:r.quality,audit:r.audit,repairs:r.repairs,problems:r.problems,model,usage,calls,elapsed_ms:Date.now()-started,created_at:new Date().toISOString()};
 console.log('status',r.status,'| items',r.quality.items,'| passed',r.quality.passed??0,'| repairs',r.repairs.length,'| calls',calls,'| tokens',usage.total_tokens||0,'|',Math.round(trail.elapsed_ms/1000)+'s');
 if(r.status!=='READY'){
@@ -45,6 +50,8 @@ if(r.status!=='READY'){
  console.error('Hindi edition did not pass every check; the fixture is unchanged. Details:',path.replace(/\.json$/,'.hindi-failed.json'));
  process.exit(1);
 }
-h.scripts.hindi=r.script;record.hindi_edition=trail;
+if(r.packaging)console.log('packaging kept',r.quality.packaging_kept+'/'+r.quality.packaging_items,r.packaging.dropped.length?'| dropped: '+r.packaging.dropped.map(d=>d.path).join(', '):'');
+if(packagingOnly){if(!r.packaging){console.error('No packaging to add');process.exit(1);}h.packaging=mergeHindiPackaging(h.packaging,r.packaging);record.hindi_packaging=trail;}
+else{h.scripts.hindi=r.script;if(r.packaging)h.packaging=mergeHindiPackaging(h.packaging,r.packaging);record.hindi_edition=trail;}
 writeFileSync(path,JSON.stringify(record,null,1)+'\n');
-console.log('wrote Hindi script into',path);
+console.log(packagingOnly?'wrote Hindi packaging into':'wrote Hindi script into',path);
