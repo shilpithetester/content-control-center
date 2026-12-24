@@ -136,3 +136,86 @@
  .hybridMobileStatus{font-size:12px;font-weight:500;color:#667085}
  .hybridSelectedAgent{padding:11px}
 }
+
+/* Dashboard + Pipeline Board (2026-12-25): one "New topic" entry point, real progress, filters. */
+.uxPage{display:grid;gap:16px;min-width:0}
+.uxPageHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.uxPageHead h2{margin:0 0 4px;font-size:22px}
+.uxMuted{color:var(--muted);font-size:13px;margin:0}
+.uxNewBtn{white-space:nowrap;padding:11px 16px}
+.uxStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.uxStat{text-align:left;display:grid;gap:2px;cursor:pointer;border:1px solid var(--line);transition:border-color .15s,box-shadow .15s}
+.uxStat:hover,.uxStat:focus-visible{border-color:#b2c1f5;box-shadow:0 2px 8px rgba(49,87,213,.08)}
+.uxStatValue{font-size:30px;font-weight:800;line-height:1.1}
+.uxStatLabel{font-weight:700;font-size:14px}
+.uxStatHint{font-size:12px;color:var(--muted)}
+.uxStat.tone-amber .uxStatValue{color:var(--yellow)}
+.uxStat.tone-green .uxStatValue{color:var(--green)}
+.uxColumns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.uxSection{padding:0;overflow:hidden}
+.uxSectionHead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.uxSectionHead h3{margin:0;font-size:15px}
+.uxLink{background:none;border:0;color:var(--brand);font-weight:700;font-size:13px;padding:4px}
+.uxList{list-style:none;margin:0;padding:0}
+.uxList li+li{border-top:1px solid #f0f2f5}
+.uxList button{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:#fff;border:0;padding:12px 16px}
+.uxList button:hover,.uxList button:focus-visible{background:#f8faff}
+.uxListMain,.uxListMeta{display:grid;gap:3px;min-width:0}
+.uxId{font-weight:800;font-size:12px;color:#475467;white-space:nowrap}
+.uxTopic{font-weight:650;overflow-wrap:anywhere}
+.uxNext{font-size:12px;color:#475467}
+.uxErrText{font-size:11px;color:var(--red);overflow-wrap:anywhere}
+.uxWhen{font-size:12px;color:var(--muted);white-space:nowrap}
+.uxEmptySmall{padding:22px 16px;color:var(--muted);font-size:13px;text-align:center;display:grid;gap:8px;justify-items:center}
+.uxEmptyBig{text-align:center;padding:40px 20px;display:grid;gap:10px;justify-items:center}
+.uxEmptyBig h3{margin:0}
+.uxPill{display:inline-block;width:max-content;max-width:100%;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;background:#f2f4f7;color:#344054;white-space:nowrap}
+.tone-grey.uxPill{background:#f2f4f7;color:#475467}
+.tone-blue.uxPill{background:#eff8ff;color:var(--blue)}
+.tone-teal.uxPill{background:#f0fdf9;color:#107569}
+.tone-green.uxPill{background:#ecfdf3;color:var(--green)}
+.tone-amber.uxPill{background:#fffaeb;color:var(--yellow)}
+.tone-red.uxPill{background:#fef3f2;color:var(--red)}
+.uxToolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px}
+.uxSearch{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid #d0d5dd;border-radius:9px}
+.uxChips{display:flex;flex-wrap:wrap;gap:6px}
+.uxChip{border:1px solid #d0d5dd;background:#fff;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:650;color:#344054}
+.uxChip b{margin-left:4px;color:var(--muted);font-weight:700}
+.uxChip.isOn{background:#eef2ff;border-color:#a4b8f8;color:#3538cd}
+.uxChip.isOn b{color:#3538cd}
+.uxSort{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:650;color:#475467}
+.uxSort select{padding:8px;border:1px solid #d0d5dd;border-radius:8px;background:#fff}
+.uxTableCard{padding:0;overflow:auto}
+.uxTable td{vertical-align:middle}
+.uxTable tbody tr:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.uxTopicCell{font-weight:650;min-width:220px}
+.uxTopicCell small{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px}
+.uxSteps{display:flex;gap:3px}
+.uxStep{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 3px;border-radius:6px;font-size:10px;font-weight:800;border:1px solid #e4e7ec;background:#f9fafb;color:#98a2b3}
+.uxStep.is-done{background:#ecfdf3;border-color:#abefc6;color:var(--green)}
+.uxStep.is-attention{background:#fffaeb;border-color:#fedf89;color:var(--yellow)}
+.uxLegend{font-size:12px;color:var(--muted);margin:0;line-height:2}
+.uxLegend .uxStep{margin:0 2px 0 8px}
+.uxModalBack{position:fixed;inset:0;background:rgba(16,24,40,.45);display:grid;place-items:start center;padding:10vh 16px 16px;z-index:50;overflow:auto}
+.uxModal{width:min(520px,100%);background:#fff;border-radius:14px;padding:22px;box-shadow:0 20px 40px rgba(16,24,40,.2)}
+.uxModal h3{margin:0 0 4px}
+.uxOptional{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+.uxMore{margin:4px 0 0}
+.uxMore summary{cursor:pointer;font-size:13px;font-weight:650;color:#475467}
+.uxMore small{display:block;margin-top:6px;font-weight:500}
+.uxError{margin-top:10px;padding:9px 11px;border-radius:8px;background:#fef3f2;color:var(--red);font-size:13px}
+.uxModalActions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.uxModalActions button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:1050px){.uxStats{grid-template-columns:repeat(2,minmax(0,1fr))}.uxColumns{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .uxPageHead{flex-direction:column}.uxNewBtn{width:100%}
+ .uxList button{grid-template-columns:1fr;gap:6px}
+ .uxTable thead{display:none}
+ .uxTable,.uxTable tbody,.uxTable tr,.uxTable td{display:block;width:100%}
+ .uxTable tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+ .uxTable td{border:0;padding:3px 0;min-width:0}
+ .uxTable td.uxId{font-size:12px}
+ .uxTopicCell{min-width:0}
+ .uxSort{width:100%}.uxSort select{flex:1}
+}
+.statusWarn{background:#fffaeb;color:var(--yellow)}
