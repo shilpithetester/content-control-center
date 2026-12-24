@@ -1,0 +1,510 @@
+{
+ "contract": "scene-plan",
+ "version": 1,
+ "plan_id": "d4ee0e66-a69c-419b-a3af-c7c0028d3cfe:hinglish:LONG_FORM_16x9",
+ "script_dossier_id": "d4ee0e66-a69c-419b-a3af-c7c0028d3cfe",
+ "content_item_id": "0fb04b39-b895-47b9-a8ac-7b2b88a492f0",
+ "script_input_sha256": "8a79ce47c7e724fd5c69eac8242f1f28d4c1676635dd49d4401ddf295298c30b",
+ "topic": "Reducing salt intake to control high blood pressure",
+ "language": "hinglish",
+ "format": "LONG_FORM_16x9",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "title": "Namak aur High Blood Pressure: Research ne kya dekha hai?",
+ "scenes": [
+  {
+   "scene_id": "opening",
+   "kind": "OPENING",
+   "heading": "Namak aur High Blood Pressure: Research ne kya dekha hai?",
+   "narration": [
+    {
+     "line_id": "opening.0",
+     "text": "Sab kehte hain namak par dhyan do, lekin namak aur blood pressure ke baare mein research ne asal mein kya dekha hai? Chaliye ise saaf-saaf samajhte hain, bina kisi shortcut ke.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Namak aur High Blood Pressure: Research ne kya dekha hai?",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "visual_cue": "Title card with the video title.",
+   "voice_direction": "Warm, clear and unhurried.",
+   "source_ids": [],
+   "order": 0,
+   "estimated_duration_ms": 14308
+  },
+  {
+   "scene_id": "S1",
+   "kind": "SECTION",
+   "heading": "Namak aur BP: Research ka basic sawal",
+   "narration": [
+    {
+     "line_id": "S1.0",
+     "text": "Basic sawal simple hai: sodium intake blood pressure ko kitna prabhavit karta hai, aur kis level tak ise study kiya gaya hai?",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.1",
+     "text": "Nordic Nutrition Recommendations ke liye taiyar kiye gaye ek systematic review mein sodium intake aur blood pressure ke beech progressive, linear dose-response relationship bataya gaya hai.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.2",
+     "text": "Yeh relationship sodium intake ke less than 0.8 g per day se shuru hoti batayi gayi hai.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.3",
+     "text": "Wahi review batata hai ki sodium kam karne se blood pressure linearly kam hota hai, sodium intake less than 2 g per day ke level tak.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S1.4",
+     "text": "Ek caveat: yeh dose thresholds sirf review ke abstract se aaye hain, isliye inhe jo report hua hai wahi samjhein, apna personal target nahi.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Sodium aur blood pressure: progressive, linear dose-response report hua",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Thresholds sirf review ke abstract ke mutabik",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "visual_cue": "Simple line graph icon with a downward arrow beside a blood pressure cuff icon; no food images.",
+   "voice_direction": "Calm, explanatory tone; dose-response line par thoda dheere bolein.",
+   "source_ids": [
+    "PMID:38327996"
+   ],
+   "order": 1,
+   "estimated_duration_ms": 53077
+  },
+  {
+   "scene_id": "S2",
+   "kind": "SECTION",
+   "heading": "Kitna sodium? Alag-alag jagah, alag-alag numbers",
+   "narration": [
+    {
+     "line_id": "S2.0",
+     "text": "Toh sodium ya namak kitna lena chahiye? Yahan sources alag-alag hain, aur samajhna madad karta hai ki aisa kyun hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "line_id": "S2.1",
+     "text": "India mein ICMR-NIN ek recommended sodium intake deta hai, jiske saath ek corresponding salt amount bhi hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "line_id": "S2.2",
+     "text": "U.S. mein NHLBI batata hai ki kam sodium intake se blood pressure zyada kam hota hai, zyada sodium ke mukable.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "line_id": "S2.3",
+     "text": "Ek 1999 ka Canadian guideline, jo historical guidance hai aur current guidance nahi, hypertension wale adults ke liye ek target sodium range aur uske corresponding salt range set karta tha.",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.4",
+     "text": "Us historical guideline mein yeh bhi kaha gaya tha ki salt intake interview se determine kiya jaye, aur uske abstract ke mutabik recommendations clinically tested nahi thi.",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.5",
+     "text": "ICMR-NIN Dietary Guidelines for Indians batate hain ki sodium intake ke liye current Indian aur WHO recommendation common salt ke around 5 g, lagbhag ek teaspoon, per day ke barabar hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S2.6",
+     "text": "Wahi guidelines note karte hain ki Indian population mein salt intake aam taur par requirement se zyada hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S2.7",
+     "text": "Alag-alag bodies, alag-alag regions aur alag-alag eras se hi aapne jo alag-alag numbers sune hain, unka zyada farq samajh aata hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Alag bodies, regions aur eras alag intake ranges dete hain",
+     "finding_ids": [
+      "A03_evidence_gaps_1"
+     ]
+    },
+    {
+     "text": "1999 ka Canadian guideline historical guidance hai, current guidance nahi",
+     "finding_ids": [
+      "A03_evidence_gaps_1",
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "text": "ICMR-NIN: Indian aur WHO sodium recommendation common salt ke around 5 g per day ke barabar",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    }
+   ],
+   "visual_cue": "Three simple map-pin icons side by side with a calendar icon; generic only.",
+   "voice_direction": "Neutral aur careful; 1999 guideline ko historical kehne se pehle pause lein.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_salt",
+    "GUIDE:nhlbi_dash_eating_plan",
+    "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+    "PMID:10333851"
+   ],
+   "order": 2,
+   "estimated_duration_ms": 84924
+  },
+  {
+   "scene_id": "S3",
+   "kind": "SECTION",
+   "heading": "DASH diet: group-level results kya dikhate hain",
+   "narration": [
+    {
+     "line_id": "S3.0",
+     "text": "Ab DASH diet dekhte hain, jo aksar in baaton mein aata hai.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.1",
+     "text": "30 randomized trials ka ek systematic review aur meta-analysis, jismein hypertension wale aur bina hypertension wale 5545 adults the, DASH diet ki tulna control diet se ki.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.2",
+     "text": "Ismein paya gaya ki DASH diet ne systolic blood pressure 3.2 mm Hg aur diastolic blood pressure 2.5 mm Hg kam kiya.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.3",
+     "text": "Hypertension status ne effect ko badla nahi, aur systolic reduction un trials mein zyada tha jahan sodium intake zyada tha, kam sodium ke mukable.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.4",
+     "text": "Yahan do caveats zaroori hain: abstract mein evidence quality moderate batayi gayi hai, aur yeh effect sizes group means hain, koi personal prediction nahi.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "DASH diet trials: group-level results",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Abstract mein evidence quality moderate batayi gayi",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Effect sizes group means hain, personal predictions nahi",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "visual_cue": "Bar chart icon with a small group-average label; no specific foods shown.",
+   "voice_direction": "Measured aur clear; group means shabdon par zor dein.",
+   "source_ids": [
+    "PMID:32330233"
+   ],
+   "order": 3,
+   "estimated_duration_ms": 50308
+  },
+  {
+   "scene_id": "S4",
+   "kind": "SECTION",
+   "heading": "Chhupa hua namak aur labels",
+   "narration": [
+    {
+     "line_id": "S4.0",
+     "text": "Agar sawal namak ka hai, toh namak ka dabba tasveer ka sirf ek hissa hai.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.1",
+     "text": "Ek review abstract batata hai ki sodium ka ek bada hissa processed aur ultra-processed foods mein chhupe namak se aata hai.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.2",
+     "text": "Isse un interventions ki asarkarita seemit ho jati hai jo sirf namak ke dabbe par kendrit hain.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.3",
+     "text": "Wahi review batata hai ki sabse asardar approach individual aur population measures ko jodta hai, jismein label reading, culinary strategies aur product reformulation shamil hain.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "line_id": "S4.4",
+     "text": "Yeh ek review abstract hai aur koi effect sizes nahi deta, isliye yeh kisi nape hue result ke bajaye direction ki taraf ishara karta hai.",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Sodium ka bada hissa processed aur ultra-processed foods ke chhupe namak se aata hai",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "text": "Label reading, culinary strategies aur product reformulation ko integrated approach ka hissa bataya gaya",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    },
+    {
+     "text": "Review abstract; koi effect sizes nahi diye",
+     "finding_ids": [
+      "A03_combined_approach_3"
+     ]
+    }
+   ],
+   "visual_cue": "Generic food packet icon with a magnifying glass over a label area; no brand or product.",
+   "voice_direction": "Curious, practical tone; halka aur saaf rakhein.",
+   "source_ids": [
+    "PMID:42377342"
+   ],
+   "order": 4,
+   "estimated_duration_ms": 47539
+  },
+  {
+   "scene_id": "S5",
+   "kind": "SECTION",
+   "heading": "Safety aur clinician se baat",
+   "narration": [
+    {
+     "line_id": "S5.0",
+     "text": "Wrap up karne se pehle, ek safety point jo clinician review ko kendra mein rakhta hai.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.1",
+     "text": "ICMR-NIN Dietary Guidelines for Indians recommend karte hain ki heart disease, high blood pressure, diabetes, asthma, osteoporosis aur obesity jaise illnesses ya chronic diseases wale log exercise program shuru karne se pehle physician se consult karein.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.2",
+     "text": "Wahi guidance recommend karti hai ki 40 se zyada umar ke men aur women vigorous physical activity program shuru karne se pehle doctor se consult karein.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S5.3",
+     "text": "Wahi guidelines yoga ko flexibility, breathing aur relaxation exercises ke roop mein bhi describe karte hain.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "line_id": "S5.4",
+     "text": "Ek khula sawal: yoga-specific blood pressure trial data nahi diya gaya, isliye yahan yoga ko describe kiya gaya hai, blood pressure treatment ke roop mein pesh nahi kiya gaya.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Illness ya chronic disease ho toh exercise program shuru karne se pehle physician se consult karein",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "40 se zyada umar ke men aur women: vigorous physical activity program shuru karne se pehle doctor se consult karein",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Yoga ko flexibility, breathing aur relaxation exercises ke roop mein describe kiya gaya",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "text": "Yoga-specific blood pressure trial data nahi diya gaya",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    }
+   ],
+   "visual_cue": "Stethoscope icon and a walking figure icon; generic only.",
+   "voice_direction": "Warm lekin firm; physician se consult karne wali lines par dheere bolein.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_physical_activity"
+   ],
+   "order": 5,
+   "estimated_duration_ms": 56770
+  },
+  {
+   "scene_id": "closing",
+   "kind": "CLOSING",
+   "heading": "Closing",
+   "narration": [
+    {
+     "line_id": "closing.0",
+     "text": "Dekhne ke liye shukriya. Yeh video sirf research information share karta hai, isliye apni situation ke baare mein apne doctor se baat karein. Agar aapko high blood pressure hai, toh apne namak aur diet ke sawalon par apne clinician se baat karein. Agar isse madad mili, toh ise share karein aur apne sawal neeche chhodein.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [],
+   "visual_cue": "Closing card with the disclaimer and the sources shown on screen.",
+   "voice_direction": "Calm and reassuring.",
+   "source_ids": [],
+   "order": 6,
+   "estimated_duration_ms": 25385
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "PMID:10333851",
+   "title": "Lifestyle modifications to prevent and control hypertension. 5. Recommendations on dietary salt. Canadian Hypertension Society, Canadian Coalition for High Blood Pressure Prevention and Control, Laboratory Centre for Disease Control at Health Canada, Heart and Stroke Foundation of Canada.",
+   "publication_date": "1999 May 4",
+   "url": null
+  },
+  {
+   "source_id": "PMID:38327996",
+   "title": "Sodium - a systematic review for Nordic Nutrition Recommendations 2023.",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "PMID:32330233",
+   "title": "Dietary Approaches to Stop Hypertension (DASH) Diet and Blood Pressure Reduction in Adults with and without Hypertension: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "publication_date": "2020 Sep 1",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_physical_activity",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 10, Be physically active and exercise regularly",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:nhlbi_dash_eating_plan",
+   "title": "DASH Eating Plan",
+   "publication_date": "2026-02-25",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+   "title": "High Blood Pressure Treatment: healthy lifestyle changes",
+   "publication_date": "2024-04-30",
+   "url": null
+  },
+  {
+   "source_id": "PMID:42377342",
+   "title": "[Dietary sodium intake: evidence, controversies and practical recommendations].",
+   "publication_date": "2026 Jul 20",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_salt",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 11, Restrict salt intake",
+   "publication_date": "2024",
+   "url": null
+  }
+ ],
+ "mandatory_caveats": [
+  "Abstract does not specify a sodium intake number.",
+  "1999 guideline; abstract notes recommendations were not clinically tested.",
+  "Review abstract; dose thresholds as stated in abstract only.",
+  "Suggested level is the review's own evaluation, not a guideline mandate.",
+  "Evidence quality rated moderate in the abstract; effect sizes are group means.",
+  "Guidance excerpt; no yoga-specific BP trial data supplied.",
+  "Historical (1999) position; may not reflect current guidance.",
+  "Review abstract; whether findings extend to the Mediterranean diet is stated as unsettled.",
+  "Review abstract; no effect sizes given.",
+  "Official guidance excerpt, not a study; recommendation for India.",
+  "U.S. guidance; not Indian guidance.",
+  "Policy landscape only; no clinical outcomes."
+ ],
+ "prohibited_statements": [
+  "No prescribing, medication changes, dosing or guaranteed cures",
+  "No treatment replacement or unsupported combined-treatment efficacy",
+  "No widening study populations or causal claims from associations",
+  "Do not present old guidelines as confirmed current guidance"
+ ],
+ "disclaimer": "Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.",
+ "approval_scope": "RESEARCH_ONLY",
+ "clinical_approval": false,
+ "publishing_allowed": false,
+ "plan_sha256": "db8090337dddb6096f2fb058c7c594648f6cf486e5f152cd1a695dd70bac49f3"
+}

@@ -1,0 +1,2982 @@
+{
+ "script_dossier_id": "d9a2253d-7426-46f3-8477-780bec0f421e",
+ "content_item_id": "0fb04b39-b895-47b9-a8ac-7b2b88a492f0",
+ "topic": "Reducing salt intake to control high blood pressure",
+ "input_sha256": "8a79ce47c7e724fd5c69eac8242f1f28d4c1676635dd49d4401ddf295298c30b",
+ "script_status": "READY_FOR_AGENT07",
+ "created_at": "2026-11-29T21:07:17.07751+00:00",
+ "agent07_handoff": {
+  "mode": "VISUAL_DIRECTION_RESEARCH_INPUT",
+  "scripts": {
+   "english": {
+    "title": "Salt and high blood pressure: how much is too much?",
+    "closing": {
+     "path": "english.closing",
+     "text": "Thank you for watching. This video shares research information only, so please talk with your doctor about your own situation. If this helped, share it and leave your questions below.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    "opening": {
+     "path": "english.opening",
+     "text": "You have heard that salt raises BP, but did you know that in a large review of many studies, BP kept rising step by step even below 0.8 g of sodium a day? This video makes clear what that review found about sodium and BP, and what it does not tell you about your own body.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    "language": "english",
+    "sections": [
+     {
+      "lines": [
+       {
+        "path": "english.sections.S1.lines.0",
+        "text": "Have you ever wondered how far the link between salt and BP has actually been looked at?",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.1",
+        "text": "A large review of many studies for Nordic Nutrition Recommendations 2023 looked at sodium intake and BP.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.2",
+        "text": "It reports that the more sodium, the higher blood pressure went, step by step.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.3",
+        "text": "This pattern started from a sodium intake of less than 0.8 g a day.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.4",
+        "text": "It also reports that cutting sodium lowered BP step by step, down to less than 2 g a day.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.5",
+        "text": "These dose levels come from the study summary only.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.6",
+        "text": "So this tells you a pattern was seen in adults in that review, not a promise for your own BP.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "heading": "Namak aur BP: Research ka basic sawal",
+      "onscreen": [
+       {
+        "path": "english.sections.S1.onscreen.0",
+        "text": "The more sodium, the higher BP went, step by step",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.onscreen.1",
+        "text": "Pattern seen from less than 0.8 g sodium a day",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.onscreen.2",
+        "text": "Cutting sodium lowered BP down to less than 2 g a day",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "section_id": "S1",
+      "source_ids": [
+       "PMID:38327996"
+      ],
+      "visual_cue": "Simple line graph icon with a downward arrow and a blood pressure cuff icon; no food images.",
+      "voice_direction": "Calm and clear; slow down on the numbers.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C1"
+        ],
+        "statement": "A systematic review for Nordic Nutrition Recommendations 2023 reports a progressive linear dose-response relationship between sodium intake and blood pressure beginning from a sodium intake of less than 0.8 g/day, and that sodium reduction decreases blood pressure linearly down to a sodium intake level of less than 2 g/day.",
+        "finding_id": "A03_nutrition_1",
+        "source_ids": [
+         "PMID:38327996"
+        ],
+        "limitations": [
+         "Review abstract; dose thresholds as stated in abstract only."
+        ],
+        "populations": [
+         "Adults (Nordic/Baltic context per review)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S2.lines.0",
+        "text": "Which salt number have you heard before? People often hear very different ones.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.1",
+        "text": "ICMR-NIN Dietary Guidelines for Indians 2024 say the Indian and WHO recommendation is around 5 g of common salt a day, about 1 teaspoon.",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.2",
+        "text": "The same guidance says salt intake in the Indian population generally exceeds the requirement.",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.3",
+        "text": "NHLBI in the U.S. states that a lower sodium intake lowers BP further than a higher one.",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.4",
+        "text": "An older 1999 Canadian guideline set a target of 90-130 mmol of sodium a day, about 3-7 g of salt, for adults with high blood pressure.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.5",
+        "text": "That 1999 guideline is historical guidance, and its study summary notes the recommendations were not clinically tested.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.6",
+        "text": "These numbers come from different bodies, regions and eras, so they are not one single rule for you.",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       }
+      ],
+      "heading": "Kitna sodium? Alag-alag jagah, alag-alag numbers",
+      "onscreen": [
+       {
+        "path": "english.sections.S2.onscreen.0",
+        "text": "ICMR-NIN 2024: around 5 g salt a day (1 teaspoon)",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "english.sections.S2.onscreen.1",
+        "text": "NHLBI: lower sodium lowers BP further",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       },
+       {
+        "path": "english.sections.S2.onscreen.2",
+        "text": "1999 Canadian guideline: 3-7 g salt a day for adults with high BP (historical)",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       }
+      ],
+      "section_id": "S2",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt",
+       "GUIDE:nhlbi_dash_eating_plan",
+       "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+       "PMID:10333851"
+      ],
+      "visual_cue": "Three simple map-pin icons side by side with a calendar icon; generic only.",
+      "voice_direction": "Neutral and steady; stress the word historical.",
+      "approved_evidence": [
+       {
+        "domain": "evidence_gaps",
+        "claim_ids": [
+         "C8",
+         "C9",
+         "C5"
+        ],
+        "statement": "Sources differ on daily sodium and salt intake limits: ICMR-NIN (India) gives a recommended sodium intake with a corresponding salt amount; NHLBI (U.S.) states that a lower sodium intake lowers BP further than a higher one; the 1999 Canadian guideline sets a target sodium range with a corresponding salt range for hypertensive adults. These are different bodies, regions and eras.",
+        "finding_id": "A03_evidence_gaps_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_salt",
+         "GUIDE:nhlbi_dash_eating_plan",
+         "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+         "PMID:10333851"
+        ],
+        "limitations": [
+         "Official guidance excerpt, not a study; recommendation for India.",
+         "U.S. guidance; not Indian guidance.",
+         "1999 guideline; abstract notes recommendations were not clinically tested."
+        ],
+        "populations": [
+         "General population in India",
+         "U.S. adults / general adult population",
+         "Adults with hypertension (excluding pregnant women, per abstract)"
+        ]
+       },
+       {
+        "domain": "evidence_gaps",
+        "claim_ids": [
+         "C8"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) state that the current Indian as well as WHO recommendation for sodium intake corresponds to around 5 g (1 teaspoon) of common salt per day, and that salt intake in the Indian population generally exceeds the requirement.",
+        "finding_id": "A03_evidence_gaps_3",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_salt"
+        ],
+        "limitations": [
+         "Official guidance excerpt, not a study; recommendation for India."
+        ],
+        "populations": [
+         "General population in India"
+        ]
+       },
+       {
+        "domain": "conventional_care",
+        "claim_ids": [
+         "C5"
+        ],
+        "statement": "A 1999 Canadian guideline abstract states that for hypertensive patients, particularly those over age 44, dietary sodium should be moderately restricted to a target range of 90-130 mmol per day (corresponding to 3-7 g of salt per day), and that salt intake should be determined by interview.",
+        "finding_id": "A03_conventional_care_2",
+        "source_ids": [
+         "PMID:10333851"
+        ],
+        "limitations": [
+         "1999 guideline; abstract notes recommendations were not clinically tested."
+        ],
+        "populations": [
+         "Adults with hypertension (excluding pregnant women, per abstract)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S3.lines.0",
+        "text": "Have you heard that the DASH diet can help BP? Here is what the group results showed.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.1",
+        "text": "A large review of many studies pooled 30 trials with 5545 adults, some with high BP and some without.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.2",
+        "text": "Compared with a control diet, DASH lowered systolic BP by 3.2 mm Hg on average.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.3",
+        "text": "It lowered diastolic BP by 2.5 mm Hg on average.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.4",
+        "text": "Having high BP or not did not change the effect.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.5",
+        "text": "The systolic drop was bigger in trials with higher sodium intake than with lower sodium intake.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.6",
+        "text": "The study summary rated the evidence quality as moderate, and these are average results across groups, not a prediction for you.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "heading": "DASH diet: group-level results kya dikhate hain",
+      "onscreen": [
+       {
+        "path": "english.sections.S3.onscreen.0",
+        "text": "DASH vs control: systolic BP 3.2 mm Hg lower on average",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.onscreen.1",
+        "text": "Diastolic BP 2.5 mm Hg lower on average",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.onscreen.2",
+        "text": "Average results across groups, not a prediction for you",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "section_id": "S3",
+      "source_ids": [
+       "PMID:32330233"
+      ],
+      "visual_cue": "Bar chart icon with a small group average label; no specific foods shown.",
+      "voice_direction": "Measured and factual; pause before the caveat.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C3"
+        ],
+        "statement": "A systematic review and meta-analysis of 30 RCTs (n=5545) in hypertensive and nonhypertensive adults found that, compared with a control diet, the DASH diet reduced systolic BP by 3.2 mm Hg (95% CI -4.2, -2.3) and diastolic BP by 2.5 mm Hg (95% CI -3.5, -1.5); hypertension status did not modify the effect, and SBP reduction was greater in trials with higher sodium intake than with lower sodium intake.",
+        "finding_id": "A03_nutrition_3",
+        "source_ids": [
+         "PMID:32330233"
+        ],
+        "limitations": [
+         "Evidence quality rated moderate in the abstract; effect sizes are group means."
+        ],
+        "populations": [
+         "Adults with and without hypertension"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S4.lines.0",
+        "text": "Do you mostly think of the salt shaker at home? A lot of sodium comes from somewhere else.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.1",
+        "text": "A review summary states that a substantial share of sodium comes from hidden salt in processed and ultra-processed foods.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.2",
+        "text": "That limits how much steps focused only on the salt shaker can do.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.3",
+        "text": "The same review summary says the most effective approach brings together individual and population measures.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.4",
+        "text": "Those measures include label reading, cooking strategies and product reformulation.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.5",
+        "text": "This comes from a review summary with no effect sizes, so it tells you where sodium hides, not how much your BP will change.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       }
+      ],
+      "heading": "Chhupa hua namak aur labels",
+      "onscreen": [
+       {
+        "path": "english.sections.S4.onscreen.0",
+        "text": "A substantial share of sodium is hidden in processed foods",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "english.sections.S4.onscreen.1",
+        "text": "Label reading, cooking strategies, product reformulation",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "english.sections.S4.onscreen.2",
+        "text": "Review summary; no effect sizes given",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       }
+      ],
+      "section_id": "S4",
+      "source_ids": [
+       "PMID:42377342"
+      ],
+      "visual_cue": "Generic food packet icon with a magnifying glass over a label area; no brand or product.",
+      "voice_direction": "Curious and practical; keep it light.",
+      "approved_evidence": [
+       {
+        "domain": "combined_approach",
+        "claim_ids": [
+         "C11"
+        ],
+        "statement": "A review abstract states that a substantial proportion of sodium comes from 'hidden salt' in processed and ultra-processed foods, which limits the effectiveness of interventions focused exclusively on the salt shaker, and that the most effective approach integrates individual and population measures including label reading, culinary strategies and product reformulation.",
+        "finding_id": "A03_combined_approach_3",
+        "source_ids": [
+         "PMID:42377342"
+        ],
+        "limitations": [
+         "Review abstract; no effect sizes given."
+        ],
+        "populations": [
+         "General population"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S5.lines.0",
+        "text": "Thinking of starting exercise or yoga with high BP? One step comes first.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.1",
+        "text": "ICMR-NIN Dietary Guidelines for Indians 2024 say people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity should consult a physician before taking up an exercise program.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.2",
+        "text": "The same guidance says men and women over 40 should consult a doctor before starting a vigorous physical activity program.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.3",
+        "text": "It describes yoga as including flexibility, breathing and relaxation exercises.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.4",
+        "text": "This is a guidance excerpt, and no yoga-specific BP trial data was supplied.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.5",
+        "text": "So this does not tell you which exercise or yoga is right for you; it only shows that a doctor's check comes first.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       }
+      ],
+      "heading": "Safety aur clinician se baat",
+      "onscreen": [
+       {
+        "path": "english.sections.S5.onscreen.0",
+        "text": "Consult a physician before an exercise program if you have a chronic illness",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.onscreen.1",
+        "text": "Over 40: consult a doctor before vigorous activity",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.onscreen.2",
+        "text": "No yoga-specific BP trial data supplied",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       }
+      ],
+      "section_id": "S5",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "visual_cue": "Stethoscope icon and a walking figure icon; generic only.",
+      "voice_direction": "Warm and careful; slow on the doctor advice.",
+      "approved_evidence": [
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program; they describe yoga as including flexibility, breathing and relaxation exercises.",
+        "finding_id": "A03_yoga_movement_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Guidance excerpt; no yoga-specific BP trial data supplied."
+        ],
+        "populations": [
+         "Children, adolescents, adults and elderly people in India"
+        ]
+       },
+       {
+        "domain": "precautions",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program.",
+        "finding_id": "A03_precautions_2",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Guidance excerpt; no yoga-specific BP trial data supplied."
+        ],
+        "populations": [
+         "Children, adolescents, adults and elderly people in India"
+        ]
+       }
+      ]
+     }
+    ],
+    "word_count": 646,
+    "duration_note": "Estimate at 130 spoken words per minute; actual narration and edit may differ.",
+    "approved_evidence": [
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C1"
+      ],
+      "statement": "A systematic review for Nordic Nutrition Recommendations 2023 reports a progressive linear dose-response relationship between sodium intake and blood pressure beginning from a sodium intake of less than 0.8 g/day, and that sodium reduction decreases blood pressure linearly down to a sodium intake level of less than 2 g/day.",
+      "finding_id": "A03_nutrition_1",
+      "source_ids": [
+       "PMID:38327996"
+      ],
+      "limitations": [
+       "Review abstract; dose thresholds as stated in abstract only."
+      ],
+      "populations": [
+       "Adults (Nordic/Baltic context per review)"
+      ]
+     },
+     {
+      "domain": "evidence_gaps",
+      "claim_ids": [
+       "C8",
+       "C9",
+       "C5"
+      ],
+      "statement": "Sources differ on daily sodium and salt intake limits: ICMR-NIN (India) gives a recommended sodium intake with a corresponding salt amount; NHLBI (U.S.) states that a lower sodium intake lowers BP further than a higher one; the 1999 Canadian guideline sets a target sodium range with a corresponding salt range for hypertensive adults. These are different bodies, regions and eras.",
+      "finding_id": "A03_evidence_gaps_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt",
+       "GUIDE:nhlbi_dash_eating_plan",
+       "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+       "PMID:10333851"
+      ],
+      "limitations": [
+       "Official guidance excerpt, not a study; recommendation for India.",
+       "U.S. guidance; not Indian guidance.",
+       "1999 guideline; abstract notes recommendations were not clinically tested."
+      ],
+      "populations": [
+       "General population in India",
+       "U.S. adults / general adult population",
+       "Adults with hypertension (excluding pregnant women, per abstract)"
+      ]
+     },
+     {
+      "domain": "evidence_gaps",
+      "claim_ids": [
+       "C8"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) state that the current Indian as well as WHO recommendation for sodium intake corresponds to around 5 g (1 teaspoon) of common salt per day, and that salt intake in the Indian population generally exceeds the requirement.",
+      "finding_id": "A03_evidence_gaps_3",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt"
+      ],
+      "limitations": [
+       "Official guidance excerpt, not a study; recommendation for India."
+      ],
+      "populations": [
+       "General population in India"
+      ]
+     },
+     {
+      "domain": "conventional_care",
+      "claim_ids": [
+       "C5"
+      ],
+      "statement": "A 1999 Canadian guideline abstract states that for hypertensive patients, particularly those over age 44, dietary sodium should be moderately restricted to a target range of 90-130 mmol per day (corresponding to 3-7 g of salt per day), and that salt intake should be determined by interview.",
+      "finding_id": "A03_conventional_care_2",
+      "source_ids": [
+       "PMID:10333851"
+      ],
+      "limitations": [
+       "1999 guideline; abstract notes recommendations were not clinically tested."
+      ],
+      "populations": [
+       "Adults with hypertension (excluding pregnant women, per abstract)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C3"
+      ],
+      "statement": "A systematic review and meta-analysis of 30 RCTs (n=5545) in hypertensive and nonhypertensive adults found that, compared with a control diet, the DASH diet reduced systolic BP by 3.2 mm Hg (95% CI -4.2, -2.3) and diastolic BP by 2.5 mm Hg (95% CI -3.5, -1.5); hypertension status did not modify the effect, and SBP reduction was greater in trials with higher sodium intake than with lower sodium intake.",
+      "finding_id": "A03_nutrition_3",
+      "source_ids": [
+       "PMID:32330233"
+      ],
+      "limitations": [
+       "Evidence quality rated moderate in the abstract; effect sizes are group means."
+      ],
+      "populations": [
+       "Adults with and without hypertension"
+      ]
+     },
+     {
+      "domain": "combined_approach",
+      "claim_ids": [
+       "C11"
+      ],
+      "statement": "A review abstract states that a substantial proportion of sodium comes from 'hidden salt' in processed and ultra-processed foods, which limits the effectiveness of interventions focused exclusively on the salt shaker, and that the most effective approach integrates individual and population measures including label reading, culinary strategies and product reformulation.",
+      "finding_id": "A03_combined_approach_3",
+      "source_ids": [
+       "PMID:42377342"
+      ],
+      "limitations": [
+       "Review abstract; no effect sizes given."
+      ],
+      "populations": [
+       "General population"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program; they describe yoga as including flexibility, breathing and relaxation exercises.",
+      "finding_id": "A03_yoga_movement_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Guidance excerpt; no yoga-specific BP trial data supplied."
+      ],
+      "populations": [
+       "Children, adolescents, adults and elderly people in India"
+      ]
+     },
+     {
+      "domain": "precautions",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program.",
+      "finding_id": "A03_precautions_2",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Guidance excerpt; no yoga-specific BP trial data supplied."
+      ],
+      "populations": [
+       "Children, adolescents, adults and elderly people in India"
+      ]
+     }
+    ],
+    "estimated_duration_seconds": 299
+   },
+   "hinglish": {
+    "title": "Namak aur high BP: kitna namak zyada hai?",
+    "closing": {
+     "path": "hinglish.closing",
+     "text": "Dekhne ke liye shukriya. Yeh video sirf research information share karta hai, toh apni situation ke baare mein apne doctor se baat karein. Agar isse madad mili, toh share karein aur apne sawal neeche chhodein.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    "opening": {
+     "path": "hinglish.opening",
+     "text": "Aapne suna hai ki namak BP badhata hai, lekin kya aapko pata hai ki bahut saari studies ka ek bada review batata hai ki BP 0.8 g sodium se bhi kam par step by step badhta raha? Yeh video saaf karta hai ki us review ne sodium aur BP ke baare mein kya paaya, aur aapke apne body ke baare mein kya nahi bataya.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    "language": "hinglish",
+    "sections": [
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S1.lines.0",
+        "text": "Kya aapne kabhi socha ki namak aur BP ka link kitna aur kis level tak dekha gaya hai?",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.1",
+        "text": "Nordic Nutrition Recommendations 2023 ke liye bahut saari studies ka ek bada review sodium intake aur BP ko dekhta hai.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.2",
+        "text": "Woh batata hai ki jitna zyada sodium, utna zyada BP gaya, step by step.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.3",
+        "text": "Yeh pattern 0.8 g se kam sodium roz se shuru hua.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.4",
+        "text": "Woh yeh bhi batata hai ki sodium kam karne se BP step by step gira, 2 g se kam roz tak.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.5",
+        "text": "Yeh dose levels sirf study ki summary se hain.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.6",
+        "text": "Toh yeh aapko batata hai ki us review mein adults mein ek pattern dikha, aapke apne BP ke liye koi promise nahi.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "heading": "Namak aur BP: Research ka basic sawal",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S1.onscreen.0",
+        "text": "Jitna zyada sodium, utna zyada BP gaya, step by step",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.onscreen.1",
+        "text": "Pattern 0.8 g se kam sodium roz se dikha",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.onscreen.2",
+        "text": "Sodium kam karne se BP 2 g se kam roz tak gira",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "section_id": "S1",
+      "source_ids": [
+       "PMID:38327996"
+      ],
+      "visual_cue": "Simple line graph icon with a downward arrow and a blood pressure cuff icon; no food images.",
+      "voice_direction": "Calm and clear; slow down on the numbers.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C1"
+        ],
+        "statement": "A systematic review for Nordic Nutrition Recommendations 2023 reports a progressive linear dose-response relationship between sodium intake and blood pressure beginning from a sodium intake of less than 0.8 g/day, and that sodium reduction decreases blood pressure linearly down to a sodium intake level of less than 2 g/day.",
+        "finding_id": "A03_nutrition_1",
+        "source_ids": [
+         "PMID:38327996"
+        ],
+        "limitations": [
+         "Review abstract; dose thresholds as stated in abstract only."
+        ],
+        "populations": [
+         "Adults (Nordic/Baltic context per review)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S2.lines.0",
+        "text": "Aapne kaunsa namak ka number suna hai? Log aksar bahut alag numbers sunte hain.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.1",
+        "text": "ICMR-NIN Dietary Guidelines for Indians 2024 kehte hain ki Indian aur WHO recommendation roz lagbhag 5 g common namak hai, kareeb 1 teaspoon.",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.2",
+        "text": "Yahi guidance kehti hai ki Indian population mein namak ka intake aam taur par zaroorat se zyada hai.",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.3",
+        "text": "U.S. mein NHLBI kehta hai ki kam sodium intake BP ko zyada sodium se zyada neeche laata hai.",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.4",
+        "text": "Ek purani 1999 Canadian guideline ne high BP wale adults ke liye roz 90-130 mmol sodium, kareeb 3-7 g namak, ka target rakha tha.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.5",
+        "text": "Woh 1999 guideline historical guidance hai, aur uski study ki summary kehti hai ki recommendations clinically test nahi ki gayi thi.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.6",
+        "text": "Yeh numbers alag bodies, regions aur eras se hain, toh yeh aapke liye ek hi rule nahi hain.",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       }
+      ],
+      "heading": "Kitna sodium? Alag-alag jagah, alag-alag numbers",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S2.onscreen.0",
+        "text": "ICMR-NIN 2024: roz lagbhag 5 g namak (1 teaspoon)",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.onscreen.1",
+        "text": "NHLBI: kam sodium BP ko zyada neeche laata hai",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.onscreen.2",
+        "text": "1999 Canadian guideline: high BP wale adults ke liye roz 3-7 g namak (historical)",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       }
+      ],
+      "section_id": "S2",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt",
+       "GUIDE:nhlbi_dash_eating_plan",
+       "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+       "PMID:10333851"
+      ],
+      "visual_cue": "Three simple map-pin icons side by side with a calendar icon; generic only.",
+      "voice_direction": "Neutral and steady; stress the word historical.",
+      "approved_evidence": [
+       {
+        "domain": "evidence_gaps",
+        "claim_ids": [
+         "C8",
+         "C9",
+         "C5"
+        ],
+        "statement": "Sources differ on daily sodium and salt intake limits: ICMR-NIN (India) gives a recommended sodium intake with a corresponding salt amount; NHLBI (U.S.) states that a lower sodium intake lowers BP further than a higher one; the 1999 Canadian guideline sets a target sodium range with a corresponding salt range for hypertensive adults. These are different bodies, regions and eras.",
+        "finding_id": "A03_evidence_gaps_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_salt",
+         "GUIDE:nhlbi_dash_eating_plan",
+         "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+         "PMID:10333851"
+        ],
+        "limitations": [
+         "Official guidance excerpt, not a study; recommendation for India.",
+         "U.S. guidance; not Indian guidance.",
+         "1999 guideline; abstract notes recommendations were not clinically tested."
+        ],
+        "populations": [
+         "General population in India",
+         "U.S. adults / general adult population",
+         "Adults with hypertension (excluding pregnant women, per abstract)"
+        ]
+       },
+       {
+        "domain": "evidence_gaps",
+        "claim_ids": [
+         "C8"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) state that the current Indian as well as WHO recommendation for sodium intake corresponds to around 5 g (1 teaspoon) of common salt per day, and that salt intake in the Indian population generally exceeds the requirement.",
+        "finding_id": "A03_evidence_gaps_3",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_salt"
+        ],
+        "limitations": [
+         "Official guidance excerpt, not a study; recommendation for India."
+        ],
+        "populations": [
+         "General population in India"
+        ]
+       },
+       {
+        "domain": "conventional_care",
+        "claim_ids": [
+         "C5"
+        ],
+        "statement": "A 1999 Canadian guideline abstract states that for hypertensive patients, particularly those over age 44, dietary sodium should be moderately restricted to a target range of 90-130 mmol per day (corresponding to 3-7 g of salt per day), and that salt intake should be determined by interview.",
+        "finding_id": "A03_conventional_care_2",
+        "source_ids": [
+         "PMID:10333851"
+        ],
+        "limitations": [
+         "1999 guideline; abstract notes recommendations were not clinically tested."
+        ],
+        "populations": [
+         "Adults with hypertension (excluding pregnant women, per abstract)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S3.lines.0",
+        "text": "Kya aapne suna hai ki DASH diet BP mein madad kar sakti hai? Groups ke results ne yeh dikhaya.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.1",
+        "text": "Bahut saari studies ke ek bade review ne 30 trials jode, jinmein 5545 adults the, kuch high BP ke saath aur kuch bina.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.2",
+        "text": "Control diet ke muqable DASH ne systolic BP average 3.2 mm Hg kam kiya.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.3",
+        "text": "Isne diastolic BP average 2.5 mm Hg kam kiya.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.4",
+        "text": "High BP hona ya na hona is asar ko badla nahi.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.5",
+        "text": "Systolic BP ki kami un trials mein zyada thi jahan sodium intake zyada tha, kam sodium wale trials se.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.6",
+        "text": "Study ki summary ne evidence ki quality moderate batayi, aur yeh groups ka average hai, aapke liye koi prediction nahi.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "heading": "DASH diet: group-level results kya dikhate hain",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S3.onscreen.0",
+        "text": "DASH vs control: systolic BP average 3.2 mm Hg kam",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.onscreen.1",
+        "text": "Diastolic BP average 2.5 mm Hg kam",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.onscreen.2",
+        "text": "Groups ka average, aapke liye prediction nahi",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "section_id": "S3",
+      "source_ids": [
+       "PMID:32330233"
+      ],
+      "visual_cue": "Bar chart icon with a small group average label; no specific foods shown.",
+      "voice_direction": "Measured and factual; pause before the caveat.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C3"
+        ],
+        "statement": "A systematic review and meta-analysis of 30 RCTs (n=5545) in hypertensive and nonhypertensive adults found that, compared with a control diet, the DASH diet reduced systolic BP by 3.2 mm Hg (95% CI -4.2, -2.3) and diastolic BP by 2.5 mm Hg (95% CI -3.5, -1.5); hypertension status did not modify the effect, and SBP reduction was greater in trials with higher sodium intake than with lower sodium intake.",
+        "finding_id": "A03_nutrition_3",
+        "source_ids": [
+         "PMID:32330233"
+        ],
+        "limitations": [
+         "Evidence quality rated moderate in the abstract; effect sizes are group means."
+        ],
+        "populations": [
+         "Adults with and without hypertension"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S4.lines.0",
+        "text": "Kya aap ghar mein zyada namak ke dabbe ke baare mein sochte hain? Bahut sodium kahin aur se aata hai.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.1",
+        "text": "Ek review ki summary kehti hai ki sodium ka ek bada hissa processed aur ultra-processed foods ke chhupe namak se aata hai.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.2",
+        "text": "Isse un steps ki hadd kam ho jaati hai jo sirf namak ke dabbe par dhyan dete hain.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.3",
+        "text": "Yahi review ki summary kehti hai ki sabse asar wala approach individual aur population measures ko saath laata hai.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.4",
+        "text": "In measures mein label padhna, cooking strategies aur product reformulation shamil hain.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.5",
+        "text": "Yeh ek review ki summary se hai jismein koi effect size nahi, toh yeh batata hai sodium kahan chhupa hai, aapka BP kitna badlega yeh nahi.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       }
+      ],
+      "heading": "Chhupa hua namak aur labels",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S4.onscreen.0",
+        "text": "Sodium ka bada hissa processed foods mein chhupa hai",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.onscreen.1",
+        "text": "Label padhna, cooking strategies, product reformulation",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.onscreen.2",
+        "text": "Review ki summary; koi effect size nahi diya",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       }
+      ],
+      "section_id": "S4",
+      "source_ids": [
+       "PMID:42377342"
+      ],
+      "visual_cue": "Generic food packet icon with a magnifying glass over a label area; no brand or product.",
+      "voice_direction": "Curious and practical; keep it light.",
+      "approved_evidence": [
+       {
+        "domain": "combined_approach",
+        "claim_ids": [
+         "C11"
+        ],
+        "statement": "A review abstract states that a substantial proportion of sodium comes from 'hidden salt' in processed and ultra-processed foods, which limits the effectiveness of interventions focused exclusively on the salt shaker, and that the most effective approach integrates individual and population measures including label reading, culinary strategies and product reformulation.",
+        "finding_id": "A03_combined_approach_3",
+        "source_ids": [
+         "PMID:42377342"
+        ],
+        "limitations": [
+         "Review abstract; no effect sizes given."
+        ],
+        "populations": [
+         "General population"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S5.lines.0",
+        "text": "High BP ke saath exercise ya yoga shuru karne ki soch rahe hain? Pehle ek step aata hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.1",
+        "text": "ICMR-NIN Dietary Guidelines for Indians 2024 kehte hain ki heart disease, high blood pressure, diabetes, asthma, osteoporosis aur obesity jaise illnesses ya chronic diseases wale log exercise program shuru karne se pehle physician se salah lein.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.2",
+        "text": "Yahi guidance kehti hai ki 40 se zyada umar ke men aur women vigorous physical activity program shuru karne se pehle doctor se salah lein.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.3",
+        "text": "Yeh yoga ko flexibility, breathing aur relaxation exercises ke roop mein batati hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.4",
+        "text": "Yeh guidance ka ek hissa hai, aur yoga-specific BP trial data nahi diya gaya.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.5",
+        "text": "Toh yeh nahi batata ki aapke liye kaunsi exercise ya yoga sahi hai; yeh sirf dikhata hai ki doctor se check pehle aata hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       }
+      ],
+      "heading": "Safety aur clinician se baat",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S5.onscreen.0",
+        "text": "Chronic illness ho toh exercise program se pehle physician se salah lein",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.onscreen.1",
+        "text": "40 se zyada umar: vigorous activity se pehle doctor se salah lein",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.onscreen.2",
+        "text": "Yoga-specific BP trial data nahi diya gaya",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       }
+      ],
+      "section_id": "S5",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "visual_cue": "Stethoscope icon and a walking figure icon; generic only.",
+      "voice_direction": "Warm and careful; slow on the doctor advice.",
+      "approved_evidence": [
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program; they describe yoga as including flexibility, breathing and relaxation exercises.",
+        "finding_id": "A03_yoga_movement_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Guidance excerpt; no yoga-specific BP trial data supplied."
+        ],
+        "populations": [
+         "Children, adolescents, adults and elderly people in India"
+        ]
+       },
+       {
+        "domain": "precautions",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program.",
+        "finding_id": "A03_precautions_2",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Guidance excerpt; no yoga-specific BP trial data supplied."
+        ],
+        "populations": [
+         "Children, adolescents, adults and elderly people in India"
+        ]
+       }
+      ]
+     }
+    ],
+    "word_count": 712,
+    "duration_note": "Estimate at 130 spoken words per minute; actual narration and edit may differ.",
+    "approved_evidence": [
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C1"
+      ],
+      "statement": "A systematic review for Nordic Nutrition Recommendations 2023 reports a progressive linear dose-response relationship between sodium intake and blood pressure beginning from a sodium intake of less than 0.8 g/day, and that sodium reduction decreases blood pressure linearly down to a sodium intake level of less than 2 g/day.",
+      "finding_id": "A03_nutrition_1",
+      "source_ids": [
+       "PMID:38327996"
+      ],
+      "limitations": [
+       "Review abstract; dose thresholds as stated in abstract only."
+      ],
+      "populations": [
+       "Adults (Nordic/Baltic context per review)"
+      ]
+     },
+     {
+      "domain": "evidence_gaps",
+      "claim_ids": [
+       "C8",
+       "C9",
+       "C5"
+      ],
+      "statement": "Sources differ on daily sodium and salt intake limits: ICMR-NIN (India) gives a recommended sodium intake with a corresponding salt amount; NHLBI (U.S.) states that a lower sodium intake lowers BP further than a higher one; the 1999 Canadian guideline sets a target sodium range with a corresponding salt range for hypertensive adults. These are different bodies, regions and eras.",
+      "finding_id": "A03_evidence_gaps_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt",
+       "GUIDE:nhlbi_dash_eating_plan",
+       "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+       "PMID:10333851"
+      ],
+      "limitations": [
+       "Official guidance excerpt, not a study; recommendation for India.",
+       "U.S. guidance; not Indian guidance.",
+       "1999 guideline; abstract notes recommendations were not clinically tested."
+      ],
+      "populations": [
+       "General population in India",
+       "U.S. adults / general adult population",
+       "Adults with hypertension (excluding pregnant women, per abstract)"
+      ]
+     },
+     {
+      "domain": "evidence_gaps",
+      "claim_ids": [
+       "C8"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) state that the current Indian as well as WHO recommendation for sodium intake corresponds to around 5 g (1 teaspoon) of common salt per day, and that salt intake in the Indian population generally exceeds the requirement.",
+      "finding_id": "A03_evidence_gaps_3",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt"
+      ],
+      "limitations": [
+       "Official guidance excerpt, not a study; recommendation for India."
+      ],
+      "populations": [
+       "General population in India"
+      ]
+     },
+     {
+      "domain": "conventional_care",
+      "claim_ids": [
+       "C5"
+      ],
+      "statement": "A 1999 Canadian guideline abstract states that for hypertensive patients, particularly those over age 44, dietary sodium should be moderately restricted to a target range of 90-130 mmol per day (corresponding to 3-7 g of salt per day), and that salt intake should be determined by interview.",
+      "finding_id": "A03_conventional_care_2",
+      "source_ids": [
+       "PMID:10333851"
+      ],
+      "limitations": [
+       "1999 guideline; abstract notes recommendations were not clinically tested."
+      ],
+      "populations": [
+       "Adults with hypertension (excluding pregnant women, per abstract)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C3"
+      ],
+      "statement": "A systematic review and meta-analysis of 30 RCTs (n=5545) in hypertensive and nonhypertensive adults found that, compared with a control diet, the DASH diet reduced systolic BP by 3.2 mm Hg (95% CI -4.2, -2.3) and diastolic BP by 2.5 mm Hg (95% CI -3.5, -1.5); hypertension status did not modify the effect, and SBP reduction was greater in trials with higher sodium intake than with lower sodium intake.",
+      "finding_id": "A03_nutrition_3",
+      "source_ids": [
+       "PMID:32330233"
+      ],
+      "limitations": [
+       "Evidence quality rated moderate in the abstract; effect sizes are group means."
+      ],
+      "populations": [
+       "Adults with and without hypertension"
+      ]
+     },
+     {
+      "domain": "combined_approach",
+      "claim_ids": [
+       "C11"
+      ],
+      "statement": "A review abstract states that a substantial proportion of sodium comes from 'hidden salt' in processed and ultra-processed foods, which limits the effectiveness of interventions focused exclusively on the salt shaker, and that the most effective approach integrates individual and population measures including label reading, culinary strategies and product reformulation.",
+      "finding_id": "A03_combined_approach_3",
+      "source_ids": [
+       "PMID:42377342"
+      ],
+      "limitations": [
+       "Review abstract; no effect sizes given."
+      ],
+      "populations": [
+       "General population"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program; they describe yoga as including flexibility, breathing and relaxation exercises.",
+      "finding_id": "A03_yoga_movement_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Guidance excerpt; no yoga-specific BP trial data supplied."
+      ],
+      "populations": [
+       "Children, adolescents, adults and elderly people in India"
+      ]
+     },
+     {
+      "domain": "precautions",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program.",
+      "finding_id": "A03_precautions_2",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Guidance excerpt; no yoga-specific BP trial data supplied."
+      ],
+      "populations": [
+       "Children, adolescents, adults and elderly people in India"
+      ]
+     }
+    ],
+    "estimated_duration_seconds": 329
+   },
+   "hindi": {
+    "language": "hindi",
+    "script": "Devanagari with English terms in Roman letters",
+    "title": "नमक और high blood pressure: कितना ज़्यादा है?",
+    "title_latn": "Namak aur high blood pressure: kitna zyada hai?",
+    "opening": {
+     "text": "आपने सुना है कि नमक BP बढ़ाता है, लेकिन क्या आप जानते हैं कि कई studies के एक बड़े review में, BP 0.8 g sodium रोज़ से कम पर भी धीरे-धीरे बढ़ता रहा? यह video साफ़ करता है कि उस review ने sodium और BP के बारे में क्या पाया, और यह आपके अपने शरीर के बारे में आपको क्या नहीं बताता।",
+     "text_latn": "Aapne suna hai ki namak BP badhata hai, lekin kya aap jaante hain ki kai studies ke ek bade review mein, BP 0.8 g sodium roz se kam par bhi dheere-dheere badhta raha? Yah video saaf karta hai ki us review ne sodium aur BP ke baare mein kya paaya, aur yah aapke apne shareer ke baare mein aapko kya nahin batata.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    "sections": [
+     {
+      "section_id": "S1",
+      "heading": "नमक और BP: रिसर्च का बेसिक सवाल",
+      "heading_latn": "Namak aur BP: research ka basic sawal",
+      "lines": [
+       {
+        "text": "क्या आपने कभी सोचा है कि नमक और BP के बीच के रिश्ते को असल में कितना देखा गया है?",
+        "text_latn": "Kya aapne kabhi socha hai ki namak aur BP ke beech ke rishte ko asal mein kitna dekha gaya hai?",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "Nordic Nutrition Recommendations 2023 के लिए कई studies की एक बड़ी review ने sodium intake और BP को देखा।",
+        "text_latn": "Nordic Nutrition Recommendations 2023 ke liye kai studies ki ek badi review ne sodium intake aur BP ko dekha.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "इसमें बताया गया है कि sodium जितना ज़्यादा, blood pressure उतना ही ऊपर गया, step by step।",
+        "text_latn": "Ismein bataya gaya hai ki sodium jitna zyada, blood pressure utna hi upar gaya, step by step.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "यह pattern 0.8 g से कम sodium रोज़ लेने से शुरू हुआ।",
+        "text_latn": "Yeh pattern 0.8 g se kam sodium roz lene se shuru hua.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "इसमें यह भी बताया गया है कि sodium कम करने से BP step by step नीचे आया, 2 g रोज़ से कम तक।",
+        "text_latn": "Ismein yeh bhi bataya gaya hai ki sodium kam karne se BP step by step neeche aaya, 2 g roz se kam tak.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "ये dose levels सिर्फ़ study summary से हैं।",
+        "text_latn": "Ye dose levels sirf study summary se hain.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "तो यह आपको बताता है कि उस review में adults में एक pattern देखा गया, आपके अपने BP के लिए कोई वादा नहीं।",
+        "text_latn": "To yeh aapko batata hai ki us review mein adults mein ek pattern dekha gaya, aapke apne BP ke liye koi wada nahi.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "onscreen": [
+       {
+        "text": "sodium जितना ज़्यादा, BP उतना ही ऊपर गया, step by step",
+        "text_latn": "Sodium jitna zyada, BP utna hi upar gaya, step by step",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "0.8 g से कम sodium रोज़ से pattern देखा गया",
+        "text_latn": "0.8 g se kam sodium roz se pattern dekha gaya",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "text": "sodium कम करने से BP 2 g रोज़ से कम तक नीचे आया",
+        "text_latn": "Sodium kam karne se BP 2 g roz se kam tak neeche aaya",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "visual_cue": "Simple line graph icon with a downward arrow and a blood pressure cuff icon; no food images.",
+      "voice_direction": "Calm and clear; slow down on the numbers.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C1"
+        ],
+        "statement": "A systematic review for Nordic Nutrition Recommendations 2023 reports a progressive linear dose-response relationship between sodium intake and blood pressure beginning from a sodium intake of less than 0.8 g/day, and that sodium reduction decreases blood pressure linearly down to a sodium intake level of less than 2 g/day.",
+        "finding_id": "A03_nutrition_1",
+        "source_ids": [
+         "PMID:38327996"
+        ],
+        "limitations": [
+         "Review abstract; dose thresholds as stated in abstract only."
+        ],
+        "populations": [
+         "Adults (Nordic/Baltic context per review)"
+        ]
+       }
+      ],
+      "source_ids": [
+       "PMID:38327996"
+      ]
+     },
+     {
+      "section_id": "S2",
+      "heading": "कितना sodium? अलग-अलग जगह, अलग-अलग numbers",
+      "heading_latn": "Kitna sodium? Alag-alag jagah, alag-alag numbers",
+      "lines": [
+       {
+        "text": "आपने नमक का कौन सा number पहले सुना है? लोग अक्सर बहुत अलग-अलग numbers सुनते हैं।",
+        "text_latn": "Aapne namak ka kaun sa number pehle suna hai? Log aksar bahut alag-alag numbers sunte hain.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "text": "ICMR-NIN Dietary Guidelines for Indians 2024 कहती हैं कि भारतीय और WHO की recommendation रोज़ लगभग 5 g नमक है, यानी लगभग 1 teaspoon।",
+        "text_latn": "ICMR-NIN Dietary Guidelines for Indians 2024 kehti hain ki bharatiya aur WHO ki recommendation roz lagbhag 5 g namak hai, yani lagbhag 1 teaspoon.",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "text": "यही guidance कहती है कि भारतीय लोगों में नमक का intake आम तौर पर ज़रूरत से ज़्यादा है।",
+        "text_latn": "Yahi guidance kehti hai ki bharatiya logon mein namak ka intake aam taur par zaroorat se zyada hai.",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "text": "अमेरिका का NHLBI कहता है कि कम sodium intake ज़्यादा sodium intake से BP को और ज़्यादा कम करता है।",
+        "text_latn": "Amerika ka NHLBI kehta hai ki kam sodium intake zyada sodium intake se BP ko aur zyada kam karta hai.",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       },
+       {
+        "text": "1999 की एक पुरानी Canadian guideline ने high blood pressure वाले adults के लिए रोज़ 90-130 mmol sodium का target रखा था, यानी लगभग 3-7 g नमक।",
+        "text_latn": "1999 ki ek purani Canadian guideline ne high blood pressure wale adults ke liye roz 90-130 mmol sodium ka target rakha tha, yani lagbhag 3-7 g namak.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "text": "वह 1999 की guideline पुरानी guidance है, और उसके study summary में लिखा है कि recommendations को clinically test नहीं किया गया था।",
+        "text_latn": "Vah 1999 ki guideline purani guidance hai, aur uske study summary mein likha hai ki recommendations ko clinically test nahin kiya gaya tha.",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "text": "ये numbers अलग-अलग संस्थाओं, इलाकों और दौरों से आए हैं, इसलिए ये आपके लिए एक ही rule नहीं हैं।",
+        "text_latn": "Ye numbers alag-alag sansthaon, ilakon aur dauron se aaye hain, isliye ye aapke liye ek hi rule nahin hain.",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       }
+      ],
+      "onscreen": [
+       {
+        "text": "ICMR-NIN 2024: रोज़ लगभग 5 g नमक (1 teaspoon)",
+        "text_latn": "ICMR-NIN 2024: roz lagbhag 5 g namak (1 teaspoon)",
+        "finding_ids": [
+         "A03_evidence_gaps_3"
+        ]
+       },
+       {
+        "text": "NHLBI: कम sodium से BP और ज़्यादा कम होता है",
+        "text_latn": "NHLBI: kam sodium se BP aur zyada kam hota hai",
+        "finding_ids": [
+         "A03_evidence_gaps_1"
+        ]
+       },
+       {
+        "text": "1999 Canadian guideline: high BP वाले adults के लिए रोज़ 3-7 g नमक (पुरानी)",
+        "text_latn": "1999 Canadian guideline: high BP wale adults ke liye roz 3-7 g namak (purani)",
+        "finding_ids": [
+         "A03_evidence_gaps_1",
+         "A03_conventional_care_2"
+        ]
+       }
+      ],
+      "visual_cue": "Three simple map-pin icons side by side with a calendar icon; generic only.",
+      "voice_direction": "Neutral and steady; stress the word historical.",
+      "approved_evidence": [
+       {
+        "domain": "evidence_gaps",
+        "claim_ids": [
+         "C8",
+         "C9",
+         "C5"
+        ],
+        "statement": "Sources differ on daily sodium and salt intake limits: ICMR-NIN (India) gives a recommended sodium intake with a corresponding salt amount; NHLBI (U.S.) states that a lower sodium intake lowers BP further than a higher one; the 1999 Canadian guideline sets a target sodium range with a corresponding salt range for hypertensive adults. These are different bodies, regions and eras.",
+        "finding_id": "A03_evidence_gaps_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_salt",
+         "GUIDE:nhlbi_dash_eating_plan",
+         "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+         "PMID:10333851"
+        ],
+        "limitations": [
+         "Official guidance excerpt, not a study; recommendation for India.",
+         "U.S. guidance; not Indian guidance.",
+         "1999 guideline; abstract notes recommendations were not clinically tested."
+        ],
+        "populations": [
+         "General population in India",
+         "U.S. adults / general adult population",
+         "Adults with hypertension (excluding pregnant women, per abstract)"
+        ]
+       },
+       {
+        "domain": "evidence_gaps",
+        "claim_ids": [
+         "C8"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) state that the current Indian as well as WHO recommendation for sodium intake corresponds to around 5 g (1 teaspoon) of common salt per day, and that salt intake in the Indian population generally exceeds the requirement.",
+        "finding_id": "A03_evidence_gaps_3",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_salt"
+        ],
+        "limitations": [
+         "Official guidance excerpt, not a study; recommendation for India."
+        ],
+        "populations": [
+         "General population in India"
+        ]
+       },
+       {
+        "domain": "conventional_care",
+        "claim_ids": [
+         "C5"
+        ],
+        "statement": "A 1999 Canadian guideline abstract states that for hypertensive patients, particularly those over age 44, dietary sodium should be moderately restricted to a target range of 90-130 mmol per day (corresponding to 3-7 g of salt per day), and that salt intake should be determined by interview.",
+        "finding_id": "A03_conventional_care_2",
+        "source_ids": [
+         "PMID:10333851"
+        ],
+        "limitations": [
+         "1999 guideline; abstract notes recommendations were not clinically tested."
+        ],
+        "populations": [
+         "Adults with hypertension (excluding pregnant women, per abstract)"
+        ]
+       }
+      ],
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt",
+       "GUIDE:nhlbi_dash_eating_plan",
+       "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+       "PMID:10333851"
+      ]
+     },
+     {
+      "section_id": "S3",
+      "heading": "DASH diet: group-level results क्या दिखाते हैं",
+      "heading_latn": "DASH diet: group-level results kya dikhate hain",
+      "lines": [
+       {
+        "text": "क्या आपने सुना है कि DASH diet BP में मदद कर सकता है? यहाँ बताया गया है कि group results ने क्या दिखाया।",
+        "text_latn": "Kya aapne suna hai ki DASH diet BP mein madad kar sakta hai? Yahan bataya gaya hai ki group results ne kya dikhaya.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "कई studies के एक बड़े review ने 5545 adults के 30 trials को एक साथ जोड़ा, कुछ को high BP था और कुछ को नहीं।",
+        "text_latn": "Kai studies ke ek bade review ne 5545 adults ke 30 trials ko ek saath joda, kuch ko high BP tha aur kuch ko nahin.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "control diet की तुलना में, DASH ने systolic BP को औसतन 3.2 mm Hg कम किया।",
+        "text_latn": "Control diet ki tulna mein, DASH ne systolic BP ko ausatan 3.2 mm Hg kam kiya.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "इसने diastolic BP को औसतन 2.5 mm Hg कम किया।",
+        "text_latn": "Isne diastolic BP ko ausatan 2.5 mm Hg kam kiya.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "high BP होना या न होना इस असर को नहीं बदला।",
+        "text_latn": "High BP hona ya na hona is asar ko nahin badla.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "systolic की गिरावट उन trials में ज़्यादा थी जिनमें sodium intake ज़्यादा था, कम sodium intake वाले trials की तुलना में।",
+        "text_latn": "Systolic ki giravat un trials mein zyada thi jinmein sodium intake zyada tha, kam sodium intake wale trials ki tulna mein.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "study summary ने evidence की quality को moderate बताया, और ये groups के औसत results हैं, आपके लिए कोई prediction नहीं।",
+        "text_latn": "Study summary ne evidence ki quality ko moderate bataya, aur ye groups ke ausat results hain, aapke liye koi prediction nahin.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "onscreen": [
+       {
+        "text": "DASH vs control: systolic BP औसतन 3.2 mm Hg कम",
+        "text_latn": "DASH vs control: systolic BP ausatan 3.2 mm Hg kam",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "diastolic BP औसतन 2.5 mm Hg कम",
+        "text_latn": "Diastolic BP ausatan 2.5 mm Hg kam",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "text": "groups के औसत results, आपके लिए कोई prediction नहीं",
+        "text_latn": "Groups ke ausat results, aapke liye koi prediction nahin",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "visual_cue": "Bar chart icon with a small group average label; no specific foods shown.",
+      "voice_direction": "Measured and factual; pause before the caveat.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C3"
+        ],
+        "statement": "A systematic review and meta-analysis of 30 RCTs (n=5545) in hypertensive and nonhypertensive adults found that, compared with a control diet, the DASH diet reduced systolic BP by 3.2 mm Hg (95% CI -4.2, -2.3) and diastolic BP by 2.5 mm Hg (95% CI -3.5, -1.5); hypertension status did not modify the effect, and SBP reduction was greater in trials with higher sodium intake than with lower sodium intake.",
+        "finding_id": "A03_nutrition_3",
+        "source_ids": [
+         "PMID:32330233"
+        ],
+        "limitations": [
+         "Evidence quality rated moderate in the abstract; effect sizes are group means."
+        ],
+        "populations": [
+         "Adults with and without hypertension"
+        ]
+       }
+      ],
+      "source_ids": [
+       "PMID:32330233"
+      ]
+     },
+     {
+      "section_id": "S4",
+      "heading": "छुपा हुआ नमक और labels",
+      "heading_latn": "Chhupa hua namak aur labels",
+      "lines": [
+       {
+        "text": "क्या आप ज़्यादातर घर के नमक के डिब्बे के बारे में ही सोचते हैं? sodium की बहुत बड़ी मात्रा कहीं और से आती है।",
+        "text_latn": "Kya aap zyadatar ghar ke namak ke dibbe ke baare mein hi sochte hain? Sodium ki bahut badi matra kahin aur se aati hai.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "text": "एक review summary कहती है कि sodium का एक बड़ा हिस्सा processed और ultra-processed foods में छुपे नमक से आता है।",
+        "text_latn": "Ek review summary kehti hai ki sodium ka ek bada hissa processed aur ultra-processed foods mein chhupe namak se aata hai.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "text": "इससे यह कम हो जाता है कि सिर्फ़ नमक के डिब्बे पर ध्यान देने वाले कदम कितना कर सकते हैं।",
+        "text_latn": "Isse yeh kam ho jata hai ki sirf namak ke dibbe par dhyan dene wale kadam kitna kar sakte hain.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "text": "वही review summary कहती है कि सबसे असरदार तरीका हर व्यक्ति और पूरे समाज के कदमों को साथ लाता है।",
+        "text_latn": "Wahi review summary kehti hai ki sabse asardar tarika har vyakti aur poore samaj ke kadmon ko saath laata hai.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "text": "उन कदमों में label पढ़ना, खाना बनाने के तरीके और product की बनावट बदलना शामिल हैं।",
+        "text_latn": "Un kadmon mein label padhna, khana banane ke tarike aur product ki banawat badalna shamil hain.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "text": "यह एक review summary से आता है जिसमें कोई effect sizes नहीं दिए गए, इसलिए यह बताता है कि sodium कहाँ छुपता है, यह नहीं कि आपका BP कितना बदलेगा।",
+        "text_latn": "Yeh ek review summary se aata hai jismein koi effect sizes nahin diye gaye, isliye yeh batata hai ki sodium kahan chhupta hai, yeh nahin ki aapka BP kitna badlega.",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       }
+      ],
+      "onscreen": [
+       {
+        "text": "sodium का एक बड़ा हिस्सा processed foods में छुपा होता है",
+        "text_latn": "Sodium ka ek bada hissa processed foods mein chhupa hota hai",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "text": "label पढ़ना, खाना बनाने के तरीके, product की बनावट बदलना",
+        "text_latn": "Label padhna, khana banane ke tarike, product ki banawat badalna",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       },
+       {
+        "text": "review summary; कोई effect sizes नहीं दिए गए",
+        "text_latn": "Review summary; koi effect sizes nahin diye gaye",
+        "finding_ids": [
+         "A03_combined_approach_3"
+        ]
+       }
+      ],
+      "visual_cue": "Generic food packet icon with a magnifying glass over a label area; no brand or product.",
+      "voice_direction": "Curious and practical; keep it light.",
+      "approved_evidence": [
+       {
+        "domain": "combined_approach",
+        "claim_ids": [
+         "C11"
+        ],
+        "statement": "A review abstract states that a substantial proportion of sodium comes from 'hidden salt' in processed and ultra-processed foods, which limits the effectiveness of interventions focused exclusively on the salt shaker, and that the most effective approach integrates individual and population measures including label reading, culinary strategies and product reformulation.",
+        "finding_id": "A03_combined_approach_3",
+        "source_ids": [
+         "PMID:42377342"
+        ],
+        "limitations": [
+         "Review abstract; no effect sizes given."
+        ],
+        "populations": [
+         "General population"
+        ]
+       }
+      ],
+      "source_ids": [
+       "PMID:42377342"
+      ]
+     },
+     {
+      "section_id": "S5",
+      "heading": "Safety और doctor से बात",
+      "heading_latn": "Safety aur doctor se baat",
+      "lines": [
+       {
+        "text": "High BP के साथ exercise या yoga शुरू करने की सोच रहे हैं? पहले एक कदम आता है।",
+        "text_latn": "High BP ke saath exercise ya yoga shuru karne ki soch rahe hain? Pehle ek kadam aata hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "text": "ICMR-NIN Dietary Guidelines for Indians 2024 कहती हैं कि जिन लोगों को बीमारी या लंबी बीमारी है, जैसे दिल की बीमारी, high blood pressure, diabetes, asthma, osteoporosis और obesity, उन्हें exercise program शुरू करने से पहले doctor से सलाह लेनी चाहिए।",
+        "text_latn": "ICMR-NIN Dietary Guidelines for Indians 2024 kehti hain ki jin logon ko bimari ya lambi bimari hai, jaise dil ki bimari, high blood pressure, diabetes, asthma, osteoporosis aur obesity, unhe exercise program shuru karne se pehle doctor se salah leni chahiye.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "text": "यही guidance कहती है कि 40 से ज़्यादा उम्र के पुरुष और महिलाएँ ज़ोरदार physical activity program शुरू करने से पहले doctor से सलाह लें।",
+        "text_latn": "Yahi guidance kehti hai ki 40 se zyada umar ke purush aur mahilayen zordar physical activity program shuru karne se pehle doctor se salah len.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "text": "यह yoga को flexibility, breathing और relaxation exercises सहित बताती है।",
+        "text_latn": "Yeh yoga ko flexibility, breathing aur relaxation exercises sahit batati hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "text": "यह guidance का एक अंश है, और yoga से जुड़ा कोई BP trial data नहीं दिया गया है।",
+        "text_latn": "Yeh guidance ka ek ansh hai, aur yoga se juda koi BP trial data nahi diya gaya hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "text": "तो यह आपको नहीं बताता कि आपके लिए कौन सी exercise या yoga सही है; यह सिर्फ़ दिखाता है कि doctor की जाँच पहले आती है।",
+        "text_latn": "To yeh aapko nahi batata ki aapke liye kaun si exercise ya yoga sahi hai; yeh sirf dikhata hai ki doctor ki jaanch pehle aati hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       }
+      ],
+      "onscreen": [
+       {
+        "text": "अगर आपको लंबी बीमारी है तो exercise program से पहले doctor से सलाह लें",
+        "text_latn": "Agar aapko lambi bimari hai to exercise program se pehle doctor se salah len",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "text": "40 से ज़्यादा उम्र: ज़ोरदार activity से पहले doctor से सलाह लें",
+        "text_latn": "40 se zyada umar: zordar activity se pehle doctor se salah len",
+        "finding_ids": [
+         "A03_yoga_movement_1",
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "text": "yoga से जुड़ा कोई BP trial data नहीं दिया गया",
+        "text_latn": "Yoga se juda koi BP trial data nahi diya gaya",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       }
+      ],
+      "visual_cue": "Stethoscope icon and a walking figure icon; generic only.",
+      "voice_direction": "Warm and careful; slow on the doctor advice.",
+      "approved_evidence": [
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program; they describe yoga as including flexibility, breathing and relaxation exercises.",
+        "finding_id": "A03_yoga_movement_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Guidance excerpt; no yoga-specific BP trial data supplied."
+        ],
+        "populations": [
+         "Children, adolescents, adults and elderly people in India"
+        ]
+       },
+       {
+        "domain": "precautions",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program.",
+        "finding_id": "A03_precautions_2",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Guidance excerpt; no yoga-specific BP trial data supplied."
+        ],
+        "populations": [
+         "Children, adolescents, adults and elderly people in India"
+        ]
+       }
+      ],
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ]
+     }
+    ],
+    "closing": {
+     "text": "देखने के लिए धन्यवाद। यह video सिर्फ़ research की जानकारी देता है, इसलिए अपनी स्थिति के बारे में अपने doctor से बात करें। अगर इससे मदद मिली, तो इसे share करें और अपने सवाल नीचे छोड़ें।",
+     "text_latn": "Dekhne ke liye dhanyavaad. Yah video sirf research ki jaankari deta hai, isliye apni sthiti ke baare mein apne doctor se baat karen. Agar isse madad mili, to ise share karen aur apne sawaal neeche chhoden.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    "approved_evidence": [
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C1"
+      ],
+      "statement": "A systematic review for Nordic Nutrition Recommendations 2023 reports a progressive linear dose-response relationship between sodium intake and blood pressure beginning from a sodium intake of less than 0.8 g/day, and that sodium reduction decreases blood pressure linearly down to a sodium intake level of less than 2 g/day.",
+      "finding_id": "A03_nutrition_1",
+      "source_ids": [
+       "PMID:38327996"
+      ],
+      "limitations": [
+       "Review abstract; dose thresholds as stated in abstract only."
+      ],
+      "populations": [
+       "Adults (Nordic/Baltic context per review)"
+      ]
+     },
+     {
+      "domain": "evidence_gaps",
+      "claim_ids": [
+       "C8",
+       "C9",
+       "C5"
+      ],
+      "statement": "Sources differ on daily sodium and salt intake limits: ICMR-NIN (India) gives a recommended sodium intake with a corresponding salt amount; NHLBI (U.S.) states that a lower sodium intake lowers BP further than a higher one; the 1999 Canadian guideline sets a target sodium range with a corresponding salt range for hypertensive adults. These are different bodies, regions and eras.",
+      "finding_id": "A03_evidence_gaps_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt",
+       "GUIDE:nhlbi_dash_eating_plan",
+       "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+       "PMID:10333851"
+      ],
+      "limitations": [
+       "Official guidance excerpt, not a study; recommendation for India.",
+       "U.S. guidance; not Indian guidance.",
+       "1999 guideline; abstract notes recommendations were not clinically tested."
+      ],
+      "populations": [
+       "General population in India",
+       "U.S. adults / general adult population",
+       "Adults with hypertension (excluding pregnant women, per abstract)"
+      ]
+     },
+     {
+      "domain": "evidence_gaps",
+      "claim_ids": [
+       "C8"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) state that the current Indian as well as WHO recommendation for sodium intake corresponds to around 5 g (1 teaspoon) of common salt per day, and that salt intake in the Indian population generally exceeds the requirement.",
+      "finding_id": "A03_evidence_gaps_3",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_salt"
+      ],
+      "limitations": [
+       "Official guidance excerpt, not a study; recommendation for India."
+      ],
+      "populations": [
+       "General population in India"
+      ]
+     },
+     {
+      "domain": "conventional_care",
+      "claim_ids": [
+       "C5"
+      ],
+      "statement": "A 1999 Canadian guideline abstract states that for hypertensive patients, particularly those over age 44, dietary sodium should be moderately restricted to a target range of 90-130 mmol per day (corresponding to 3-7 g of salt per day), and that salt intake should be determined by interview.",
+      "finding_id": "A03_conventional_care_2",
+      "source_ids": [
+       "PMID:10333851"
+      ],
+      "limitations": [
+       "1999 guideline; abstract notes recommendations were not clinically tested."
+      ],
+      "populations": [
+       "Adults with hypertension (excluding pregnant women, per abstract)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C3"
+      ],
+      "statement": "A systematic review and meta-analysis of 30 RCTs (n=5545) in hypertensive and nonhypertensive adults found that, compared with a control diet, the DASH diet reduced systolic BP by 3.2 mm Hg (95% CI -4.2, -2.3) and diastolic BP by 2.5 mm Hg (95% CI -3.5, -1.5); hypertension status did not modify the effect, and SBP reduction was greater in trials with higher sodium intake than with lower sodium intake.",
+      "finding_id": "A03_nutrition_3",
+      "source_ids": [
+       "PMID:32330233"
+      ],
+      "limitations": [
+       "Evidence quality rated moderate in the abstract; effect sizes are group means."
+      ],
+      "populations": [
+       "Adults with and without hypertension"
+      ]
+     },
+     {
+      "domain": "combined_approach",
+      "claim_ids": [
+       "C11"
+      ],
+      "statement": "A review abstract states that a substantial proportion of sodium comes from 'hidden salt' in processed and ultra-processed foods, which limits the effectiveness of interventions focused exclusively on the salt shaker, and that the most effective approach integrates individual and population measures including label reading, culinary strategies and product reformulation.",
+      "finding_id": "A03_combined_approach_3",
+      "source_ids": [
+       "PMID:42377342"
+      ],
+      "limitations": [
+       "Review abstract; no effect sizes given."
+      ],
+      "populations": [
+       "General population"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program; they describe yoga as including flexibility, breathing and relaxation exercises.",
+      "finding_id": "A03_yoga_movement_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Guidance excerpt; no yoga-specific BP trial data supplied."
+      ],
+      "populations": [
+       "Children, adolescents, adults and elderly people in India"
+      ]
+     },
+     {
+      "domain": "precautions",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "ICMR-NIN Dietary Guidelines for Indians (2024) recommend that people with illnesses or chronic diseases such as heart disease, high blood pressure, diabetes, asthma, osteoporosis and obesity consult a physician before taking up an exercise program, and that men and women over 40 consult a doctor before starting a vigorous physical activity program.",
+      "finding_id": "A03_precautions_2",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Guidance excerpt; no yoga-specific BP trial data supplied."
+      ],
+      "populations": [
+       "Children, adolescents, adults and elderly people in India"
+      ]
+     }
+    ],
+    "word_count": 764,
+    "estimated_duration_seconds": 353,
+    "duration_note": "Estimate at 130 spoken words per minute; actual narration and edit may differ.",
+    "translated_from": "english"
+   }
+  },
+  "sources": [
+   {
+    "title": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: Executive Summary: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines.",
+    "source_id": "PMID:30879339",
+    "publication_date": "2019 Sep 10"
+   },
+   {
+    "title": "Lifestyle modifications to prevent and control hypertension. 5. Recommendations on dietary salt. Canadian Hypertension Society, Canadian Coalition for High Blood Pressure Prevention and Control, Laboratory Centre for Disease Control at Health Canada, Heart and Stroke Foundation of Canada.",
+    "source_id": "PMID:10333851",
+    "publication_date": "1999 May 4"
+   },
+   {
+    "title": "Sodium - a systematic review for Nordic Nutrition Recommendations 2023.",
+    "source_id": "PMID:38327996",
+    "publication_date": "2024"
+   },
+   {
+    "title": "Dietary Approaches to Stop Hypertension (DASH) Diet and Blood Pressure Reduction in Adults with and without Hypertension: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+    "source_id": "PMID:32330233",
+    "publication_date": "2020 Sep 1"
+   },
+   {
+    "title": "Overview of salt restriction in the Dietary Approaches to Stop Hypertension (DASH) and the Mediterranean diet for blood pressure reduction.",
+    "source_id": "PMID:35092228",
+    "publication_date": "2022 Jan 19"
+   },
+   {
+    "title": "Dietary Guidelines for Indians 2024: Guideline 10, Be physically active and exercise regularly",
+    "source_id": "GUIDE:icmr_nin_dgi_2024_physical_activity",
+    "publication_date": "2024"
+   },
+   {
+    "title": "DASH Eating Plan",
+    "source_id": "GUIDE:nhlbi_dash_eating_plan",
+    "publication_date": "2026-02-25"
+   },
+   {
+    "title": "High Blood Pressure Treatment: healthy lifestyle changes",
+    "source_id": "GUIDE:nhlbi_high_blood_pressure_lifestyle",
+    "publication_date": "2024-04-30"
+   },
+   {
+    "title": "[Dietary sodium intake: evidence, controversies and practical recommendations].",
+    "source_id": "PMID:42377342",
+    "publication_date": "2026 Jul 20"
+   },
+   {
+    "title": "Dietary Guidelines for Indians 2024: Guideline 11, Restrict salt intake",
+    "source_id": "GUIDE:icmr_nin_dgi_2024_salt",
+    "publication_date": "2024"
+   },
+   {
+    "title": "Assessing the Policy Landscape for Salt Reduction in South-East Asian and Latin American Countries - An Initiative Towards Developing an Easily Accessible, Integrated, Searchable Online Repository.",
+    "source_id": "PMID:34381671",
+    "publication_date": "2021"
+   }
+  ],
+  "packaging": {
+   "note": "Automated research-only packaging; a person chooses the final title and thumbnail.",
+   "shorts": [
+    {
+     "to_line": 6,
+     "from_line": 0,
+     "section_id": "S1",
+     "english_title": {
+      "text": "Salt and BP: the step-by-step pattern",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
+     },
+     "english_words": 110,
+     "hinglish_title": {
+      "text": "Namak aur BP: step by step pattern",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
+     },
+     "hindi_title": {
+      "text": "नमक और BP: एक-एक कदम का पैटर्न",
+      "text_latn": "Namak aur BP: ek-ek kadam ka pattern",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
+     }
+    },
+    {
+     "to_line": 6,
+     "from_line": 0,
+     "section_id": "S3",
+     "english_title": {
+      "text": "DASH diet and BP: what 30 trials showed",
+      "finding_ids": [
+       "A03_nutrition_3"
+      ]
+     },
+     "english_words": 108,
+     "hinglish_title": {
+      "text": "DASH diet aur BP: 30 trials ne kya dikhaya",
+      "finding_ids": [
+       "A03_nutrition_3"
+      ]
+     },
+     "hindi_title": {
+      "text": "DASH diet और BP: 30 trials ने क्या दिखाया",
+      "text_latn": "DASH diet aur BP: 30 trials ne kya dikhaya",
+      "finding_ids": [
+       "A03_nutrition_3"
+      ]
+     }
+    },
+    {
+     "to_line": 5,
+     "from_line": 0,
+     "section_id": "S4",
+     "english_title": {
+      "text": "Where hidden salt comes from",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     },
+     "english_words": 99,
+     "hinglish_title": {
+      "text": "Chhupa namak kahan se aata hai",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     },
+     "hindi_title": {
+      "text": "छिपा नमक कहाँ से आता है",
+      "text_latn": "Chhipa namak kahan se aata hai",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     }
+    }
+   ],
+   "status": "READY",
+   "dropped": [
+    {
+     "path": "packaging.english.title_options.1",
+     "reason": "paired item failed: 'Numbers kya kehte hain' implies numeric results, but cited findings are a guidance excerpt and a cross-source limits comparison; no numeric effect is quoted, and the title invites numbers not supported by the cited evidence."
+    },
+    {
+     "path": "packaging.hinglish.title_options.1",
+     "reason": "audit: 'Numbers kya kehte hain' implies numeric results, but cited findings are a guidance excerpt and a cross-source limits comparison; no numeric effect is quoted, and the title invites numbers not supported by the cited evidence."
+    },
+    {
+     "path": "packaging.shorts.3",
+     "reason": "audit: 'High BP and exercise: the first step' implies exercise guidance for high BP, but cited findings only cover clinician-consultation precautions and yoga description; no exercise-BP evidence is cited. / Hinglish title likewise implies exercise as a first step for high BP without cited exercise-BP evidence; cited findings support only consultation precautions and yoga description."
+    }
+   ],
+   "english": {
+    "title_options": [
+     {
+      "text": "Salt and BP: what the big reviews actually found",
+      "finding_ids": [
+       "A03_nutrition_1",
+       "A03_nutrition_3"
+      ]
+     },
+     {
+      "text": "Hidden salt, DASH and BP: what reviews report",
+      "finding_ids": [
+       "A03_combined_approach_3",
+       "A03_nutrition_3"
+      ]
+     }
+    ],
+    "thumbnail_text": [
+     {
+      "text": "Salt and BP",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
+     },
+     {
+      "text": "How much salt?",
+      "finding_ids": [
+       "A03_evidence_gaps_3"
+      ]
+     },
+     {
+      "text": "Hidden salt",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     }
+    ]
+   },
+   "hinglish": {
+    "title_options": [
+     {
+      "text": "Namak aur BP: bade reviews ne asal mein kya paaya",
+      "finding_ids": [
+       "A03_nutrition_1",
+       "A03_nutrition_3"
+      ]
+     },
+     {
+      "text": "Chhupa namak, DASH aur BP: reviews kya batate hain",
+      "finding_ids": [
+       "A03_combined_approach_3",
+       "A03_nutrition_3"
+      ]
+     }
+    ],
+    "thumbnail_text": [
+     {
+      "text": "Namak aur BP",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
+     },
+     {
+      "text": "Kitna namak?",
+      "finding_ids": [
+       "A03_evidence_gaps_3"
+      ]
+     },
+     {
+      "text": "Chhupa namak",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     }
+    ]
+   },
+   "hindi": {
+    "title_options": [
+     {
+      "text": "नमक और BP: बड़े review में असल में क्या मिला",
+      "text_latn": "Namak aur BP: bade review mein asal mein kya mila",
+      "finding_ids": [
+       "A03_nutrition_1",
+       "A03_nutrition_3"
+      ]
+     },
+     {
+      "text": "छिपा नमक, DASH और BP: review क्या बताते हैं",
+      "text_latn": "Chhipa namak, DASH aur BP: review kya batate hain",
+      "finding_ids": [
+       "A03_combined_approach_3",
+       "A03_nutrition_3"
+      ]
+     }
+    ],
+    "thumbnail_text": [
+     {
+      "text": "नमक और BP",
+      "text_latn": "Namak aur BP",
+      "finding_ids": [
+       "A03_nutrition_1"
+      ]
+     },
+     {
+      "text": "कितना नमक?",
+      "text_latn": "Kitna namak?",
+      "finding_ids": [
+       "A03_evidence_gaps_3"
+      ]
+     },
+     {
+      "text": "छिपा नमक",
+      "text_latn": "Chhipa namak",
+      "finding_ids": [
+       "A03_combined_approach_3"
+      ]
+     }
+    ]
+   }
+  },
+  "clinical_approval": false,
+  "safety_boundaries": {
+   "audience": "Adults with diagnosed or suspected high blood pressure and their caregivers; excludes pregnancy, CKD, heart failure, hyponatremia history, diuretic use, and complex medication regimens without clinician review.",
+   "mandatory_caveats": [
+    "Abstract does not specify a sodium intake number.",
+    "1999 guideline; abstract notes recommendations were not clinically tested.",
+    "Review abstract; dose thresholds as stated in abstract only.",
+    "Suggested level is the review's own evaluation, not a guideline mandate.",
+    "Evidence quality rated moderate in the abstract; effect sizes are group means.",
+    "Guidance excerpt; no yoga-specific BP trial data supplied.",
+    "Historical (1999) position; may not reflect current guidance.",
+    "Review abstract; whether findings extend to the Mediterranean diet is stated as unsettled.",
+    "Review abstract; no effect sizes given.",
+    "Official guidance excerpt, not a study; recommendation for India.",
+    "U.S. guidance; not Indian guidance.",
+    "Policy landscape only; no clinical outcomes."
+   ],
+   "excluded_finding_ids": [
+    "A03_nutrition_4",
+    "A03_combined_approach_2"
+   ],
+   "prohibited_statements": [
+    "No prescribing, medication changes, dosing or guaranteed cures",
+    "No treatment replacement or unsupported combined-treatment efficacy",
+    "No widening study populations or causal claims from associations",
+    "Do not present old guidelines as confirmed current guidance"
+   ],
+   "unresolved_evidence_gaps": [
+    "No supplied source addresses how salt reduction interacts with diuretics, ACE inhibitors, ARBs or other antihypertensives.",
+    "No supplied source addresses hyponatremia risk specifically from dietary salt reduction.",
+    "No supplied source addresses salt-reduction safety in older adults, CKD or heart failure beyond general statements.",
+    "No supplied source reports evidence on food-label or home-cooking strategies for sustained sodium reduction with outcome data.",
+    "No supplied source addresses Hinglish-speaking or South Asian implementation/equity beyond a policy-landscape review.",
+    "No supplied source provides yoga-specific blood pressure trial evidence.",
+    "No supplied source reports behavior-change or health-literacy intervention trials for sodium adherence.",
+    "Sources differ on Daily sodium/salt intake limit: ICMR-NIN (India) recommends 2300 mg sodium/day (~5 g salt); NHLBI (U.S.) states 1,500 mg sodium daily lowers BP further than 2,300 mg; the 1999 Canadian guideline targets 90-130 mmol sodium/day (3-7 g salt) for hypertensive adults. These are different bodies, regions and eras. (GUIDE:icmr_nin_dgi_2024_salt, GUIDE:nhlbi_dash_eating_plan, PMID:10333851)",
+    "No suitable research source retained within the source budget for topic_4.",
+    "No suitable research source retained within the source budget for topic_5.",
+    "No suitable research source retained within the source budget for topic_6.",
+    "No supplied source addresses how salt reduction interacts with antihypertensive medicines in this population.",
+    "No supplied source reports outcome data on food-label or home-cooking strategies for sustained sodium reduction.",
+    "No supplied source provides yoga-specific blood pressure trial evidence.",
+    "No supplied source addresses sleep or lifestyle factors beyond diet and physical activity in relation to salt reduction and blood pressure.",
+    "No supplied source addresses naturopathic approaches to salt reduction or blood pressure.",
+    "No supplied source addresses hyponatremia risk specifically from dietary salt reduction.",
+    "No supplied source addresses salt-reduction safety in older adults, CKD or heart failure beyond general statements.",
+    "No supplied source reports behavior-change or health-literacy intervention trials for sodium adherence.",
+    "No supplied source addresses Hinglish-speaking or South Asian implementation and equity beyond a policy-landscape review.",
+    "No supplied source addresses how salt reduction interacts with diuretics, ACE inhibitors, ARBs or other antihypertensives."
+   ]
+  },
+  "publishing_allowed": false
+ },
+ "hindi_edition": {
+  "policy_version": "agent06-hindi-v1",
+  "generated_by": "media/tools/hindi-script.mjs",
+  "base_script_dossier_id": "d9a2253d-7426-46f3-8477-780bec0f421e",
+  "status": "READY",
+  "quality": {
+   "items": 56,
+   "audited": 56,
+   "passed": 56,
+   "failed": 0
+  },
+  "audit": [
+   {
+    "path": "title",
+    "verdict": "PASS",
+    "reason": "Hindi matches English meaning, natural spoken Hindi with English terms in Roman, Hinglish is word-for-word Roman transliteration."
+   },
+   {
+    "path": "opening",
+    "verdict": "PASS",
+    "reason": "All facts, the 0.8 g/day figure, and the caveat about not telling about one's own body are preserved; Hinglish mirrors Hindi exactly."
+   },
+   {
+    "path": "sections.S1.heading",
+    "verdict": "PASS",
+    "reason": "Heading matches English; Hinglish is the same Hindi in Roman letters."
+   },
+   {
+    "path": "sections.S1.lines.0",
+    "verdict": "PASS",
+    "reason": "Question about how far the salt-BP link has been studied is faithfully rendered; Hinglish matches Hindi word for word."
+   },
+   {
+    "path": "sections.S1.lines.1",
+    "verdict": "PASS",
+    "reason": "Review source and scope stated accurately; Hinglish is exact Roman transliteration."
+   },
+   {
+    "path": "sections.S1.lines.2",
+    "verdict": "PASS",
+    "reason": "Dose-response direction and step-by-step wording preserved; Hinglish matches Hindi."
+   },
+   {
+    "path": "sections.S1.lines.3",
+    "verdict": "PASS",
+    "reason": "Threshold of less than 0.8 g sodium a day kept per day; Hinglish is exact."
+   },
+   {
+    "path": "sections.S1.lines.4",
+    "verdict": "PASS",
+    "reason": "Sodium reduction lowering BP down to less than 2 g a day preserved with per-day unit; Hinglish matches Hindi."
+   },
+   {
+    "path": "sections.S1.lines.5",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly, natural spoken Hindi with English terms in Roman; hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "sections.S1.lines.6",
+    "verdict": "PASS",
+    "reason": "Hindi conveys the same caveat (pattern in adults in that review, not a promise for own BP), no added claims; hinglish matches word for word."
+   },
+   {
+    "path": "sections.S1.onscreen.0",
+    "verdict": "PASS",
+    "reason": "Hindi states the same dose-response direction as the finding; hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "sections.S1.onscreen.1",
+    "verdict": "PASS",
+    "reason": "Hindi keeps the 'less than 0.8 g sodium a day' threshold and 'pattern seen' framing; hinglish matches."
+   },
+   {
+    "path": "sections.S1.onscreen.2",
+    "verdict": "PASS",
+    "reason": "Hindi keeps 'less than 2 g a day' and the lowering of BP with sodium reduction; hinglish matches."
+   },
+   {
+    "path": "sections.S2.heading",
+    "verdict": "PASS",
+    "reason": "Heading is identical in Hindi and hinglish, natural and consistent with the cited differing sources."
+   },
+   {
+    "path": "sections.S2.lines.0",
+    "verdict": "PASS",
+    "reason": "Hindi matches the English question and statement about differing numbers; hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "sections.S2.lines.1",
+    "verdict": "PASS",
+    "reason": "Hindi keeps 5 g, 1 teaspoon, per day, and both Indian and WHO recommendation; hinglish matches word for word."
+   },
+   {
+    "path": "sections.S2.lines.2",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly, natural spoken Hindi with English terms in Roman, hinglish is word-for-word transliteration."
+   },
+   {
+    "path": "sections.S2.lines.3",
+    "verdict": "PASS",
+    "reason": "Hindi conveys the same comparison (lower sodium lowers BP further than higher), natural and faithful; hinglish matches."
+   },
+   {
+    "path": "sections.S2.lines.4",
+    "verdict": "PASS",
+    "reason": "Numbers, units, per-day framing and population (adults with high BP) preserved; natural Hindi; hinglish matches."
+   },
+   {
+    "path": "sections.S2.lines.5",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly (historical guidance, study summary notes recommendations not clinically tested), no added claims or promises, natural spoken Hindi with English terms in Roman script, and Hinglish is a faithful word-for-word Roman transliteration."
+   },
+   {
+    "path": "sections.S2.lines.6",
+    "verdict": "PASS",
+    "reason": "Same facts and caveat, natural Hindi, hinglish matches."
+   },
+   {
+    "path": "sections.S2.onscreen.0",
+    "verdict": "PASS",
+    "reason": "Number, unit, per-day and teaspoon preserved; natural; hinglish matches."
+   },
+   {
+    "path": "sections.S2.onscreen.1",
+    "verdict": "PASS",
+    "reason": "Faithful to English and cited finding; natural; hinglish matches."
+   },
+   {
+    "path": "sections.S2.onscreen.2",
+    "verdict": "PASS",
+    "reason": "Range, per-day, population and historical caveat preserved; natural; hinglish matches."
+   },
+   {
+    "path": "sections.S3.heading",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly; hinglish is the same sentence in Roman letters; natural spoken Hindi with English terms in Roman."
+   },
+   {
+    "path": "sections.S3.lines.0",
+    "verdict": "PASS",
+    "reason": "Hindi conveys the same question and framing as English; hinglish is a faithful Roman transliteration; no added claims."
+   },
+   {
+    "path": "sections.S3.lines.1",
+    "verdict": "PASS",
+    "reason": "Numbers (30 trials, 5545 adults) and population (with and without high BP) match English; hinglish matches Hindi word for word."
+   },
+   {
+    "path": "sections.S3.lines.2",
+    "verdict": "PASS",
+    "reason": "3.2 mm Hg systolic reduction on average, compared with control diet, matches English; hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "sections.S3.lines.3",
+    "verdict": "PASS",
+    "reason": "2.5 mm Hg diastolic reduction on average matches English; hinglish faithful."
+   },
+   {
+    "path": "sections.S3.lines.4",
+    "verdict": "PASS",
+    "reason": "Statement that hypertension status did not change the effect matches English; hinglish faithful."
+   },
+   {
+    "path": "sections.S3.lines.5",
+    "verdict": "PASS",
+    "reason": "Higher vs lower sodium intake comparison matches English; hinglish faithful."
+   },
+   {
+    "path": "sections.S3.lines.6",
+    "verdict": "PASS",
+    "reason": "Moderate evidence quality and group-average caveat match English; no prediction or promise added; hinglish faithful."
+   },
+   {
+    "path": "sections.S3.onscreen.0",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly (DASH vs control, systolic BP 3.2 mm Hg lower on average); natural spoken Hindi with English terms in Roman; hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "sections.S3.onscreen.1",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly (diastolic BP 2.5 mm Hg lower on average); natural; hinglish is a faithful Roman transliteration."
+   },
+   {
+    "path": "sections.S3.onscreen.2",
+    "verdict": "PASS",
+    "reason": "Hindi conveys the same caveat (group averages, not a personal prediction); natural; hinglish matches word for word."
+   },
+   {
+    "path": "sections.S4.heading",
+    "verdict": "PASS",
+    "reason": "Hindi heading matches English meaning; natural; hinglish identical in Roman letters."
+   },
+   {
+    "path": "sections.S4.lines.0",
+    "verdict": "PASS",
+    "reason": "Hindi matches English (salt shaker at home vs sodium coming from elsewhere); natural; hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "sections.S4.lines.1",
+    "verdict": "PASS",
+    "reason": "Hindi matches English (review summary, substantial share of sodium from hidden salt in processed and ultra-processed foods); natural; hinglish faithful."
+   },
+   {
+    "path": "sections.S4.lines.2",
+    "verdict": "PASS",
+    "reason": "Hindi matches English (limits how much salt-shaker-only steps can do); natural; hinglish faithful."
+   },
+   {
+    "path": "sections.S4.lines.3",
+    "verdict": "PASS",
+    "reason": "Hindi matches English (most effective approach combines individual and population measures); natural; hinglish faithful."
+   },
+   {
+    "path": "sections.S4.lines.4",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly; natural spoken Hindi with English terms in Roman; Hinglish is word-for-word transliteration."
+   },
+   {
+    "path": "sections.S4.lines.5",
+    "verdict": "PASS",
+    "reason": "Hindi conveys the same caveat (no effect sizes, where sodium hides not BP change); Hinglish matches word for word."
+   },
+   {
+    "path": "sections.S4.onscreen.0",
+    "verdict": "PASS",
+    "reason": "Hindi states the same claim as English; Hinglish is exact transliteration."
+   },
+   {
+    "path": "sections.S4.onscreen.1",
+    "verdict": "PASS",
+    "reason": "Hindi lists the same three measures; Hinglish matches word for word."
+   },
+   {
+    "path": "sections.S4.onscreen.2",
+    "verdict": "PASS",
+    "reason": "Hindi preserves the caveat about no effect sizes; Hinglish is exact transliteration."
+   },
+   {
+    "path": "sections.S5.heading",
+    "verdict": "PASS",
+    "reason": "Hindi heading matches English meaning; Hinglish is word-for-word."
+   },
+   {
+    "path": "sections.S5.lines.0",
+    "verdict": "PASS",
+    "reason": "Hindi matches English question and lead-in; Hinglish is exact transliteration."
+   },
+   {
+    "path": "sections.S5.lines.1",
+    "verdict": "PASS",
+    "reason": "Hindi lists the same conditions and the same consult-before-exercise advice; Hinglish matches word for word."
+   },
+   {
+    "path": "sections.S5.lines.2",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly (over 40, men and women, vigorous physical activity program, consult doctor first); natural spoken Hindi with English terms in Roman; Hinglish is word-for-word Roman transliteration."
+   },
+   {
+    "path": "sections.S5.lines.3",
+    "verdict": "PASS",
+    "reason": "Hindi faithfully renders the three yoga components; natural and Hinglish matches word for word."
+   },
+   {
+    "path": "sections.S5.lines.4",
+    "verdict": "PASS",
+    "reason": "Hindi keeps the caveat that this is a guidance excerpt and no yoga-specific BP trial data was supplied; Hinglish is exact transliteration."
+   },
+   {
+    "path": "sections.S5.lines.5",
+    "verdict": "PASS",
+    "reason": "Hindi preserves the 'does not tell you which exercise/yoga is right' and 'doctor's check comes first' points; natural and Hinglish matches."
+   },
+   {
+    "path": "sections.S5.onscreen.0",
+    "verdict": "PASS",
+    "reason": "Hindi conveys chronic illness and consulting a doctor before an exercise program; Hinglish is word-for-word."
+   },
+   {
+    "path": "sections.S5.onscreen.1",
+    "verdict": "PASS",
+    "reason": "Hindi keeps 'over 40' and 'before vigorous activity'; Hinglish matches exactly."
+   },
+   {
+    "path": "sections.S5.onscreen.2",
+    "verdict": "PASS",
+    "reason": "Hindi states no yoga-specific BP trial data supplied; Hinglish is exact transliteration."
+   },
+   {
+    "path": "closing",
+    "verdict": "PASS",
+    "reason": "Hindi matches the thank-you, research-information-only disclaimer, doctor advice, and share/questions request; natural and Hinglish word-for-word."
+   }
+  ],
+  "repairs": [
+   {
+    "path": "sections.S2.lines.2",
+    "kind": "style",
+    "problem": "\"population\" is not a word Hindi speakers say in English; say it in simple Hindi"
+   },
+   {
+    "path": "sections.S2.lines.5",
+    "kind": "style",
+    "problem": "\"clinically\" is not a word Hindi speakers say in English; say it in simple Hindi"
+   },
+   {
+    "path": "sections.S4.lines.2",
+    "kind": "style",
+    "problem": "\"सीमित\" is formal Hindi; use the everyday word"
+   },
+   {
+    "path": "sections.S4.lines.3",
+    "kind": "style",
+    "problem": "\"individual\" is not a word Hindi speakers say in English; say it in simple Hindi"
+   },
+   {
+    "path": "sections.S4.lines.4",
+    "kind": "style",
+    "problem": "\"reformulation\" is not a word Hindi speakers say in English; say it in simple Hindi"
+   },
+   {
+    "path": "sections.S4.onscreen.1",
+    "kind": "style",
+    "problem": "\"reformulation\" is not a word Hindi speakers say in English; say it in simple Hindi"
+   },
+   {
+    "path": "sections.S5.lines.2",
+    "kind": "style",
+    "problem": "\"vigorous\" is not a word Hindi speakers say in English; say it in simple Hindi"
+   },
+   {
+    "path": "sections.S5.onscreen.1",
+    "kind": "style",
+    "problem": "\"vigorous\" is not a word Hindi speakers say in English; say it in simple Hindi"
+   },
+   {
+    "path": "sections.S2.lines.5",
+    "kind": "audit",
+    "problem": "Hindi adds 'doctor ke tarike se' which is not in English; English says recommendations were not clinically tested. Fix to 'clinically test nahi kiya gaya tha' and keep hinglish in sync."
+   }
+  ],
+  "problems": [],
+  "model": "deepseek-flash",
+  "usage": {
+   "prompt_tokens": 22930,
+   "completion_tokens": 8177,
+   "total_tokens": 31107
+  },
+  "calls": 16,
+  "elapsed_ms": 11676,
+  "created_at": "2026-12-21T18:16:30.688Z"
+ },
+ "hindi_packaging": {
+  "policy_version": "agent06-hindi-v1",
+  "generated_by": "media/tools/hindi-script.mjs",
+  "base_script_dossier_id": "d9a2253d-7426-46f3-8477-780bec0f421e",
+  "status": "READY",
+  "quality": {
+   "items": 56,
+   "audited": 0,
+   "passed": 56,
+   "failed": 0,
+   "packaging_items": 8,
+   "packaging_kept": 8
+  },
+  "audit": [
+   {
+    "path": "packaging.title_options.0",
+    "verdict": "PASS",
+    "reason": "Hindi matches English exactly, natural spoken Hindi with BP in Roman letters, no overclaim; Hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "packaging.title_options.1",
+    "verdict": "PASS",
+    "reason": "Hindi conveys the same meaning as English, natural and clear; Hinglish mirrors the Hindi word for word."
+   },
+   {
+    "path": "packaging.thumbnail_text.0",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   },
+   {
+    "path": "packaging.thumbnail_text.1",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   },
+   {
+    "path": "packaging.thumbnail_text.2",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   },
+   {
+    "path": "packaging.shorts.0.title",
+    "verdict": "PASS",
+    "reason": "Hindi matches English meaning, natural phrasing; Hinglish is the same sentence in Roman letters."
+   },
+   {
+    "path": "packaging.shorts.1.title",
+    "verdict": "PASS",
+    "reason": "Hindi matches English including the 30 trials figure, natural with English terms in Roman; Hinglish mirrors it exactly."
+   },
+   {
+    "path": "packaging.shorts.2.title",
+    "verdict": "PASS",
+    "reason": "Hindi equals English, Hinglish is the same in Roman letters."
+   }
+  ],
+  "repairs": [],
+  "problems": [],
+  "model": "deepseek-flash",
+  "usage": {
+   "prompt_tokens": 2411,
+   "completion_tokens": 679,
+   "total_tokens": 3090
+  },
+  "calls": 2,
+  "elapsed_ms": 2454,
+  "created_at": "2026-12-21T18:50:52.996Z"
+ }
+}

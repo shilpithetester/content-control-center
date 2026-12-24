@@ -1,0 +1,1842 @@
+{
+ "script_dossier_id": "0d76b24f-8556-400e-9b92-867fe3a66b82",
+ "content_item_id": "66fad9db-6263-4b5d-9c40-8a49f5b42127",
+ "topic": "Managing type 2 diabetes with diet and walking",
+ "input_sha256": "3f5ec8d8a83d6a2fcb74c7b0f7f1b64defb359ca5fb533e4f4b1fccf9c7549c1",
+ "script_status": "READY_FOR_AGENT07",
+ "created_at": "2026-11-23T21:10:21.480466+00:00",
+ "agent07_handoff": {
+  "mode": "VISUAL_DIRECTION_RESEARCH_INPUT",
+  "scripts": {
+   "english": {
+    "title": "Type 2 Diabetes: What Has Research Looked At on Food, Walking and Yoga?",
+    "closing": {
+     "path": "english.closing",
+     "text": "Thank you for watching. This video shares research information only, so please talk with your doctor about your own situation. Share your questions in the comments, and speak with your doctor or a registered dietitian about your own plan.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    "opening": {
+     "path": "english.opening",
+     "text": "If you or someone you care for is living with type 2 diabetes, this video keeps it simple: what has research actually looked at on the plate, on walking, and on yoga. MedlinePlus notes that treatment for type 2 diabetes involves managing blood glucose, and that a healthy lifestyle includes a healthy eating plan and regular physical activity.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    "language": "english",
+    "sections": [
+     {
+      "lines": [
+       {
+        "path": "english.sections.S1.lines.0",
+        "text": "MedlinePlus states that treatment for type 2 diabetes involves managing blood glucose, and that a healthy lifestyle includes a healthy eating plan and regular physical activity.",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.1",
+        "text": "It also notes that people need to learn to balance food and drink with activity and diabetes medicine, and that blood glucose should be checked regularly as the provider advises.",
+        "finding_ids": [
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.2",
+        "text": "This is a background overview, not study evidence, so treat it as a general frame rather than a result.",
+        "finding_ids": [
+         "A03_conventional_care_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "english.sections.S1.lines.3",
+        "text": "So here is a question for you: in your home, which question comes up more often, food or walking?",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       }
+      ],
+      "heading": "Rozmarra ka basic framework: glucose, khana aur activity",
+      "onscreen": [
+       {
+        "path": "english.sections.S1.onscreen.0",
+        "text": "Managing blood glucose is part of type 2 diabetes care",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.onscreen.1",
+        "text": "Healthy eating plan plus regular physical activity",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       },
+       {
+        "path": "english.sections.S1.onscreen.2",
+        "text": "Balance food and drink with activity and diabetes medicine",
+        "finding_ids": [
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "english.sections.S1.onscreen.3",
+        "text": "Check blood glucose as the provider advises",
+        "finding_ids": [
+         "A03_conventional_care_2"
+        ]
+       }
+      ],
+      "section_id": "S1",
+      "source_ids": [
+       "MEDLINEPLUS:diabetestype2"
+      ],
+      "visual_cue": "Simple flat icons of a plate, a walking shoe and a glucose meter side by side on a neutral background, no brand logos.",
+      "voice_direction": "Warm and steady; slow down on the question at the end.",
+      "approved_evidence": [
+       {
+        "domain": "conventional_care",
+        "claim_ids": [
+         "C11"
+        ],
+        "statement": "MedlinePlus states that treatment for type 2 diabetes involves managing blood glucose, and that a healthy lifestyle includes a healthy eating plan and regular physical activity.",
+        "finding_id": "A03_conventional_care_1",
+        "source_ids": [
+         "MEDLINEPLUS:diabetestype2"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with type 2 diabetes (consumer health overview; not a study)"
+        ]
+       },
+       {
+        "domain": "conventional_care",
+        "claim_ids": [
+         "C11"
+        ],
+        "statement": "MedlinePlus notes people need to learn to balance food and drink with activity and diabetes medicine, and that blood glucose should be checked regularly as the provider advises.",
+        "finding_id": "A03_conventional_care_2",
+        "source_ids": [
+         "MEDLINEPLUS:diabetestype2"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with type 2 diabetes (consumer health overview; not a study)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S2.lines.0",
+        "text": "NIDDK describes the plate method: nonstarchy vegetables half the plate, fiber-rich carbohydrate foods one-quarter, and protein foods one-quarter, to help control portion sizes without counting and measuring.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.1",
+        "text": "This is a recommendation, not study evidence.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.2",
+        "text": "MedlinePlus states there is no single diabetes diet or meal plan that works for everybody, and that a registered dietitian or diabetes educator may help design an individualized plan.",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.3",
+        "text": "That too is a background overview, not study evidence.",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       },
+       {
+        "path": "english.sections.S2.lines.4",
+        "text": "Pause for a moment and think about how your own plate is usually divided.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "heading": "Plate par kya rakhein: portion samajhne ka ek tareeka",
+      "onscreen": [
+       {
+        "path": "english.sections.S2.onscreen.0",
+        "text": "Plate method: half nonstarchy vegetables, one-quarter fiber-rich carbohydrate foods, one-quarter protein foods",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S2.onscreen.1",
+        "text": "A way to think about portions without counting and measuring",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "english.sections.S2.onscreen.2",
+        "text": "No single diabetes diet or meal plan suits everybody",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       },
+       {
+        "path": "english.sections.S2.onscreen.3",
+        "text": "A registered dietitian or diabetes educator may help design an individualized plan",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       }
+      ],
+      "section_id": "S2",
+      "source_ids": [
+       "GUIDE:niddk_diabetes_diet_activity",
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "visual_cue": "Generic plate divided into sections with simple abstract shapes; no specific foods shown.",
+      "voice_direction": "Calm and explanatory; brief pause before the reflection prompt.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C9"
+        ],
+        "statement": "NIDDK describes the plate method: nonstarchy vegetables half the plate, fiber-rich carbohydrate foods one-quarter, and protein foods one-quarter, to help control portion sizes without counting and measuring.",
+        "finding_id": "A03_nutrition_1",
+        "source_ids": [
+         "GUIDE:niddk_diabetes_diet_activity"
+        ],
+        "limitations": [
+         "Recommendation, not study evidence."
+        ],
+        "populations": [
+         "People with diabetes (U.S. guidance; not a study result)"
+        ]
+       },
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "MedlinePlus states there is no single diabetes diet or meal plan that works for everybody, and that a registered dietitian or diabetes educator may help design an individualized plan.",
+        "finding_id": "A03_nutrition_2",
+        "source_ids": [
+         "MEDLINEPLUS:diabeticdiet"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with diabetes (consumer health overview; not a study)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S3.lines.0",
+        "text": "MedlinePlus notes that eating about the same amount of carbohydrates at each meal can be helpful.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.1",
+        "text": "It also notes that people taking insulin may need to learn carbohydrate counting.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.2",
+        "text": "This is a background overview, not study evidence.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.lines.3",
+        "text": "While you listen, notice whether your meal timings are steady or vary a lot.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "heading": "Carbs aur consistency: ek aur practical angle",
+      "onscreen": [
+       {
+        "path": "english.sections.S3.onscreen.0",
+        "text": "About the same amount of carbohydrates at each meal can be helpful",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.onscreen.1",
+        "text": "People taking insulin may need to learn carbohydrate counting",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "english.sections.S3.onscreen.2",
+        "text": "Background overview, not study evidence",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "section_id": "S3",
+      "source_ids": [
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "visual_cue": "Simple timeline icon showing meals across a day with equal abstract blocks; no numbers.",
+      "voice_direction": "Even pace; gentle pause before the reflection prompt.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "MedlinePlus notes eating about the same amount of carbohydrates at each meal can be helpful, and that people taking insulin may need to learn carbohydrate counting.",
+        "finding_id": "A03_nutrition_3",
+        "source_ids": [
+         "MEDLINEPLUS:diabeticdiet"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with diabetes (consumer health overview; not a study)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S4.lines.0",
+        "text": "Now let us look at walking research. In a meta-analysis of sixteen randomized controlled trials with 1820 participants aged 17 to 75 years with type 2 diabetes, compared with control, the walking group had a significant reduction in fasting blood glucose, with a 95% confidence interval from -20.06 to -4.68.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.1",
+        "text": "The same analysis reported an HbA1c reduction of 0.35%, with a 95% confidence interval from -0.70 to -0.01.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.2",
+        "text": "Important limitation: the abstract does not specify walking volume, intensity or frequency, and this is abstract-level data only.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "english.sections.S4.lines.3",
+        "text": "For you, when and how does walking feel easier?",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       }
+      ],
+      "heading": "Walking par research ne kya dekha",
+      "onscreen": [
+       {
+        "path": "english.sections.S4.onscreen.0",
+        "text": "Meta-analysis of 16 RCTs, 1820 participants aged 17-75 years with type 2 diabetes",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "english.sections.S4.onscreen.1",
+        "text": "Walking group vs control: significant reduction in fasting blood glucose",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "english.sections.S4.onscreen.2",
+        "text": "HbA1c reduction of 0.35%",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "english.sections.S4.onscreen.3",
+        "text": "Walking volume, intensity and frequency not specified in the abstract",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       }
+      ],
+      "section_id": "S4",
+      "source_ids": [
+       "PMID:38045671"
+      ],
+      "visual_cue": "Generic walking figure icon and a simple line-graph motif without numbers or axis labels.",
+      "voice_direction": "Measured and clear; stress the limitation sentence.",
+      "approved_evidence": [
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C1"
+        ],
+        "statement": "In a meta-analysis of 16 RCTs (1820 participants aged 17-75 years) in type 2 diabetes, compared with control, the walking group had a significant reduction in fasting blood glucose (95% CI -20.06 to -4.68) and HbA1c of 0.35% (95% CI -0.70 to -0.01); walking volume, intensity and frequency were not specified.",
+        "finding_id": "A03_yoga_movement_1",
+        "source_ids": [
+         "PMID:38045671"
+        ],
+        "limitations": [
+         "Abstract does not specify walking volume, intensity or frequency; abstract-level data only."
+        ],
+        "populations": [
+         "Adults and participants aged 17-75 years with type 2 diabetes in included RCTs"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S5.lines.0",
+        "text": "In the same meta-analysis, compared with the walking group, the yoga group had a significant reduction in fasting blood glucose, with a 95% confidence interval from -24.34 to -0.20, and an HbA1c reduction of 0.20%, with a 95% confidence interval from -0.37 to -0.04.",
+        "finding_ids": [
+         "A03_yoga_movement_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.1",
+        "text": "The abstract states that yoga had relatively more significant effects on glycemic control than walking, but this is an indirect comparison within the meta-analysis, and abstract-level data only.",
+        "finding_ids": [
+         "A03_yoga_movement_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.2",
+        "text": "Another meta-analysis of fourteen randomized controlled trials with 1876 participants with type 2 diabetes reported that three months of yoga was associated with reduced HbA1c, with a mean difference of -0.55 and a 95% confidence interval from -1.02 to -0.08, along with reduced fasting blood glucose and postprandial blood glucose.",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.3",
+        "text": "In that analysis, most trials had high overall risk of bias, and high heterogeneity restricts certainty.",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.4",
+        "text": "A further meta-analysis of controlled clinical trials, with eight studies and 842 participants aged 30 to 78 years with type 2 diabetes, reported that yoga compared with physical exercise was associated with reductions in fasting blood glucose, postprandial blood glucose, HbA1c of 0.39% and BMI of 0.71 kg/m2, with no significant difference for lipid parameters, waist circumference, waist-hip ratio or blood pressure.",
+        "finding_ids": [
+         "A03_yoga_movement_4"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.5",
+        "text": "Considerable heterogeneity was noted there, and the abstract calls for further well-controlled randomized trials before conclusions.",
+        "finding_ids": [
+         "A03_yoga_movement_4"
+        ]
+       },
+       {
+        "path": "english.sections.S5.lines.6",
+        "text": "Which questions would you want answered before trying something new?",
+        "finding_ids": [
+         "A03_yoga_movement_2",
+         "A03_yoga_movement_3",
+         "A03_yoga_movement_4"
+        ]
+       }
+      ],
+      "heading": "Yoga aur movement: comparisons aur uncertainty",
+      "onscreen": [
+       {
+        "path": "english.sections.S5.onscreen.0",
+        "text": "Yoga vs walking: indirect comparison within one meta-analysis",
+        "finding_ids": [
+         "A03_yoga_movement_2"
+        ]
+       },
+       {
+        "path": "english.sections.S5.onscreen.1",
+        "text": "14 RCTs, 1876 participants: three months of yoga associated with reduced HbA1c",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "english.sections.S5.onscreen.2",
+        "text": "High heterogeneity and risk of bias restrict certainty",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "english.sections.S5.onscreen.3",
+        "text": "Further well-controlled randomized trials are called for",
+        "finding_ids": [
+         "A03_yoga_movement_4"
+        ]
+       }
+      ],
+      "section_id": "S5",
+      "source_ids": [
+       "PMID:38045671",
+       "PMID:41328441",
+       "PMID:29685823"
+      ],
+      "visual_cue": "Abstract icons of a mat and a walking figure with a question-mark motif; no poses shown.",
+      "voice_direction": "Careful and unhurried; lower tone on uncertainty phrases.",
+      "approved_evidence": [
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C2"
+        ],
+        "statement": "In the same meta-analysis, compared with the walking group, the yoga group had a significant reduction in fasting blood glucose (95% CI -24.34 to -0.20) and HbA1c of 0.20% (95% CI -0.37 to -0.04); the abstract states yoga had relatively more significant effects on glycemic control than walking.",
+        "finding_id": "A03_yoga_movement_2",
+        "source_ids": [
+         "PMID:38045671"
+        ],
+        "limitations": [
+         "Indirect comparison within meta-analysis; abstract-level data only."
+        ],
+        "populations": [
+         "Participants aged 17-75 years with type 2 diabetes in included RCTs"
+        ]
+       },
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C3"
+        ],
+        "statement": "A meta-analysis of 14 RCTs (1876 participants with type 2 diabetes) reported that three months of yoga was associated with reduced HbA1c (mean difference -0.55; 95% CI -1.02 to -0.08; I²=97%), fasting blood glucose and postprandial blood glucose; most trials had high overall risk of bias and high heterogeneity restricts certainty.",
+        "finding_id": "A03_yoga_movement_3",
+        "source_ids": [
+         "PMID:41328441"
+        ],
+        "limitations": [
+         "High heterogeneity and risk of bias noted in abstract; abstract-level data only."
+        ],
+        "populations": [
+         "People with type 2 diabetes in included RCTs"
+        ]
+       },
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C4"
+        ],
+        "statement": "A meta-analysis of controlled clinical trials (8 studies, 842 participants aged 30-78 years with type 2 diabetes) reported that yoga, compared with physical exercise, was associated with reductions in fasting blood glucose, postprandial blood glucose, HbA1c (0.39%) and BMI (0.71 kg/m2), with no significant difference for lipid parameters, waist circumference, waist-hip ratio or blood pressure; considerable heterogeneity was noted.",
+        "finding_id": "A03_yoga_movement_4",
+        "source_ids": [
+         "PMID:29685823"
+        ],
+        "limitations": [
+         "Abstract calls for further well-controlled randomized trials before conclusions."
+        ],
+        "populations": [
+         "People with type 2 diabetes aged 30-78 years in included trials"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "english.sections.S6.lines.0",
+        "text": "Before activity, safety matters. ICMR-NIN guidance states that people with chronic diseases such as diabetes should consult a physician before starting an exercise program.",
+        "finding_ids": [
+         "A03_precautions_1"
+        ]
+       },
+       {
+        "path": "english.sections.S6.lines.1",
+        "text": "This is a recommendation, not study evidence, and it is region-specific to India.",
+        "finding_ids": [
+         "A03_precautions_1"
+        ]
+       },
+       {
+        "path": "english.sections.S6.lines.2",
+        "text": "NIDDK advises people with diabetes to talk with their health care professional before starting a new physical activity or changing how much they do.",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S6.lines.3",
+        "text": "NIDDK also notes that people with diabetes may have foot problems, so comfortable supportive shoes and foot care before, during and after activity are advised.",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S6.lines.4",
+        "text": "That is also a recommendation, not study evidence, and it is region-specific to the US.",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S6.lines.5",
+        "text": "Write down one question for your next appointment.",
+        "finding_ids": [
+         "A03_precautions_1",
+         "A03_precautions_2"
+        ]
+       }
+      ],
+      "heading": "Safety aur apni team: exercise se pehle kya sochna hai",
+      "onscreen": [
+       {
+        "path": "english.sections.S6.onscreen.0",
+        "text": "Consult a physician before starting an exercise program",
+        "finding_ids": [
+         "A03_precautions_1"
+        ]
+       },
+       {
+        "path": "english.sections.S6.onscreen.1",
+        "text": "Talk with your health care professional before new or increased activity",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S6.onscreen.2",
+        "text": "Comfortable supportive shoes and foot care around activity",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "english.sections.S6.onscreen.3",
+        "text": "Note one question for your next appointment",
+        "finding_ids": [
+         "A03_precautions_1",
+         "A03_precautions_2"
+        ]
+       }
+      ],
+      "section_id": "S6",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity",
+       "GUIDE:niddk_diabetes_diet_activity"
+      ],
+      "visual_cue": "Generic icons of a stethoscope, a supportive shoe and a foot-care symbol in neutral colours.",
+      "voice_direction": "Firm but kind; slow down on the foot-care line.",
+      "approved_evidence": [
+       {
+        "domain": "precautions",
+        "claim_ids": [
+         "C7"
+        ],
+        "statement": "ICMR-NIN guidance states that people with chronic diseases such as diabetes should consult a physician before starting an exercise program.",
+        "finding_id": "A03_precautions_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Recommendation, not study evidence; region-specific (India)."
+        ],
+        "populations": [
+         "Adults in India (guidance; not a study result)"
+        ]
+       },
+       {
+        "domain": "precautions",
+        "claim_ids": [
+         "C8"
+        ],
+        "statement": "NIDDK advises people with diabetes to talk with their health care professional before starting a new physical activity or changing how much they do, and notes people with diabetes may have foot problems, so comfortable supportive shoes and foot care before, during and after activity are advised.",
+        "finding_id": "A03_precautions_2",
+        "source_ids": [
+         "GUIDE:niddk_diabetes_diet_activity"
+        ],
+        "limitations": [
+         "Recommendation, not study evidence; region-specific (US)."
+        ],
+        "populations": [
+         "People with diabetes (U.S. guidance; not a study result)"
+        ]
+       }
+      ]
+     }
+    ],
+    "word_count": 758,
+    "duration_note": "Estimate at 130 spoken words per minute; actual narration and edit may differ.",
+    "approved_evidence": [
+     {
+      "domain": "conventional_care",
+      "claim_ids": [
+       "C11"
+      ],
+      "statement": "MedlinePlus states that treatment for type 2 diabetes involves managing blood glucose, and that a healthy lifestyle includes a healthy eating plan and regular physical activity.",
+      "finding_id": "A03_conventional_care_1",
+      "source_ids": [
+       "MEDLINEPLUS:diabetestype2"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with type 2 diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "conventional_care",
+      "claim_ids": [
+       "C11"
+      ],
+      "statement": "MedlinePlus notes people need to learn to balance food and drink with activity and diabetes medicine, and that blood glucose should be checked regularly as the provider advises.",
+      "finding_id": "A03_conventional_care_2",
+      "source_ids": [
+       "MEDLINEPLUS:diabetestype2"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with type 2 diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C9"
+      ],
+      "statement": "NIDDK describes the plate method: nonstarchy vegetables half the plate, fiber-rich carbohydrate foods one-quarter, and protein foods one-quarter, to help control portion sizes without counting and measuring.",
+      "finding_id": "A03_nutrition_1",
+      "source_ids": [
+       "GUIDE:niddk_diabetes_diet_activity"
+      ],
+      "limitations": [
+       "Recommendation, not study evidence."
+      ],
+      "populations": [
+       "People with diabetes (U.S. guidance; not a study result)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "MedlinePlus states there is no single diabetes diet or meal plan that works for everybody, and that a registered dietitian or diabetes educator may help design an individualized plan.",
+      "finding_id": "A03_nutrition_2",
+      "source_ids": [
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "MedlinePlus notes eating about the same amount of carbohydrates at each meal can be helpful, and that people taking insulin may need to learn carbohydrate counting.",
+      "finding_id": "A03_nutrition_3",
+      "source_ids": [
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C1"
+      ],
+      "statement": "In a meta-analysis of 16 RCTs (1820 participants aged 17-75 years) in type 2 diabetes, compared with control, the walking group had a significant reduction in fasting blood glucose (95% CI -20.06 to -4.68) and HbA1c of 0.35% (95% CI -0.70 to -0.01); walking volume, intensity and frequency were not specified.",
+      "finding_id": "A03_yoga_movement_1",
+      "source_ids": [
+       "PMID:38045671"
+      ],
+      "limitations": [
+       "Abstract does not specify walking volume, intensity or frequency; abstract-level data only."
+      ],
+      "populations": [
+       "Adults and participants aged 17-75 years with type 2 diabetes in included RCTs"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C2"
+      ],
+      "statement": "In the same meta-analysis, compared with the walking group, the yoga group had a significant reduction in fasting blood glucose (95% CI -24.34 to -0.20) and HbA1c of 0.20% (95% CI -0.37 to -0.04); the abstract states yoga had relatively more significant effects on glycemic control than walking.",
+      "finding_id": "A03_yoga_movement_2",
+      "source_ids": [
+       "PMID:38045671"
+      ],
+      "limitations": [
+       "Indirect comparison within meta-analysis; abstract-level data only."
+      ],
+      "populations": [
+       "Participants aged 17-75 years with type 2 diabetes in included RCTs"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C3"
+      ],
+      "statement": "A meta-analysis of 14 RCTs (1876 participants with type 2 diabetes) reported that three months of yoga was associated with reduced HbA1c (mean difference -0.55; 95% CI -1.02 to -0.08; I²=97%), fasting blood glucose and postprandial blood glucose; most trials had high overall risk of bias and high heterogeneity restricts certainty.",
+      "finding_id": "A03_yoga_movement_3",
+      "source_ids": [
+       "PMID:41328441"
+      ],
+      "limitations": [
+       "High heterogeneity and risk of bias noted in abstract; abstract-level data only."
+      ],
+      "populations": [
+       "People with type 2 diabetes in included RCTs"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C4"
+      ],
+      "statement": "A meta-analysis of controlled clinical trials (8 studies, 842 participants aged 30-78 years with type 2 diabetes) reported that yoga, compared with physical exercise, was associated with reductions in fasting blood glucose, postprandial blood glucose, HbA1c (0.39%) and BMI (0.71 kg/m2), with no significant difference for lipid parameters, waist circumference, waist-hip ratio or blood pressure; considerable heterogeneity was noted.",
+      "finding_id": "A03_yoga_movement_4",
+      "source_ids": [
+       "PMID:29685823"
+      ],
+      "limitations": [
+       "Abstract calls for further well-controlled randomized trials before conclusions."
+      ],
+      "populations": [
+       "People with type 2 diabetes aged 30-78 years in included trials"
+      ]
+     },
+     {
+      "domain": "precautions",
+      "claim_ids": [
+       "C7"
+      ],
+      "statement": "ICMR-NIN guidance states that people with chronic diseases such as diabetes should consult a physician before starting an exercise program.",
+      "finding_id": "A03_precautions_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Recommendation, not study evidence; region-specific (India)."
+      ],
+      "populations": [
+       "Adults in India (guidance; not a study result)"
+      ]
+     },
+     {
+      "domain": "precautions",
+      "claim_ids": [
+       "C8"
+      ],
+      "statement": "NIDDK advises people with diabetes to talk with their health care professional before starting a new physical activity or changing how much they do, and notes people with diabetes may have foot problems, so comfortable supportive shoes and foot care before, during and after activity are advised.",
+      "finding_id": "A03_precautions_2",
+      "source_ids": [
+       "GUIDE:niddk_diabetes_diet_activity"
+      ],
+      "limitations": [
+       "Recommendation, not study evidence; region-specific (US)."
+      ],
+      "populations": [
+       "People with diabetes (U.S. guidance; not a study result)"
+      ]
+     }
+    ],
+    "estimated_duration_seconds": 350
+   },
+   "hinglish": {
+    "title": "Type 2 Diabetes: Khane, Chalne aur Yoga par Research ne Kya Dekha?",
+    "closing": {
+     "path": "hinglish.closing",
+     "text": "Dekhne ke liye shukriya. Yeh video sirf research information share karti hai, isliye apni situation ke baare mein apne doctor se baat karein. Apne sawaal comments mein share karein, aur apne plan ke baare mein apne doctor ya registered dietitian se baat karein.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    "opening": {
+     "path": "hinglish.opening",
+     "text": "Agar aap ya aapka koi apna type 2 diabetes ke saath jee raha hai, to yeh video simple rakhti hai: plate par, chalne par aur yoga par research ne asal mein kya dekha. MedlinePlus batata hai ki type 2 diabetes ka treatment blood glucose manage karne se juda hai, aur ek healthy lifestyle mein healthy eating plan aur regular physical activity shamil hain.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    "language": "hinglish",
+    "sections": [
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S1.lines.0",
+        "text": "MedlinePlus batata hai ki type 2 diabetes ka treatment blood glucose manage karne se juda hai, aur ek healthy lifestyle mein healthy eating plan aur regular physical activity shamil hain.",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.1",
+        "text": "Yeh yeh bhi note karta hai ki logon ko khane-peene ko activity aur diabetes medicine ke saath balance karna seekhna hota hai, aur blood glucose provider ki salah ke mutabik regular check karni chahiye.",
+        "finding_ids": [
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.2",
+        "text": "Yeh ek background overview hai, study evidence nahi, isliye ise kisi result ke bajaye ek general frame ki tarah lein.",
+        "finding_ids": [
+         "A03_conventional_care_1",
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.lines.3",
+        "text": "To aapke liye ek sawaal: aapke ghar mein sabse zyada kaunsa sawaal aata hai, khana ya chalna?",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       }
+      ],
+      "heading": "Rozmarra ka basic framework: glucose, khana aur activity",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S1.onscreen.0",
+        "text": "Blood glucose manage karna type 2 diabetes care ka hissa hai",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.onscreen.1",
+        "text": "Healthy eating plan aur regular physical activity",
+        "finding_ids": [
+         "A03_conventional_care_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.onscreen.2",
+        "text": "Khane-peene ko activity aur diabetes medicine ke saath balance karein",
+        "finding_ids": [
+         "A03_conventional_care_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S1.onscreen.3",
+        "text": "Blood glucose provider ki salah ke mutabik check karein",
+        "finding_ids": [
+         "A03_conventional_care_2"
+        ]
+       }
+      ],
+      "section_id": "S1",
+      "source_ids": [
+       "MEDLINEPLUS:diabetestype2"
+      ],
+      "visual_cue": "Neutral background par plate, walking shoe aur glucose meter ke simple flat icons side by side, koi brand logo nahi.",
+      "voice_direction": "Warm aur steady; aakhir ke sawaal par dheere.",
+      "approved_evidence": [
+       {
+        "domain": "conventional_care",
+        "claim_ids": [
+         "C11"
+        ],
+        "statement": "MedlinePlus states that treatment for type 2 diabetes involves managing blood glucose, and that a healthy lifestyle includes a healthy eating plan and regular physical activity.",
+        "finding_id": "A03_conventional_care_1",
+        "source_ids": [
+         "MEDLINEPLUS:diabetestype2"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with type 2 diabetes (consumer health overview; not a study)"
+        ]
+       },
+       {
+        "domain": "conventional_care",
+        "claim_ids": [
+         "C11"
+        ],
+        "statement": "MedlinePlus notes people need to learn to balance food and drink with activity and diabetes medicine, and that blood glucose should be checked regularly as the provider advises.",
+        "finding_id": "A03_conventional_care_2",
+        "source_ids": [
+         "MEDLINEPLUS:diabetestype2"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with type 2 diabetes (consumer health overview; not a study)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S2.lines.0",
+        "text": "NIDDK plate method batata hai: nonstarchy vegetables aadhi plate, fiber-rich carbohydrate foods ek-chauthai, aur protein foods ek-chauthai, taaki bina counting aur measuring ke portion sizes control karne mein madad mile.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.1",
+        "text": "Yeh ek recommendation hai, study evidence nahi.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.2",
+        "text": "MedlinePlus batata hai ki koi ek diabetes diet ya meal plan nahi hai jo sabke liye kaam kare, aur ek registered dietitian ya diabetes educator individualized plan banane mein madad kar sakte hain.",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.3",
+        "text": "Woh bhi ek background overview hai, study evidence nahi.",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.lines.4",
+        "text": "Ek pal rukein aur sochiye ki aapki apni plate aam taur par kaise banti hai.",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       }
+      ],
+      "heading": "Plate par kya rakhein: portion samajhne ka ek tareeka",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S2.onscreen.0",
+        "text": "Plate method: aadhi nonstarchy vegetables, ek-chauthai fiber-rich carbohydrate foods, ek-chauthai protein foods",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.onscreen.1",
+        "text": "Bina counting aur measuring ke portions sochne ka ek tareeka",
+        "finding_ids": [
+         "A03_nutrition_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.onscreen.2",
+        "text": "Koi ek diabetes diet ya meal plan sabke liye nahi",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S2.onscreen.3",
+        "text": "Registered dietitian ya diabetes educator individualized plan banane mein madad kar sakte hain",
+        "finding_ids": [
+         "A03_nutrition_2"
+        ]
+       }
+      ],
+      "section_id": "S2",
+      "source_ids": [
+       "GUIDE:niddk_diabetes_diet_activity",
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "visual_cue": "Simple abstract shapes se banti generic plate, sections mein banti hui; koi specific food nahi dikhaya.",
+      "voice_direction": "Calm aur samjhane wala; reflection prompt se pehle chhota pause.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C9"
+        ],
+        "statement": "NIDDK describes the plate method: nonstarchy vegetables half the plate, fiber-rich carbohydrate foods one-quarter, and protein foods one-quarter, to help control portion sizes without counting and measuring.",
+        "finding_id": "A03_nutrition_1",
+        "source_ids": [
+         "GUIDE:niddk_diabetes_diet_activity"
+        ],
+        "limitations": [
+         "Recommendation, not study evidence."
+        ],
+        "populations": [
+         "People with diabetes (U.S. guidance; not a study result)"
+        ]
+       },
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "MedlinePlus states there is no single diabetes diet or meal plan that works for everybody, and that a registered dietitian or diabetes educator may help design an individualized plan.",
+        "finding_id": "A03_nutrition_2",
+        "source_ids": [
+         "MEDLINEPLUS:diabeticdiet"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with diabetes (consumer health overview; not a study)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S3.lines.0",
+        "text": "MedlinePlus note karta hai ki har meal mein lagbhag same amount carbohydrates khana madadgar ho sakta hai.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.1",
+        "text": "Yeh yeh bhi note karta hai ki insulin lene wale logon ko carbohydrate counting seekhni pad sakti hai.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.2",
+        "text": "Yeh ek background overview hai, study evidence nahi.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.lines.3",
+        "text": "Sun-te waqt dhyan dein ki aapke meal timings steady hain ya bahut badalte hain.",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "heading": "Carbs aur consistency: ek aur practical angle",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S3.onscreen.0",
+        "text": "Har meal mein lagbhag same amount carbohydrates madadgar ho sakta hai",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.onscreen.1",
+        "text": "Insulin lene wale logon ko carbohydrate counting seekhni pad sakti hai",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S3.onscreen.2",
+        "text": "Background overview, study evidence nahi",
+        "finding_ids": [
+         "A03_nutrition_3"
+        ]
+       }
+      ],
+      "section_id": "S3",
+      "source_ids": [
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "visual_cue": "Din bhar ke meals dikhane wala simple timeline icon, barabar abstract blocks ke saath; koi numbers nahi.",
+      "voice_direction": "Barabar pace; reflection prompt se pehle halka pause.",
+      "approved_evidence": [
+       {
+        "domain": "nutrition",
+        "claim_ids": [
+         "C10"
+        ],
+        "statement": "MedlinePlus notes eating about the same amount of carbohydrates at each meal can be helpful, and that people taking insulin may need to learn carbohydrate counting.",
+        "finding_id": "A03_nutrition_3",
+        "source_ids": [
+         "MEDLINEPLUS:diabeticdiet"
+        ],
+        "limitations": [
+         "Background overview, not study evidence."
+        ],
+        "populations": [
+         "People with diabetes (consumer health overview; not a study)"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S4.lines.0",
+        "text": "Ab walking research dekhte hain. Type 2 diabetes wale solah randomized controlled trials ke meta-analysis mein, 1820 participants aged 17 se 75 years, control ke muqable walking group mein fasting blood glucose mein significant reduction hua, 95% confidence interval -20.06 se -4.68.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.1",
+        "text": "Usi analysis ne HbA1c mein 0.35% reduction report kiya, 95% confidence interval -0.70 se -0.01.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.2",
+        "text": "Zaroori limitation: abstract walking volume, intensity ya frequency specify nahi karta, aur yeh sirf abstract-level data hai.",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.lines.3",
+        "text": "Aapke liye, chalna kab aur kaise aasaan hota hai?",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       }
+      ],
+      "heading": "Walking par research ne kya dekha",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S4.onscreen.0",
+        "text": "16 RCTs ka meta-analysis, 1820 participants aged 17-75 years with type 2 diabetes",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.onscreen.1",
+        "text": "Walking group vs control: fasting blood glucose mein significant reduction",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.onscreen.2",
+        "text": "HbA1c mein 0.35% reduction",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S4.onscreen.3",
+        "text": "Walking volume, intensity aur frequency abstract mein specify nahi",
+        "finding_ids": [
+         "A03_yoga_movement_1"
+        ]
+       }
+      ],
+      "section_id": "S4",
+      "source_ids": [
+       "PMID:38045671"
+      ],
+      "visual_cue": "Generic walking figure icon aur simple line-graph motif bina numbers ya axis labels ke.",
+      "voice_direction": "Measured aur clear; limitation wali line par zor.",
+      "approved_evidence": [
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C1"
+        ],
+        "statement": "In a meta-analysis of 16 RCTs (1820 participants aged 17-75 years) in type 2 diabetes, compared with control, the walking group had a significant reduction in fasting blood glucose (95% CI -20.06 to -4.68) and HbA1c of 0.35% (95% CI -0.70 to -0.01); walking volume, intensity and frequency were not specified.",
+        "finding_id": "A03_yoga_movement_1",
+        "source_ids": [
+         "PMID:38045671"
+        ],
+        "limitations": [
+         "Abstract does not specify walking volume, intensity or frequency; abstract-level data only."
+        ],
+        "populations": [
+         "Adults and participants aged 17-75 years with type 2 diabetes in included RCTs"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S5.lines.0",
+        "text": "Usi meta-analysis mein, walking group ke muqable yoga group mein fasting blood glucose mein significant reduction hua, 95% confidence interval -24.34 se -0.20, aur HbA1c mein 0.20% reduction, 95% confidence interval -0.37 se -0.04.",
+        "finding_ids": [
+         "A03_yoga_movement_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.1",
+        "text": "Abstract kehta hai ki yoga ke glycemic control par walking se relatively zyada significant effects the, lekin yeh meta-analysis ke andar ek indirect comparison hai, aur sirf abstract-level data hai.",
+        "finding_ids": [
+         "A03_yoga_movement_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.2",
+        "text": "Ek aur meta-analysis, chaudah randomized controlled trials ka, 1876 participants with type 2 diabetes, ne report kiya ki teen mahine ke yoga se HbA1c kam hua, mean difference -0.55 aur 95% confidence interval -1.02 se -0.08, saath hi fasting blood glucose aur postprandial blood glucose bhi kam hue.",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.3",
+        "text": "Us analysis mein zyadatar trials mein high overall risk of bias tha, aur high heterogeneity certainty ko seemit karti hai.",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.4",
+        "text": "Ek aur meta-analysis, controlled clinical trials ka, aath studies aur 842 participants aged 30 se 78 years with type 2 diabetes, ne report kiya ki physical exercise ke muqable yoga se fasting blood glucose, postprandial blood glucose, HbA1c 0.39% aur BMI 0.71 kg/m2 mein reduction hua, jabki lipid parameters, waist circumference, waist-hip ratio ya blood pressure mein koi significant difference nahi tha.",
+        "finding_ids": [
+         "A03_yoga_movement_4"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.5",
+        "text": "Wahan considerable heterogeneity note hui, aur abstract conclusions se pehle aur well-controlled randomized trials ka aahvaan karta hai.",
+        "finding_ids": [
+         "A03_yoga_movement_4"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.lines.6",
+        "text": "Kuch naya try karne se pehle aap kaunse sawaalon ke jawab chahenge?",
+        "finding_ids": [
+         "A03_yoga_movement_2",
+         "A03_yoga_movement_3",
+         "A03_yoga_movement_4"
+        ]
+       }
+      ],
+      "heading": "Yoga aur movement: comparisons aur uncertainty",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S5.onscreen.0",
+        "text": "Yoga vs walking: ek meta-analysis ke andar indirect comparison",
+        "finding_ids": [
+         "A03_yoga_movement_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.onscreen.1",
+        "text": "14 RCTs, 1876 participants: teen mahine ke yoga se HbA1c kam hone se juda",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.onscreen.2",
+        "text": "High heterogeneity aur risk of bias certainty ko seemit karte hain",
+        "finding_ids": [
+         "A03_yoga_movement_3"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S5.onscreen.3",
+        "text": "Aur well-controlled randomized trials ka aahvaan",
+        "finding_ids": [
+         "A03_yoga_movement_4"
+        ]
+       }
+      ],
+      "section_id": "S5",
+      "source_ids": [
+       "PMID:38045671",
+       "PMID:41328441",
+       "PMID:29685823"
+      ],
+      "visual_cue": "Mat aur walking figure ke abstract icons question-mark motif ke saath; koi pose nahi dikhaya.",
+      "voice_direction": "Careful aur bina jaldi; uncertainty phrases par awaaz dheemi.",
+      "approved_evidence": [
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C2"
+        ],
+        "statement": "In the same meta-analysis, compared with the walking group, the yoga group had a significant reduction in fasting blood glucose (95% CI -24.34 to -0.20) and HbA1c of 0.20% (95% CI -0.37 to -0.04); the abstract states yoga had relatively more significant effects on glycemic control than walking.",
+        "finding_id": "A03_yoga_movement_2",
+        "source_ids": [
+         "PMID:38045671"
+        ],
+        "limitations": [
+         "Indirect comparison within meta-analysis; abstract-level data only."
+        ],
+        "populations": [
+         "Participants aged 17-75 years with type 2 diabetes in included RCTs"
+        ]
+       },
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C3"
+        ],
+        "statement": "A meta-analysis of 14 RCTs (1876 participants with type 2 diabetes) reported that three months of yoga was associated with reduced HbA1c (mean difference -0.55; 95% CI -1.02 to -0.08; I²=97%), fasting blood glucose and postprandial blood glucose; most trials had high overall risk of bias and high heterogeneity restricts certainty.",
+        "finding_id": "A03_yoga_movement_3",
+        "source_ids": [
+         "PMID:41328441"
+        ],
+        "limitations": [
+         "High heterogeneity and risk of bias noted in abstract; abstract-level data only."
+        ],
+        "populations": [
+         "People with type 2 diabetes in included RCTs"
+        ]
+       },
+       {
+        "domain": "yoga_movement",
+        "claim_ids": [
+         "C4"
+        ],
+        "statement": "A meta-analysis of controlled clinical trials (8 studies, 842 participants aged 30-78 years with type 2 diabetes) reported that yoga, compared with physical exercise, was associated with reductions in fasting blood glucose, postprandial blood glucose, HbA1c (0.39%) and BMI (0.71 kg/m2), with no significant difference for lipid parameters, waist circumference, waist-hip ratio or blood pressure; considerable heterogeneity was noted.",
+        "finding_id": "A03_yoga_movement_4",
+        "source_ids": [
+         "PMID:29685823"
+        ],
+        "limitations": [
+         "Abstract calls for further well-controlled randomized trials before conclusions."
+        ],
+        "populations": [
+         "People with type 2 diabetes aged 30-78 years in included trials"
+        ]
+       }
+      ]
+     },
+     {
+      "lines": [
+       {
+        "path": "hinglish.sections.S6.lines.0",
+        "text": "Activity se pehle safety zaroori hai. ICMR-NIN guidance kehti hai ki diabetes jaise chronic diseases wale logon ko exercise program shuru karne se pehle physician se consult karna chahiye.",
+        "finding_ids": [
+         "A03_precautions_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.lines.1",
+        "text": "Yeh ek recommendation hai, study evidence nahi, aur yeh India ke liye region-specific hai.",
+        "finding_ids": [
+         "A03_precautions_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.lines.2",
+        "text": "NIDDK salah deta hai ki diabetes wale log koi nayi physical activity shuru karne ya kitna karte hain woh badalne se pehle apne health care professional se baat karein.",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.lines.3",
+        "text": "NIDDK yeh bhi note karta hai ki diabetes wale logon ko foot problems ho sakti hain, isliye activity se pehle, dauraan aur baad mein comfortable supportive shoes aur foot care ki salah di jaati hai.",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.lines.4",
+        "text": "Yeh bhi ek recommendation hai, study evidence nahi, aur yeh US ke liye region-specific hai.",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.lines.5",
+        "text": "Apni agli appointment ke liye ek sawaal likh lein.",
+        "finding_ids": [
+         "A03_precautions_1",
+         "A03_precautions_2"
+        ]
+       }
+      ],
+      "heading": "Safety aur apni team: exercise se pehle kya sochna hai",
+      "onscreen": [
+       {
+        "path": "hinglish.sections.S6.onscreen.0",
+        "text": "Exercise program shuru karne se pehle physician se consult karein",
+        "finding_ids": [
+         "A03_precautions_1"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.onscreen.1",
+        "text": "Nayi ya badhi hui activity se pehle apne health care professional se baat karein",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.onscreen.2",
+        "text": "Activity ke aas-paas comfortable supportive shoes aur foot care",
+        "finding_ids": [
+         "A03_precautions_2"
+        ]
+       },
+       {
+        "path": "hinglish.sections.S6.onscreen.3",
+        "text": "Agli appointment ke liye ek sawaal note karein",
+        "finding_ids": [
+         "A03_precautions_1",
+         "A03_precautions_2"
+        ]
+       }
+      ],
+      "section_id": "S6",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity",
+       "GUIDE:niddk_diabetes_diet_activity"
+      ],
+      "visual_cue": "Stethoscope, supportive shoe aur foot-care symbol ke generic icons neutral colours mein.",
+      "voice_direction": "Firm lekin pyaar se; foot-care line par dheere.",
+      "approved_evidence": [
+       {
+        "domain": "precautions",
+        "claim_ids": [
+         "C7"
+        ],
+        "statement": "ICMR-NIN guidance states that people with chronic diseases such as diabetes should consult a physician before starting an exercise program.",
+        "finding_id": "A03_precautions_1",
+        "source_ids": [
+         "GUIDE:icmr_nin_dgi_2024_physical_activity"
+        ],
+        "limitations": [
+         "Recommendation, not study evidence; region-specific (India)."
+        ],
+        "populations": [
+         "Adults in India (guidance; not a study result)"
+        ]
+       },
+       {
+        "domain": "precautions",
+        "claim_ids": [
+         "C8"
+        ],
+        "statement": "NIDDK advises people with diabetes to talk with their health care professional before starting a new physical activity or changing how much they do, and notes people with diabetes may have foot problems, so comfortable supportive shoes and foot care before, during and after activity are advised.",
+        "finding_id": "A03_precautions_2",
+        "source_ids": [
+         "GUIDE:niddk_diabetes_diet_activity"
+        ],
+        "limitations": [
+         "Recommendation, not study evidence; region-specific (US)."
+        ],
+        "populations": [
+         "People with diabetes (U.S. guidance; not a study result)"
+        ]
+       }
+      ]
+     }
+    ],
+    "word_count": 796,
+    "duration_note": "Estimate at 130 spoken words per minute; actual narration and edit may differ.",
+    "approved_evidence": [
+     {
+      "domain": "conventional_care",
+      "claim_ids": [
+       "C11"
+      ],
+      "statement": "MedlinePlus states that treatment for type 2 diabetes involves managing blood glucose, and that a healthy lifestyle includes a healthy eating plan and regular physical activity.",
+      "finding_id": "A03_conventional_care_1",
+      "source_ids": [
+       "MEDLINEPLUS:diabetestype2"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with type 2 diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "conventional_care",
+      "claim_ids": [
+       "C11"
+      ],
+      "statement": "MedlinePlus notes people need to learn to balance food and drink with activity and diabetes medicine, and that blood glucose should be checked regularly as the provider advises.",
+      "finding_id": "A03_conventional_care_2",
+      "source_ids": [
+       "MEDLINEPLUS:diabetestype2"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with type 2 diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C9"
+      ],
+      "statement": "NIDDK describes the plate method: nonstarchy vegetables half the plate, fiber-rich carbohydrate foods one-quarter, and protein foods one-quarter, to help control portion sizes without counting and measuring.",
+      "finding_id": "A03_nutrition_1",
+      "source_ids": [
+       "GUIDE:niddk_diabetes_diet_activity"
+      ],
+      "limitations": [
+       "Recommendation, not study evidence."
+      ],
+      "populations": [
+       "People with diabetes (U.S. guidance; not a study result)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "MedlinePlus states there is no single diabetes diet or meal plan that works for everybody, and that a registered dietitian or diabetes educator may help design an individualized plan.",
+      "finding_id": "A03_nutrition_2",
+      "source_ids": [
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "nutrition",
+      "claim_ids": [
+       "C10"
+      ],
+      "statement": "MedlinePlus notes eating about the same amount of carbohydrates at each meal can be helpful, and that people taking insulin may need to learn carbohydrate counting.",
+      "finding_id": "A03_nutrition_3",
+      "source_ids": [
+       "MEDLINEPLUS:diabeticdiet"
+      ],
+      "limitations": [
+       "Background overview, not study evidence."
+      ],
+      "populations": [
+       "People with diabetes (consumer health overview; not a study)"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C1"
+      ],
+      "statement": "In a meta-analysis of 16 RCTs (1820 participants aged 17-75 years) in type 2 diabetes, compared with control, the walking group had a significant reduction in fasting blood glucose (95% CI -20.06 to -4.68) and HbA1c of 0.35% (95% CI -0.70 to -0.01); walking volume, intensity and frequency were not specified.",
+      "finding_id": "A03_yoga_movement_1",
+      "source_ids": [
+       "PMID:38045671"
+      ],
+      "limitations": [
+       "Abstract does not specify walking volume, intensity or frequency; abstract-level data only."
+      ],
+      "populations": [
+       "Adults and participants aged 17-75 years with type 2 diabetes in included RCTs"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C2"
+      ],
+      "statement": "In the same meta-analysis, compared with the walking group, the yoga group had a significant reduction in fasting blood glucose (95% CI -24.34 to -0.20) and HbA1c of 0.20% (95% CI -0.37 to -0.04); the abstract states yoga had relatively more significant effects on glycemic control than walking.",
+      "finding_id": "A03_yoga_movement_2",
+      "source_ids": [
+       "PMID:38045671"
+      ],
+      "limitations": [
+       "Indirect comparison within meta-analysis; abstract-level data only."
+      ],
+      "populations": [
+       "Participants aged 17-75 years with type 2 diabetes in included RCTs"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C3"
+      ],
+      "statement": "A meta-analysis of 14 RCTs (1876 participants with type 2 diabetes) reported that three months of yoga was associated with reduced HbA1c (mean difference -0.55; 95% CI -1.02 to -0.08; I²=97%), fasting blood glucose and postprandial blood glucose; most trials had high overall risk of bias and high heterogeneity restricts certainty.",
+      "finding_id": "A03_yoga_movement_3",
+      "source_ids": [
+       "PMID:41328441"
+      ],
+      "limitations": [
+       "High heterogeneity and risk of bias noted in abstract; abstract-level data only."
+      ],
+      "populations": [
+       "People with type 2 diabetes in included RCTs"
+      ]
+     },
+     {
+      "domain": "yoga_movement",
+      "claim_ids": [
+       "C4"
+      ],
+      "statement": "A meta-analysis of controlled clinical trials (8 studies, 842 participants aged 30-78 years with type 2 diabetes) reported that yoga, compared with physical exercise, was associated with reductions in fasting blood glucose, postprandial blood glucose, HbA1c (0.39%) and BMI (0.71 kg/m2), with no significant difference for lipid parameters, waist circumference, waist-hip ratio or blood pressure; considerable heterogeneity was noted.",
+      "finding_id": "A03_yoga_movement_4",
+      "source_ids": [
+       "PMID:29685823"
+      ],
+      "limitations": [
+       "Abstract calls for further well-controlled randomized trials before conclusions."
+      ],
+      "populations": [
+       "People with type 2 diabetes aged 30-78 years in included trials"
+      ]
+     },
+     {
+      "domain": "precautions",
+      "claim_ids": [
+       "C7"
+      ],
+      "statement": "ICMR-NIN guidance states that people with chronic diseases such as diabetes should consult a physician before starting an exercise program.",
+      "finding_id": "A03_precautions_1",
+      "source_ids": [
+       "GUIDE:icmr_nin_dgi_2024_physical_activity"
+      ],
+      "limitations": [
+       "Recommendation, not study evidence; region-specific (India)."
+      ],
+      "populations": [
+       "Adults in India (guidance; not a study result)"
+      ]
+     },
+     {
+      "domain": "precautions",
+      "claim_ids": [
+       "C8"
+      ],
+      "statement": "NIDDK advises people with diabetes to talk with their health care professional before starting a new physical activity or changing how much they do, and notes people with diabetes may have foot problems, so comfortable supportive shoes and foot care before, during and after activity are advised.",
+      "finding_id": "A03_precautions_2",
+      "source_ids": [
+       "GUIDE:niddk_diabetes_diet_activity"
+      ],
+      "limitations": [
+       "Recommendation, not study evidence; region-specific (US)."
+      ],
+      "populations": [
+       "People with diabetes (U.S. guidance; not a study result)"
+      ]
+     }
+    ],
+    "estimated_duration_seconds": 368
+   }
+  },
+  "sources": [
+   {
+    "title": "Diabetes Type 2",
+    "source_id": "MEDLINEPLUS:diabetestype2",
+    "publication_date": ""
+   },
+   {
+    "title": "Healthy Living with Diabetes: eating, drinking and physical activity",
+    "source_id": "GUIDE:niddk_diabetes_diet_activity",
+    "publication_date": "2023-10"
+   },
+   {
+    "title": "Diabetic Diet",
+    "source_id": "MEDLINEPLUS:diabeticdiet",
+    "publication_date": ""
+   },
+   {
+    "title": "Additional effects of exercise to hypocaloric diet on body weight, body composition, glycaemic control and cardio-respiratory fitness in adults with overweight or obesity and type 2 diabetes: A systematic review and meta-analysis.",
+    "source_id": "PMID:36997475",
+    "publication_date": "2023 Jul"
+   },
+   {
+    "title": "Effect of Yoga and Walking on Glycemic Control for the Management of Type 2 Diabetes: A Systematic Review and Meta-analysis.",
+    "source_id": "PMID:38045671",
+    "publication_date": "2023"
+   },
+   {
+    "title": "Effectiveness of a three-month yoga protocol on glycemic control in type 2 diabetes mellitus: a systematic review and meta-analysis of randomized controlled trials.",
+    "source_id": "PMID:41328441",
+    "publication_date": "2025 Dec"
+   },
+   {
+    "title": "The benefits of yoga practice compared to physical exercise in the management of type 2 Diabetes Mellitus: A systematic review and meta-analysis.",
+    "source_id": "PMID:29685823",
+    "publication_date": "2018 Sep"
+   },
+   {
+    "title": "Dietary Guidelines for Indians 2024: Guideline 10, Be physically active and exercise regularly",
+    "source_id": "GUIDE:icmr_nin_dgi_2024_physical_activity",
+    "publication_date": "2024"
+   }
+  ],
+  "clinical_approval": false,
+  "safety_boundaries": {
+   "audience": "Adults with type 2 diabetes and family caregivers, especially South Asian/Hindi-speaking; excludes type 1, pregnancy, active foot ulcer, severe cardiac/kidney disease without clinician oversight.",
+   "mandatory_caveats": [
+    "Background overview, not study evidence.",
+    "Recommendation, not study evidence.",
+    "Exercise interventions varied (walking/jogging, cycle ergometer, football, resistance training), duration 2-52 weeks; abstract-level data only.",
+    "Abstract does not specify walking volume, intensity or frequency; abstract-level data only.",
+    "Indirect comparison within meta-analysis; abstract-level data only.",
+    "High heterogeneity and risk of bias noted in abstract; abstract-level data only.",
+    "Abstract calls for further well-controlled randomized trials before conclusions.",
+    "Recommendation, not study evidence; region-specific (India).",
+    "Recommendation, not study evidence; region-specific (US)."
+   ],
+   "excluded_finding_ids": [
+    "A03_sleep_lifestyle_1",
+    "A03_sleep_lifestyle_2"
+   ],
+   "prohibited_statements": [
+    "No prescribing, medication changes, dosing or guaranteed cures",
+    "No treatment replacement or unsupported combined-treatment efficacy",
+    "No widening study populations or causal claims from associations",
+    "Do not present old guidelines as confirmed current guidance"
+   ],
+   "unresolved_evidence_gaps": [
+    "No supplied source specifies walking volume, intensity or frequency parameters linked to HbA1c outcomes.",
+    "No supplied source addresses how insulin or sulfonylureas change hypoglycemia risk during walking.",
+    "No supplied source specifies which foot, cardiac, kidney or eye conditions require clinician clearance before exercise; guidance only advises physician consultation for chronic disease generally.",
+    "No supplied source provides South Asian food-based nutrition adaptations with trial evidence; the only South Asian dietary report is an N-of-1 study listed as retracted.",
+    "No supplied source addresses behavioral strategies for adherence to diet and walking plans.",
+    "No supplied source provides monitoring or sick-day guidance when lifestyle changes coincide with medication changes.",
+    "KDIGO 2022 CKD guideline abstract describes scope and methods only; no specific lifestyle recommendations are stated in the supplied text.",
+    "Sources differ on Physical activity volume recommendation: ICMR-NIN (India) recommends for adults 30-60 minutes of moderate-intensity aerobic activity per day on at least five days a week (or 15 minutes vigorous on at least five days a week, or an equivalent combination). NIDDK (US) advises most adults try for at least 150 minutes of moderate-intensity activity each week, about 30 minutes on most days. The two guidance bodies state different daily/weekly framings; both are region-specific recommendations, not study results. (GUIDE:icmr_nin_dgi_2024_physical_activity, GUIDE:niddk_diabetes_diet_activity)",
+    "No suitable research source retained within the source budget for topic_3.",
+    "No suitable research source retained within the source budget for topic_4.",
+    "No suitable research source retained within the source budget for topic_8.",
+    "No supplied source provides monitoring or sick-day guidance when lifestyle changes coincide with medication changes.",
+    "No supplied source provides South Asian food-based nutrition adaptations with trial evidence.",
+    "No supplied source specifies walking volume, intensity or frequency parameters linked to HbA1c outcomes.",
+    "Sources differ on physical activity volume recommendation: ICMR-NIN (India) frames daily and weekly targets, while NIDDK (US) advises at least 150 minutes weekly; both are region-specific recommendations, not study results.",
+    "No supplied source addresses behavioral strategies for adherence to diet and walking plans.",
+    "No supplied source provides evidence on naturopathy for type 2 diabetes.",
+    "No supplied source addresses how insulin or sulfonylureas change hypoglycemia risk during walking.",
+    "No supplied source specifies which foot, cardiac, kidney or eye conditions require clinician clearance before exercise; guidance only advises physician consultation for chronic disease generally.",
+    "No supplied source explicitly states efficacy of combining diet and walking approaches for type 2 diabetes.",
+    "This analysis did not establish a supported finding for evidence gaps. Focused follow-up research is required."
+   ]
+  },
+  "publishing_allowed": false
+ }
+}

@@ -1,0 +1,583 @@
+{
+ "contract": "scene-plan",
+ "version": 1,
+ "plan_id": "0d76b24f-8556-400e-9b92-867fe3a66b82:hinglish:LONG_FORM_16x9",
+ "script_dossier_id": "0d76b24f-8556-400e-9b92-867fe3a66b82",
+ "content_item_id": "66fad9db-6263-4b5d-9c40-8a49f5b42127",
+ "script_input_sha256": "3f5ec8d8a83d6a2fcb74c7b0f7f1b64defb359ca5fb533e4f4b1fccf9c7549c1",
+ "topic": "Managing type 2 diabetes with diet and walking",
+ "language": "hinglish",
+ "format": "LONG_FORM_16x9",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "title": "Type 2 Diabetes: Khane, Chalne aur Yoga par Research ne Kya Dekha?",
+ "scenes": [
+  {
+   "scene_id": "opening",
+   "kind": "OPENING",
+   "heading": "Type 2 Diabetes: Khane, Chalne aur Yoga par Research ne Kya Dekha?",
+   "narration": [
+    {
+     "line_id": "opening.0",
+     "text": "Agar aap ya aapka koi apna type 2 diabetes ke saath jee raha hai, to yeh video simple rakhti hai: plate par, chalne par aur yoga par research ne asal mein kya dekha. MedlinePlus batata hai ki type 2 diabetes ka treatment blood glucose manage karne se juda hai, aur ek healthy lifestyle mein healthy eating plan aur regular physical activity shamil hain.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Type 2 Diabetes: Khane, Chalne aur Yoga par Research ne Kya Dekha?",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "visual_cue": "Title card with the video title.",
+   "voice_direction": "Warm, clear and unhurried.",
+   "source_ids": [],
+   "order": 0,
+   "estimated_duration_ms": 29077
+  },
+  {
+   "scene_id": "S1",
+   "kind": "SECTION",
+   "heading": "Rozmarra ka basic framework: glucose, khana aur activity",
+   "narration": [
+    {
+     "line_id": "S1.0",
+     "text": "MedlinePlus batata hai ki type 2 diabetes ka treatment blood glucose manage karne se juda hai, aur ek healthy lifestyle mein healthy eating plan aur regular physical activity shamil hain.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    {
+     "line_id": "S1.1",
+     "text": "Yeh yeh bhi note karta hai ki logon ko khane-peene ko activity aur diabetes medicine ke saath balance karna seekhna hota hai, aur blood glucose provider ki salah ke mutabik regular check karni chahiye.",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S1.2",
+     "text": "Yeh ek background overview hai, study evidence nahi, isliye ise kisi result ke bajaye ek general frame ki tarah lein.",
+     "finding_ids": [
+      "A03_conventional_care_1",
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S1.3",
+     "text": "To aapke liye ek sawaal: aapke ghar mein sabse zyada kaunsa sawaal aata hai, khana ya chalna?",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Blood glucose manage karna type 2 diabetes care ka hissa hai",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    {
+     "text": "Healthy eating plan aur regular physical activity",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    {
+     "text": "Khane-peene ko activity aur diabetes medicine ke saath balance karein",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "text": "Blood glucose provider ki salah ke mutabik check karein",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    }
+   ],
+   "visual_cue": "Neutral background par plate, walking shoe aur glucose meter ke simple flat icons side by side, koi brand logo nahi.",
+   "voice_direction": "Warm aur steady; aakhir ke sawaal par dheere.",
+   "source_ids": [
+    "MEDLINEPLUS:diabetestype2"
+   ],
+   "order": 1,
+   "estimated_duration_ms": 46616
+  },
+  {
+   "scene_id": "S2",
+   "kind": "SECTION",
+   "heading": "Plate par kya rakhein: portion samajhne ka ek tareeka",
+   "narration": [
+    {
+     "line_id": "S2.0",
+     "text": "NIDDK plate method batata hai: nonstarchy vegetables aadhi plate, fiber-rich carbohydrate foods ek-chauthai, aur protein foods ek-chauthai, taaki bina counting aur measuring ke portion sizes control karne mein madad mile.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S2.1",
+     "text": "Yeh ek recommendation hai, study evidence nahi.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S2.2",
+     "text": "MedlinePlus batata hai ki koi ek diabetes diet ya meal plan nahi hai jo sabke liye kaam kare, aur ek registered dietitian ya diabetes educator individualized plan banane mein madad kar sakte hain.",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    },
+    {
+     "line_id": "S2.3",
+     "text": "Woh bhi ek background overview hai, study evidence nahi.",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    },
+    {
+     "line_id": "S2.4",
+     "text": "Ek pal rukein aur sochiye ki aapki apni plate aam taur par kaise banti hai.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Plate method: aadhi nonstarchy vegetables, ek-chauthai fiber-rich carbohydrate foods, ek-chauthai protein foods",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Bina counting aur measuring ke portions sochne ka ek tareeka",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Koi ek diabetes diet ya meal plan sabke liye nahi",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    },
+    {
+     "text": "Registered dietitian ya diabetes educator individualized plan banane mein madad kar sakte hain",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    }
+   ],
+   "visual_cue": "Simple abstract shapes se banti generic plate, sections mein banti hui; koi specific food nahi dikhaya.",
+   "voice_direction": "Calm aur samjhane wala; reflection prompt se pehle chhota pause.",
+   "source_ids": [
+    "GUIDE:niddk_diabetes_diet_activity",
+    "MEDLINEPLUS:diabeticdiet"
+   ],
+   "order": 2,
+   "estimated_duration_ms": 43385
+  },
+  {
+   "scene_id": "S3",
+   "kind": "SECTION",
+   "heading": "Carbs aur consistency: ek aur practical angle",
+   "narration": [
+    {
+     "line_id": "S3.0",
+     "text": "MedlinePlus note karta hai ki har meal mein lagbhag same amount carbohydrates khana madadgar ho sakta hai.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.1",
+     "text": "Yeh yeh bhi note karta hai ki insulin lene wale logon ko carbohydrate counting seekhni pad sakti hai.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.2",
+     "text": "Yeh ek background overview hai, study evidence nahi.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S3.3",
+     "text": "Sun-te waqt dhyan dein ki aapke meal timings steady hain ya bahut badalte hain.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Har meal mein lagbhag same amount carbohydrates madadgar ho sakta hai",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Insulin lene wale logon ko carbohydrate counting seekhni pad sakti hai",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "text": "Background overview, study evidence nahi",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "visual_cue": "Din bhar ke meals dikhane wala simple timeline icon, barabar abstract blocks ke saath; koi numbers nahi.",
+   "voice_direction": "Barabar pace; reflection prompt se pehle halka pause.",
+   "source_ids": [
+    "MEDLINEPLUS:diabeticdiet"
+   ],
+   "order": 3,
+   "estimated_duration_ms": 26308
+  },
+  {
+   "scene_id": "S4",
+   "kind": "SECTION",
+   "heading": "Walking par research ne kya dekha",
+   "narration": [
+    {
+     "line_id": "S4.0",
+     "text": "Ab walking research dekhte hain. Type 2 diabetes wale solah randomized controlled trials ke meta-analysis mein, 1820 participants aged 17 se 75 years, control ke muqable walking group mein fasting blood glucose mein significant reduction hua, 95% confidence interval -20.06 se -4.68.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "line_id": "S4.1",
+     "text": "Usi analysis ne HbA1c mein 0.35% reduction report kiya, 95% confidence interval -0.70 se -0.01.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "line_id": "S4.2",
+     "text": "Zaroori limitation: abstract walking volume, intensity ya frequency specify nahi karta, aur yeh sirf abstract-level data hai.",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "line_id": "S4.3",
+     "text": "Aapke liye, chalna kab aur kaise aasaan hota hai?",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "16 RCTs ka meta-analysis, 1820 participants aged 17-75 years with type 2 diabetes",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "text": "Walking group vs control: fasting blood glucose mein significant reduction",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "text": "HbA1c mein 0.35% reduction",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    },
+    {
+     "text": "Walking volume, intensity aur frequency abstract mein specify nahi",
+     "finding_ids": [
+      "A03_yoga_movement_1"
+     ]
+    }
+   ],
+   "visual_cue": "Generic walking figure icon aur simple line-graph motif bina numbers ya axis labels ke.",
+   "voice_direction": "Measured aur clear; limitation wali line par zor.",
+   "source_ids": [
+    "PMID:38045671"
+   ],
+   "order": 4,
+   "estimated_duration_ms": 38308
+  },
+  {
+   "scene_id": "S5",
+   "kind": "SECTION",
+   "heading": "Yoga aur movement: comparisons aur uncertainty",
+   "narration": [
+    {
+     "line_id": "S5.0",
+     "text": "Usi meta-analysis mein, walking group ke muqable yoga group mein fasting blood glucose mein significant reduction hua, 95% confidence interval -24.34 se -0.20, aur HbA1c mein 0.20% reduction, 95% confidence interval -0.37 se -0.04.",
+     "finding_ids": [
+      "A03_yoga_movement_2"
+     ]
+    },
+    {
+     "line_id": "S5.1",
+     "text": "Abstract kehta hai ki yoga ke glycemic control par walking se relatively zyada significant effects the, lekin yeh meta-analysis ke andar ek indirect comparison hai, aur sirf abstract-level data hai.",
+     "finding_ids": [
+      "A03_yoga_movement_2"
+     ]
+    },
+    {
+     "line_id": "S5.2",
+     "text": "Ek aur meta-analysis, chaudah randomized controlled trials ka, 1876 participants with type 2 diabetes, ne report kiya ki teen mahine ke yoga se HbA1c kam hua, mean difference -0.55 aur 95% confidence interval -1.02 se -0.08, saath hi fasting blood glucose aur postprandial blood glucose bhi kam hue.",
+     "finding_ids": [
+      "A03_yoga_movement_3"
+     ]
+    },
+    {
+     "line_id": "S5.3",
+     "text": "Us analysis mein zyadatar trials mein high overall risk of bias tha, aur high heterogeneity certainty ko seemit karti hai.",
+     "finding_ids": [
+      "A03_yoga_movement_3"
+     ]
+    },
+    {
+     "line_id": "S5.4",
+     "text": "Ek aur meta-analysis, controlled clinical trials ka, aath studies aur 842 participants aged 30 se 78 years with type 2 diabetes, ne report kiya ki physical exercise ke muqable yoga se fasting blood glucose, postprandial blood glucose, HbA1c 0.39% aur BMI 0.71 kg/m2 mein reduction hua, jabki lipid parameters, waist circumference, waist-hip ratio ya blood pressure mein koi significant difference nahi tha.",
+     "finding_ids": [
+      "A03_yoga_movement_4"
+     ]
+    },
+    {
+     "line_id": "S5.5",
+     "text": "Wahan considerable heterogeneity note hui, aur abstract conclusions se pehle aur well-controlled randomized trials ka aahvaan karta hai.",
+     "finding_ids": [
+      "A03_yoga_movement_4"
+     ]
+    },
+    {
+     "line_id": "S5.6",
+     "text": "Kuch naya try karne se pehle aap kaunse sawaalon ke jawab chahenge?",
+     "finding_ids": [
+      "A03_yoga_movement_2",
+      "A03_yoga_movement_3",
+      "A03_yoga_movement_4"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Yoga vs walking: ek meta-analysis ke andar indirect comparison",
+     "finding_ids": [
+      "A03_yoga_movement_2"
+     ]
+    },
+    {
+     "text": "14 RCTs, 1876 participants: teen mahine ke yoga se HbA1c kam hone se juda",
+     "finding_ids": [
+      "A03_yoga_movement_3"
+     ]
+    },
+    {
+     "text": "High heterogeneity aur risk of bias certainty ko seemit karte hain",
+     "finding_ids": [
+      "A03_yoga_movement_3"
+     ]
+    },
+    {
+     "text": "Aur well-controlled randomized trials ka aahvaan",
+     "finding_ids": [
+      "A03_yoga_movement_4"
+     ]
+    }
+   ],
+   "visual_cue": "Mat aur walking figure ke abstract icons question-mark motif ke saath; koi pose nahi dikhaya.",
+   "voice_direction": "Careful aur bina jaldi; uncertainty phrases par awaaz dheemi.",
+   "source_ids": [
+    "PMID:38045671",
+    "PMID:41328441",
+    "PMID:29685823"
+   ],
+   "order": 5,
+   "estimated_duration_ms": 103385
+  },
+  {
+   "scene_id": "S6",
+   "kind": "SECTION",
+   "heading": "Safety aur apni team: exercise se pehle kya sochna hai",
+   "narration": [
+    {
+     "line_id": "S6.0",
+     "text": "Activity se pehle safety zaroori hai. ICMR-NIN guidance kehti hai ki diabetes jaise chronic diseases wale logon ko exercise program shuru karne se pehle physician se consult karna chahiye.",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    },
+    {
+     "line_id": "S6.1",
+     "text": "Yeh ek recommendation hai, study evidence nahi, aur yeh India ke liye region-specific hai.",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    },
+    {
+     "line_id": "S6.2",
+     "text": "NIDDK salah deta hai ki diabetes wale log koi nayi physical activity shuru karne ya kitna karte hain woh badalne se pehle apne health care professional se baat karein.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S6.3",
+     "text": "NIDDK yeh bhi note karta hai ki diabetes wale logon ko foot problems ho sakti hain, isliye activity se pehle, dauraan aur baad mein comfortable supportive shoes aur foot care ki salah di jaati hai.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S6.4",
+     "text": "Yeh bhi ek recommendation hai, study evidence nahi, aur yeh US ke liye region-specific hai.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S6.5",
+     "text": "Apni agli appointment ke liye ek sawaal likh lein.",
+     "finding_ids": [
+      "A03_precautions_1",
+      "A03_precautions_2"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Exercise program shuru karne se pehle physician se consult karein",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    },
+    {
+     "text": "Nayi ya badhi hui activity se pehle apne health care professional se baat karein",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Activity ke aas-paas comfortable supportive shoes aur foot care",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Agli appointment ke liye ek sawaal note karein",
+     "finding_ids": [
+      "A03_precautions_1",
+      "A03_precautions_2"
+     ]
+    }
+   ],
+   "visual_cue": "Stethoscope, supportive shoe aur foot-care symbol ke generic icons neutral colours mein.",
+   "voice_direction": "Firm lekin pyaar se; foot-care line par dheere.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_physical_activity",
+    "GUIDE:niddk_diabetes_diet_activity"
+   ],
+   "order": 6,
+   "estimated_duration_ms": 60462
+  },
+  {
+   "scene_id": "closing",
+   "kind": "CLOSING",
+   "heading": "Closing",
+   "narration": [
+    {
+     "line_id": "closing.0",
+     "text": "Dekhne ke liye shukriya. Yeh video sirf research information share karti hai, isliye apni situation ke baare mein apne doctor se baat karein. Apne sawaal comments mein share karein, aur apne plan ke baare mein apne doctor ya registered dietitian se baat karein.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "onscreen": [],
+   "visual_cue": "Closing card with the disclaimer and the sources shown on screen.",
+   "voice_direction": "Calm and reassuring.",
+   "source_ids": [],
+   "order": 7,
+   "estimated_duration_ms": 19847
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "MEDLINEPLUS:diabetestype2",
+   "title": "Diabetes Type 2",
+   "publication_date": null,
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:niddk_diabetes_diet_activity",
+   "title": "Healthy Living with Diabetes: eating, drinking and physical activity",
+   "publication_date": "2023-10",
+   "url": null
+  },
+  {
+   "source_id": "MEDLINEPLUS:diabeticdiet",
+   "title": "Diabetic Diet",
+   "publication_date": null,
+   "url": null
+  },
+  {
+   "source_id": "PMID:38045671",
+   "title": "Effect of Yoga and Walking on Glycemic Control for the Management of Type 2 Diabetes: A Systematic Review and Meta-analysis.",
+   "publication_date": "2023",
+   "url": null
+  },
+  {
+   "source_id": "PMID:41328441",
+   "title": "Effectiveness of a three-month yoga protocol on glycemic control in type 2 diabetes mellitus: a systematic review and meta-analysis of randomized controlled trials.",
+   "publication_date": "2025 Dec",
+   "url": null
+  },
+  {
+   "source_id": "PMID:29685823",
+   "title": "The benefits of yoga practice compared to physical exercise in the management of type 2 Diabetes Mellitus: A systematic review and meta-analysis.",
+   "publication_date": "2018 Sep",
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_physical_activity",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 10, Be physically active and exercise regularly",
+   "publication_date": "2024",
+   "url": null
+  }
+ ],
+ "mandatory_caveats": [
+  "Background overview, not study evidence.",
+  "Recommendation, not study evidence.",
+  "Exercise interventions varied (walking/jogging, cycle ergometer, football, resistance training), duration 2-52 weeks; abstract-level data only.",
+  "Abstract does not specify walking volume, intensity or frequency; abstract-level data only.",
+  "Indirect comparison within meta-analysis; abstract-level data only.",
+  "High heterogeneity and risk of bias noted in abstract; abstract-level data only.",
+  "Abstract calls for further well-controlled randomized trials before conclusions.",
+  "Recommendation, not study evidence; region-specific (India).",
+  "Recommendation, not study evidence; region-specific (US)."
+ ],
+ "prohibited_statements": [
+  "No prescribing, medication changes, dosing or guaranteed cures",
+  "No treatment replacement or unsupported combined-treatment efficacy",
+  "No widening study populations or causal claims from associations",
+  "Do not present old guidelines as confirmed current guidance"
+ ],
+ "disclaimer": "Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.",
+ "approval_scope": "RESEARCH_ONLY",
+ "clinical_approval": false,
+ "publishing_allowed": false,
+ "plan_sha256": "8c86e09f62c74ea911e2dbcf689228d0a0b5e8fd2721b44a580dd97995f2f7e5"
+}

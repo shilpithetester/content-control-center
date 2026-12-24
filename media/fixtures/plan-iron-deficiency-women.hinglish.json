@@ -1,0 +1,431 @@
+{
+ "contract": "scene-plan",
+ "version": 1,
+ "plan_id": "2bce45ce-5238-4c91-9442-66ef5a63189d:hinglish:LONG_FORM_16x9",
+ "script_dossier_id": "2bce45ce-5238-4c91-9442-66ef5a63189d",
+ "content_item_id": "59e75eee-d097-40fb-9e57-84bb4f6755dd",
+ "script_input_sha256": "7287428e91fa9389a2bff9b5bdfffdd26654ed2feae7f3a0d7a2e46d883b2bab",
+ "topic": "Iron deficiency anemia in women: foods and warning signs",
+ "language": "hinglish",
+ "format": "LONG_FORM_16x9",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "title": "Iron Deficiency Anemia: Research Ne Kya Dekha Hai Fatigue, Heavy Periods Aur Blood Tests Par?",
+ "scenes": [
+  {
+   "scene_id": "opening",
+   "kind": "OPENING",
+   "heading": "Iron Deficiency Anemia: Research Ne Kya Dekha Hai Fatigue, Heavy Periods Aur Blood Tests Par?",
+   "narration": [
+    {
+     "line_id": "opening.0",
+     "text": "Lagatar thakan aur heavy periods aise lag sakte hain jaise aapko bas inhein jhelna hai. Chaliye dekhein ki research aur health guidance ne iron deficiency anemia ke baare mein, ismein shamil tests ke baare mein, aur log jo nutrition sawaal aksar poochte hain unke baare mein kya bataya hai.",
+     "finding_ids": [
+      "A03_precautions_1",
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Iron Deficiency Anemia: Research Ne Kya Dekha Hai Fatigue, Heavy Periods Aur Blood Tests Par?",
+     "finding_ids": [
+      "A03_precautions_1",
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "visual_cue": "Title card with the video title.",
+   "voice_direction": "Warm, clear and unhurried.",
+   "source_ids": [],
+   "order": 0,
+   "estimated_duration_ms": 22616
+  },
+  {
+   "scene_id": "S1",
+   "kind": "SECTION",
+   "heading": "Symptoms: From Silent To Serious",
+   "narration": [
+    {
+     "line_id": "S1.0",
+     "text": "US guidance kehti hai ki mild ya moderate iron deficiency anemia mein koi bhi symptom na ho sakta hai.",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    },
+    {
+     "line_id": "S1.1",
+     "text": "Wahi guidance kehti hai ki zyada serious cases mein thakan, saans phoolna, chest pain, fatigue, chakkar aana ya sar halka lagna, haath-pair thande hona, aur skin pale hona ho sakta hai.",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "line_id": "S1.2",
+     "text": "MedlinePlus anemia ko thakan, thand lagna, chakkar aana aur chidchidapan batata hai, saath hi saans phoolna ya sir dard bhi ho sakta hai.",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    },
+    {
+     "line_id": "S1.3",
+     "text": "Toh inmein se kaunsi cheezein aapne notice ki hain, aur yeh kitne samay se chal rahi hain?",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Mild ya moderate cases mein symptoms na bhi ho sakte hain",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    },
+    {
+     "text": "Thakan, saans phoolna, chakkar, thande haath-pair, pale skin",
+     "finding_ids": [
+      "A03_precautions_2"
+     ]
+    },
+    {
+     "text": "Anemia thakan, thand, chakkar, chidchidapan jaisa lag sakta hai",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    }
+   ],
+   "visual_cue": "Calm neutral background par thakan, chakkar aur body outline ke simple generic icons.",
+   "voice_direction": "Shaant aur sthir; symptom list par dheere bolein.",
+   "source_ids": [
+    "GUIDE:nhlbi_iron_deficiency_anemia",
+    "MEDLINEPLUS:anemia"
+   ],
+   "order": 1,
+   "estimated_duration_ms": 41539
+  },
+  {
+   "scene_id": "S2",
+   "kind": "SECTION",
+   "heading": "Why Heavy Periods Matter",
+   "narration": [
+    {
+     "line_id": "S2.0",
+     "text": "US guidance kehti hai ki heavy menstrual periods ya childbirth ke waqt bleeding se iron loss hota hai.",
+     "finding_ids": [
+      "A03_precautions_3"
+     ]
+    },
+    {
+     "line_id": "S2.1",
+     "text": "MedlinePlus heavy periods wale logon ko un logon mein ginta hai jinmein low iron zyada sambhav hai, saath hi pregnant ya breastfeeding wale log, infants, frequent blood donors, aur kuch cancers, digestive diseases, heart failure, kidney dialysis ya iron absorption problems wale log.",
+     "finding_ids": [
+      "A03_nutrition_4"
+     ]
+    },
+    {
+     "line_id": "S2.2",
+     "text": "Wahi US guidance note karti hai ki undiagnosed ya untreated iron deficiency anemia se complications ho sakte hain jaise fatigue, sir dard, restless legs syndrome, heart problems, pregnancy complications, aur bachchon mein developmental delays.",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    },
+    {
+     "line_id": "S2.3",
+     "text": "Toh khud se poochna faaydemand hai ki kya aapke periods aapki expectation se zyada heavy lagte hain.",
+     "finding_ids": [
+      "A03_precautions_3"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Heavy periods se iron loss hota hai",
+     "finding_ids": [
+      "A03_precautions_3"
+     ]
+    },
+    {
+     "text": "Heavy periods: low iron zyada sambhav wala ek group",
+     "finding_ids": [
+      "A03_nutrition_4"
+     ]
+    },
+    {
+     "text": "Undiagnosed anemia se complications ho sakte hain",
+     "finding_ids": [
+      "A03_conventional_care_2"
+     ]
+    }
+   ],
+   "visual_cue": "Generic calendar icon aur neutral shapes wala simple flow diagram.",
+   "voice_direction": "Narm aur sochne wala; sawaal se pehle pause.",
+   "source_ids": [
+    "GUIDE:nhlbi_iron_deficiency_anemia",
+    "MEDLINEPLUS:iron"
+   ],
+   "order": 2,
+   "estimated_duration_ms": 51693
+  },
+  {
+   "scene_id": "S3",
+   "kind": "SECTION",
+   "heading": "What A Blood Test Looks At",
+   "narration": [
+    {
+     "line_id": "S3.0",
+     "text": "US guidance batati hai ki iron deficiency anemia ko pehchaanne ke liye blood test hota hai jismein complete blood count, hemoglobin levels, blood iron levels aur ferritin levels check hote hain.",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    {
+     "line_id": "S3.1",
+     "text": "MedlinePlus jodta hai ki anemia identify karne ke liye physical exam aur blood tests use hote hain.",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    },
+    {
+     "line_id": "S3.2",
+     "text": "Kya yeh tests aapko kabhi saaf taur par samjhaye gaye hain?",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Complete blood count, hemoglobin, blood iron, ferritin",
+     "finding_ids": [
+      "A03_conventional_care_1"
+     ]
+    },
+    {
+     "text": "Physical exam aur blood tests anemia identify karne mein madad karte hain",
+     "finding_ids": [
+      "A03_conventional_care_3"
+     ]
+    }
+   ],
+   "visual_cue": "Generic test-tube aur clipboard icons; screen par koi lab value ya number nahi.",
+   "voice_direction": "Saaf aur jaankari bhara; test names ke beech halka pause.",
+   "source_ids": [
+    "GUIDE:nhlbi_iron_deficiency_anemia",
+    "MEDLINEPLUS:anemia"
+   ],
+   "order": 3,
+   "estimated_duration_ms": 27231
+  },
+  {
+   "scene_id": "S4",
+   "kind": "SECTION",
+   "heading": "Food Questions People Ask",
+   "narration": [
+    {
+     "line_id": "S4.0",
+     "text": "ICMR-NIN Dietary Guidelines for Indians kehti hain ki green leafy vegetables mein iron bharpoor milta hai, lekin iska absorption limited hai.",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "line_id": "S4.1",
+     "text": "Wahi guidelines iron absorption sudharne ke liye meals ke baad vitamin C-rich foods jaise guava ya orange lene ka sujhav deti hain.",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    },
+    {
+     "line_id": "S4.2",
+     "text": "Ek GBD 2021 analysis batata hai ki anemia years lived with disability ka sabse aam kaaran dietary iron deficiency tha, uske baad hemoglobinopathies aur hemolytic anemias, aur other neglected tropical diseases.",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    },
+    {
+     "line_id": "S4.3",
+     "text": "Iron absorption ke baare mein aapne kya suna hai, aur kya woh aapko batayi gayi baat se match karta hai?",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Green leafy vegetables: bharpoor iron, limited absorption",
+     "finding_ids": [
+      "A03_nutrition_1"
+     ]
+    },
+    {
+     "text": "Meals ke baad vitamin C-rich foods absorption mein madad kar sakte hain",
+     "finding_ids": [
+      "A03_nutrition_2"
+     ]
+    },
+    {
+     "text": "Dietary iron deficiency ek aam taur par bataaya jaane wala contributor hai",
+     "finding_ids": [
+      "A03_nutrition_3"
+     ]
+    }
+   ],
+   "visual_cue": "Sirf generic plate aur fruit icons, abstract rakhein; koi specific meal plan nahi.",
+   "voice_direction": "Dostana aur curious; baatcheet jaisa rakhein.",
+   "source_ids": [
+    "GUIDE:icmr_nin_dgi_2024_iron",
+    "PMID:37536353"
+   ],
+   "order": 4,
+   "estimated_duration_ms": 43385
+  },
+  {
+   "scene_id": "S5",
+   "kind": "SECTION",
+   "heading": "Safety And Next Steps",
+   "narration": [
+    {
+     "line_id": "S5.0",
+     "text": "MedlinePlus kehti hai ki zyada iron body ko nuksaan pahuncha sakta hai: healthy log jo bahut zyada iron supplements lete hain unhein constipation, nausea aur vomiting, pet dard aur diarrhea ho sakta hai; zyada levels se ulcers ho sakte hain, aur bahut zyada levels se organ damage, coma aur death ho sakti hai.",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    },
+    {
+     "line_id": "S5.1",
+     "text": "Ek clinical review case ek aisi mahila ka varnan karta hai jise heavy menstrual bleeding aur iron deficiency anemia thi, urinary symptoms the, colonoscopy negative thi, aur ultrasonography mein thoda bada uterus with uterine fibroids dikha.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S5.2",
+     "text": "Woh case sirf illustrative hai, lekin yeh dikhata hai ki lagatar symptoms par theek se dhyan dena kyun zaroori hai.",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "line_id": "S5.3",
+     "text": "Apne agle healthcare visit se pehle apne symptoms aur apne sawaal likh lein.",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    }
+   ],
+   "onscreen": [
+    {
+     "text": "Zyada iron body ko nuksaan pahuncha sakta hai",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    },
+    {
+     "text": "Case example: heavy periods, anemia aur uterine fibroids",
+     "finding_ids": [
+      "A03_evidence_gaps_3"
+     ]
+    },
+    {
+     "text": "Visit se pehle apne symptoms aur sawaal likh lein",
+     "finding_ids": [
+      "A03_precautions_4"
+     ]
+    }
+   ],
+   "visual_cue": "Generic shield icon aur ek person aur clinician ke beech simple conversation icon.",
+   "voice_direction": "Serious lekin reassuring; safety points par dheere.",
+   "source_ids": [
+    "MEDLINEPLUS:iron",
+    "PMID:25901428"
+   ],
+   "order": 5,
+   "estimated_duration_ms": 56308
+  },
+  {
+   "scene_id": "closing",
+   "kind": "CLOSING",
+   "heading": "Closing",
+   "narration": [
+    {
+     "line_id": "closing.0",
+     "text": "Dekhne ke liye shukriya. Yeh video sirf research information share karti hai, isliye apni situation ke baare mein apne doctor se baat karein. Agar isne aapko apne sawaal sochne mein madad ki, toh ise kisi zaroorat wale ke saath share karein, aur apni thakan aur periods ke baare mein apne healthcare provider se baat karein.",
+     "finding_ids": [
+      "A03_precautions_1"
+     ]
+    }
+   ],
+   "onscreen": [],
+   "visual_cue": "Closing card with the disclaimer and the sources shown on screen.",
+   "voice_direction": "Calm and reassuring.",
+   "source_ids": [],
+   "order": 6,
+   "estimated_duration_ms": 25385
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "GUIDE:nhlbi_iron_deficiency_anemia",
+   "title": "Iron-Deficiency Anemia",
+   "publication_date": "2022-03-24",
+   "url": null
+  },
+  {
+   "source_id": "MEDLINEPLUS:anemia",
+   "title": "Anemia",
+   "publication_date": null,
+   "url": null
+  },
+  {
+   "source_id": "GUIDE:icmr_nin_dgi_2024_iron",
+   "title": "Dietary Guidelines for Indians 2024: Guideline 6, iron and anaemia in vegetables and fruits",
+   "publication_date": "2024",
+   "url": null
+  },
+  {
+   "source_id": "PMID:37536353",
+   "title": "Prevalence, years lived with disability, and trends in anaemia burden by severity and cause, 1990-2021: findings from the Global Burden of Disease Study 2021.",
+   "publication_date": "2023 Sep",
+   "url": null
+  },
+  {
+   "source_id": "MEDLINEPLUS:iron",
+   "title": "Iron",
+   "publication_date": null,
+   "url": null
+  },
+  {
+   "source_id": "PMID:25901428",
+   "title": "Clinical practice. Uterine fibroids.",
+   "publication_date": "2015 Apr 23",
+   "url": null
+  }
+ ],
+ "mandatory_caveats": [
+  "US guidance; excerpt only; no screening thresholds for non-pregnant women given.",
+  "Consumer overview, not a study.",
+  "Single-centre quality-improvement project, 49 patients; abstract only.",
+  "Official guidance excerpt, not a study; recommendation for India only.",
+  "Modelled attribution; abstract only.",
+  "Consumer overview, not a study; US context.",
+  "US guidance, not Indian guidance; excerpt only.",
+  "Consumer overview; no doses or thresholds given.",
+  "Most trials high risk of bias; most evidence low or very low certainty; abstract only.",
+  "2008 data; abstract only.",
+  "Illustrative case; abstract only; no management outcomes reported.",
+  "Modelled estimates; abstract only."
+ ],
+ "prohibited_statements": [
+  "No prescribing, medication changes, dosing or guaranteed cures",
+  "No treatment replacement or unsupported combined-treatment efficacy",
+  "No widening study populations or causal claims from associations",
+  "Do not present old guidelines as confirmed current guidance"
+ ],
+ "disclaimer": "Educational summary of published research and official guidance. Not medical advice. Talk to a qualified clinician before changing diet, exercise, sleep or treatment.",
+ "approval_scope": "RESEARCH_ONLY",
+ "clinical_approval": false,
+ "publishing_allowed": false,
+ "plan_sha256": "b3cbd68acf0fc9227cd7033a3f633952a8329b2a3d1d41ea618fceb60f1fd59b"
+}

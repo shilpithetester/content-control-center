@@ -7,6 +7,7 @@ export function validateSourceLimit(value) {
 
 export function validateClaims(raw, sources) {
   if (!raw || typeof raw.medical_summary !== 'string' || !raw.medical_summary.trim()) throw new Error('medical_summary required');
+  if (Array.isArray(raw.medical_claims) && raw.medical_claims.length === 0) throw new Error('No supportable medical claim found in the ' + sources.length + ' available abstract(s); the evidence retrieved for this topic is too thin. Retry, or add evidence sources');
   if (!Array.isArray(raw.medical_claims) || raw.medical_claims.length === 0 || raw.medical_claims.length > 30) throw new Error('invalid claims array');
   const ids = new Set(sources.map(s => s.source_id));
   const claims = raw.medical_claims.map((c, i) => {

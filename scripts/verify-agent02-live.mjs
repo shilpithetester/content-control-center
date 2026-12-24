@@ -1,13 +1,14 @@
 // Run in an authenticated test environment. Never persist or print credentials.
 import assert from 'node:assert/strict';
-const staging='https://rfkuznuwytvcpdhmnqzg.supabase.co';
+// Staging is retired (see AGENTS.md): only the local Supabase stack or, with --production, production.
+const local=['http://127.0.0.1:56321','http://localhost:56321'];
 const production='https://gkiojrkdfgbnxjrnqvfc.supabase.co';
-const origin=process.env.AGENT02_TEST_URL || staging;
+const origin=(process.env.AGENT02_TEST_URL || local[0]).replace(/\/+$/,'');
 const token=process.env.AGENT02_TEST_ACCESS_TOKEN;
 const key=process.env.AGENT02_TEST_PUBLISHABLE_KEY;
 const contentId=process.env.AGENT02_TEST_CONTENT_ID;
 const version=Number(process.env.AGENT02_TEST_BRIEF_VERSION);
-if(![staging,production].includes(origin))throw Error('Unknown test project');
+if(![...local,production].includes(origin))throw Error('Unknown test project: use local Supabase ('+local[0]+') or production');
 if(origin===production && !process.argv.includes('--production'))throw Error('Production execution requires --production');
 if(!token||!key||!/^HT-\d+$/.test(contentId||'')||!Number.isSafeInteger(version)||version<1){
  console.error('BLOCKED: authenticated test context, publishable key, content ID and immutable brief version are required. No request sent.');process.exit(2);

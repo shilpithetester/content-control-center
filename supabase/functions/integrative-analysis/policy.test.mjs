@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {approvedPacket,validateAnalysis,assessAnalysis,DOMAINS} from './analysis-policy.mjs';
+import {mixesEventSeverity} from './analysis-policy.mjs';
 import {packet,raw} from './fixtures.mjs';
 const review={id:'review-1',decision:'APPROVED',review_source:'AUTOMATED_RESEARCH_EVIDENCE',findings:{status:'APPROVED_FOR_RESEARCH',approval_scope:'RESEARCH_ONLY',research_handoff_allowed:true,clinical_approval:false,publishing_allowed:false,dossier_sha256:'hash',accepted_claim_ids:['C1','C2','C3'],handoff:packet}};
 const origin={status:'COMPLETED',agent_code:'AGENT_02_EVIDENCE_REVIEW',output:{review_id:'review-1'}};
@@ -22,3 +23,15 @@ test('serious and mild event summaries cannot be ambiguously merged',()=>{const 
 test('missing empty domains become explicit research gaps without inventing findings',async()=>{const {completeSections}=await import('./analysis-policy.mjs');const x=raw();x.sections=x.sections.filter(s=>s.findings.length);const y=completeSections(x);assert.equal(y.sections.length,8);assert.equal(y.sections.flatMap(s=>s.findings).length,x.sections.flatMap(s=>s.findings).length);assert.ok(y.sections.filter(s=>!s.findings.length).every(s=>s.gaps.length));assert.equal(validateAnalysis(y,packet).input_claim_coverage_percent,100)});
 
 test('server attaches exact accepted input statements; model quote text is not trusted',async()=>{const {attachInputQuotes}=await import('./analysis-policy.mjs');const x=raw();x.sections.find(s=>s.findings.length).findings[0].support_quotes=[{claim_id:'C1',quote:'invented'}];const y=attachInputQuotes(x,packet);assert.equal(y.sections.find(s=>s.findings.length).findings[0].support_quotes[0].quote,packet.claims[0].statement);assert.equal(validateAnalysis(y,packet).input_claim_coverage_percent,100)});
+test('claim and source reference IDs are not numeric facts, real invented numbers still are',()=>{const x=raw();x.sections[1].findings[0].statement+=' This point comes from claim C7 and PMID:123456.';validateAnalysis(x,packet);const y=raw();y.sections[1].findings[0].statement+=' See C7; risk fell 77 percent.';assert.throws(()=>validateAnalysis(y,packet),/uses 77 /)});
+test('a condition name from the approved claims is not an invented number, but a swapped one is',()=>{
+ const p={...packet,claims:packet.claims.map((c,i)=>i===2?{...c,statement:c.statement+' Participants had type 2 diabetes.'}:c)};
+ const ok=raw();ok.sections[1].findings[0].statement+=' This applies to adults generally, not specifically to type 2 diabetes.';validateAnalysis(ok,p);
+ const bad=raw();bad.sections[1].findings[0].statement+=' This applies to people with type 1 diabetes.';assert.throws(()=>validateAnalysis(bad,p),/uses 1 /);
+ const added=raw();added.sections[1].findings[0].statement+=' Most trials lasted 1 year or less in type 2 diabetes.';assert.throws(()=>validateAnalysis(added,p),/uses 1 /);
+});
+test('describing how severe a condition is may say mild and serious; merged adverse-event severity is still rejected',()=>{
+ assert.equal(mixesEventSeverity('People with mild iron-deficiency anemia may have no symptoms, and more serious anemia may cause tiredness.'),false);
+ assert.equal(mixesEventSeverity('Serious adverse events were reported, mostly mild injuries.'),true);
+ assert.equal(mixesEventSeverity('Mild and serious side effects were pooled.'),true);
+});

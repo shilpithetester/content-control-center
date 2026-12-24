@@ -20,3 +20,22 @@ test('viewer-facing copy rejects internal workflow wording',()=>{const x=raw();x
 
 test('unsupported outcome or current guideline wording cannot pass in viewer copy',()=>{for(const text of ['A routine works better today','Kya kaam karta hai, kya nahi','Kya sach mein kaam karta hai','What guidelines say']){const x=raw();x.languages.english.hook=text;assert.throws(()=>validateStrategy(x,packet()))}});
 test('visual food details require evidence in that section',()=>{const x=raw();x.strategy.sections[0].visual_direction='Illustrate legumes and vegetables.';assert.throws(()=>validateStrategy(x,packet()),/Visual food detail/)});
+test('unapproved numbers are rejected with the field and number named',()=>{const x=raw();x.languages.english.hook='About 77 percent of people ask this.';assert.throws(()=>validateStrategy(x,safetyPacket(record,origin)),/english\.hook uses 77/)});
+test('effect-claim wording names the exact phrase that must be rewritten',()=>{const x=raw();x.languages.english.titles[0]='Which routine works better?';assert.throws(()=>validateStrategy(x,safetyPacket(record,origin)),/matched "works better"/)});
+test('an over-long field is reported with its exact path so it can be shortened on its own; a missing field is named',()=>{
+ const p=safetyPacket(record,origin);
+ const long=raw();long.languages.hinglish.description='a'.repeat(950);
+ assert.throws(()=>validateStrategy(long,p),e=>e.path==='strategy.languages.hinglish.description'&&/950 characters, over the 900-character limit/.test(e.message));
+ const missing=raw();delete missing.languages.english.cta;
+ assert.throws(()=>validateStrategy(missing,p),e=>!e.path&&/english language strategy: cta is missing/.test(e.message));
+});
+test('a MedlinePlus source ID in copy is a known source, and its digits are not read as a number',()=>{
+ const p=packet();p.sources.push({source_id:'MEDLINEPLUS:covid19',title:'COVID-19',publication_date:''});
+ const ok=raw();ok.strategy.objective='Explain the research (see MEDLINEPLUS:covid19).';assert.doesNotThrow(()=>validateStrategy(ok,p));
+ const bad=raw();bad.strategy.objective='Explain the research (see MEDLINEPLUS:hepatitis2).';assert.throws(()=>validateStrategy(bad,p),/Unknown source referenced/);
+});
+test('a guidance source ID in copy is a known source, and the year inside it is not read as a number',()=>{
+ const p=packet();p.sources.push({source_id:'GUIDE:icmr_nin_dgi_2024_salt',title:'Guideline 11',publication_date:'2024'});
+ const ok=raw();ok.strategy.objective='Explain the research (see GUIDE:icmr_nin_dgi_2024_salt).';assert.doesNotThrow(()=>validateStrategy(ok,p));
+ const bad=raw();bad.strategy.objective='Explain the research (see GUIDE:cdc_salt_2023).';assert.throws(()=>validateStrategy(bad,p),/Unknown source referenced/);
+});
