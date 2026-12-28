@@ -9,6 +9,6 @@ async function workflow({ready=true,safetyFails=false}={}){
  const code=['executeAgent04','executeAgent03'].map(name=>source.split('\n').find(line=>line.trim().startsWith('async function '+name+'('))).join('\n');
  vm.runInNewContext(code+';this.run=executeAgent03;',ctx);await ctx.run('exact-review');return {calls,messages,tabs};
 }
-test('approved Agent03 output automatically invokes Agent04 with exact saved ID',async()=>{const r=await workflow();const c=r.calls.find(c=>c.fn==='medical-safety');assert.equal(c.input.analysis_id,'exact-analysis');assert.equal(r.tabs.at(-1),'medical_safety')});
+test('approved Agent03 output automatically invokes Agent04 with exact saved ID',async()=>{const r=await workflow();const c=r.calls.find(c=>c.fn==='medical-safety');assert.equal(c.input.analysis_id,'exact-analysis');assert.equal(r.tabs.at(-1),'safety')});
 test('revision-required Agent03 never invokes Agent04',async()=>{const r=await workflow({ready:false});assert.equal(r.calls.some(c=>c.fn==='medical-safety'),false)});
-test('Agent04 error remains visible without relabelling successful Agent03 as failed',async()=>{const r=await workflow({safetyFails:true});assert.ok(r.messages.some(x=>x==='Agent 04 failed: provider unavailable'));assert.equal(r.messages.some(x=>x.startsWith('Agent 03 failed:')),false);assert.equal(r.tabs.at(-1),'medical_safety')});
+test('Agent04 error remains visible without relabelling successful Agent03 as failed',async()=>{const r=await workflow({safetyFails:true});assert.ok(r.messages.some(x=>x==='Agent 04 failed: provider unavailable'));assert.equal(r.messages.some(x=>x.startsWith('Agent 03 failed:')),false);assert.equal(r.tabs.at(-1),'safety')});
